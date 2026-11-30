@@ -91,6 +91,10 @@
         .opd-referral-card{background:#f0fdf4;border:1.5px solid #86efac;border-radius:12px;padding:.75rem 1rem;margin:.75rem 0;text-align:left}
         .opd-referral-title{font-size:.8125rem;font-weight:800;color:#166534;display:flex;align-items:center;gap:.375rem;margin-bottom:.375rem}
         .opd-schedule-list{font-size:.8125rem;color:#1f2937;margin:.25rem 0;padding-left:1.25rem;line-height:1.55}
+        .emergency-triage-card{background:#fef2f2;border:2px solid #dc2626;border-radius:12px;padding:1rem;text-align:left;color:#7f1d1d}
+        .emergency-triage-title{font-size:.9375rem;font-weight:800;color:#991b1b;margin-bottom:.5rem}
+        .emergency-triage-card p{margin:.5rem 0}
+        .emergency-triage-card a{font-weight:800;color:#991b1b;text-decoration:underline}
         .ai-followup-prompt{margin-top:.75rem;padding-top:.625rem;border-top:1px dashed #d1d5db;font-size:.8125rem;color:#1f2937;font-weight:600;line-height:1.5}
         .thinking-bar{display:inline-flex;align-items:center;gap:.5rem;background:#f3f4f6;padding:.625rem 1rem;border-radius:14px;font-size:.8125rem;color:#6b7280;font-weight:500}
         .dots{display:inline-flex;gap:4px;align-items:center}
@@ -212,7 +216,7 @@
                         @guest
                             <span class="guest-counter-badge" id="guestCounterBadge">
                                 <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                                <span id="guestCountText">50/50 messages left</span>
+                                <span id="guestCountText">15/15 messages left</span>
                             </span>
                         @else
                             <span class="guest-counter-badge authed">
@@ -349,18 +353,25 @@ const BI = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="
 const UI = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#166534" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`;
 
 const isGuest = @json(auth()->guest());
-const MAX_GUEST_MSGS = 50;
+const MAX_GUEST_MSGS = 15;
+const EMERGENCY_RED_FLAG_PATTERN = /\b(?:chest pain|difficulty breathing|severe bleeding|loss of consciousness|seizure|choking|stroke)\b/i;
+const EMERGENCY_CONTACT = { name: 'USM Emergency Room', phone: '09164796137', availability: '24/7' };
+const OTC_DISCLAIMER = 'This information is for general health literacy and does not constitute medical advice or a prescription. Please consult a licensed physician at the USM Hospital OPD.';
+const OTC_MEDICINE_TERMS = [
+    ...medicines.filter(m => !Boolean(m.rx)).flatMap(m => [m.name, m.generic_name, m.brand]),
+    'biogesic', 'tempra', 'calpol', 'acetaminophen', 'ibuprofen', 'carbocisteine', 'loperamide'
+].filter(Boolean).map(term => term.toLowerCase());
 let guestMsgCount = isGuest ? parseInt(localStorage.getItem('usm_guest_msg_count') || '0', 10) : 0;
 
 function updateGuestUI() {
     if (!isGuest) return;
     const remaining = Math.max(0, MAX_GUEST_MSGS - guestMsgCount);
     const countEl = document.getElementById('guestCountText');
-    if (countEl) countEl.textContent = `${remaining}/50 messages left`;
+    if (countEl) countEl.textContent = `${remaining}/15 messages left`;
 
     if (guestMsgCount >= MAX_GUEST_MSGS) {
         heroInput.disabled = true;
-        heroInput.placeholder = "Guest limit reached (50/50). Log in to continue...";
+        heroInput.placeholder = "Guest limit reached (15/15). Log in to continue...";
         const sendBtn = document.querySelector('.chatbot-send-btn');
         if (sendBtn) {
             sendBtn.disabled = true;
@@ -379,9 +390,9 @@ function showGuestLimitNotice() {
     row.innerHTML = `
         <div class="msg-avatar ai">${BI}</div>
         <div class="guest-limit-box" style="flex:1">
-            <div class="guest-limit-title">&#9888;&#65039; Guest Inquiries Limit Reached (50/50 Messages)</div>
+            <div class="guest-limit-title">&#9888;&#65039; Guest Inquiries Limit Reached (15/15 Messages)</div>
             <p class="guest-limit-desc">
-                You have reached your 50 complimentary guest inquiries. Please log in with your USM student or staff account for unlimited AI consultations, inventory lookups, and clinical assistance.
+                You have reached your 15 complimentary guest inquiries. Please log in with your USM student or staff account for unlimited AI consultations, inventory lookups, and clinical assistance.
             </p>
             <div class="guest-limit-actions">
                 <a href="{{ route('login') }}" class="guest-limit-btn">Log In to Continue &rarr;</a>
@@ -409,6 +420,14 @@ function showThinking() {
 }
 function hideThinking() { document.getElementById('thinkRow')?.remove(); }
 function buildResponse(query) {
+    if (EMERGENCY_RED_FLAG_PATTERN.test(query)) {
+        return {
+            html: 'The symptoms described may signal a medical emergency. Seek immediate emergency care now.',
+            followUps: [],
+            emergency: EMERGENCY_CONTACT
+        };
+    }
+
     const lq = query.toLowerCase();
 
     // 1. Clinical Symptom / Illness / Medical Advice Detection -> Strictly refer to USM Infirmary & OPD
@@ -637,20 +656,27 @@ function buildResponse(query) {
 function sendMsg() {
     const text = heroInput.value.trim();
     if (!text) return;
-    if (isGuest && guestMsgCount >= MAX_GUEST_MSGS) {
+    const emergency = EMERGENCY_RED_FLAG_PATTERN.test(text);
+    if (isGuest && guestMsgCount >= MAX_GUEST_MSGS && !emergency) {
         showGuestLimitNotice();
         return;
     }
     heroInput.value = '';
     chatSection.classList.add('active');
     appendMsg('user', text);
-    showThinking();
 
-    if (isGuest) {
+    if (isGuest && guestMsgCount < MAX_GUEST_MSGS) {
         guestMsgCount++;
         localStorage.setItem('usm_guest_msg_count', guestMsgCount);
         updateGuestUI();
     }
+
+    if (emergency) {
+        renderAiReply('The symptoms described may signal a medical emergency. Seek immediate emergency care now.', [], EMERGENCY_CONTACT, text);
+        return;
+    }
+
+    showThinking();
 
     const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
 
@@ -668,7 +694,7 @@ function sendMsg() {
     .then(data => {
         hideThinking();
         if (data && data.reply) {
-            renderAiReply(data.reply.replace(/\n/g, '<br>'), data.follow_ups || []);
+            renderAiReply(data.reply.replace(/\n/g, '<br>'), data.follow_ups || [], data.emergency || null, text);
         } else {
             fallbackLocal(text);
         }
@@ -680,11 +706,34 @@ function sendMsg() {
 }
 
 function fallbackLocal(text) {
-    const { html, followUps } = buildResponse(text);
-    renderAiReply(html, followUps);
+    const { html, followUps, emergency } = buildResponse(text);
+    renderAiReply(html, followUps, emergency || null, text);
 }
 
-function renderAiReply(html, followUps) {
+function appendOtcDisclaimer(html, query) {
+    if (html.includes(OTC_DISCLAIMER)) return html;
+
+    const context = `${query} ${html}`.toLowerCase();
+    const discussesOtcMedicine = /\b(?:otc|over[\s-]?the[\s-]?counter)\b/i.test(context)
+        || OTC_MEDICINE_TERMS.some(term => context.includes(term));
+
+    return discussesOtcMedicine
+        ? `${html}<div class="ai-note"><em>${OTC_DISCLAIMER}</em></div>`
+        : html;
+}
+
+function renderAiReply(html, followUps, emergency = null, query = '') {
+    if (emergency) {
+        const phone = String(emergency.phone).replace(/[^\d+]/g, '');
+        const contactName = escHtml(emergency.name);
+        const contactPhone = escHtml(emergency.phone);
+        const availability = escHtml(emergency.availability);
+        const message = escHtml(html).replace(/\n/g, '<br>');
+        html = `<div class="emergency-triage-card" role="alert" aria-live="assertive"><div class="emergency-triage-title">&#9888;&#65039; EMERGENCY WARNING</div><p>${message}</p><p><strong>Contact:</strong> <a href="tel:${phone}">${contactName}: ${contactPhone}</a></p><p><strong>Emergency Room availability:</strong> ${availability}</p></div>`;
+    } else {
+        html = appendOtcDisclaimer(html, query);
+    }
+
     const row = document.createElement('div'); row.className = 'msg-row';
     row.innerHTML = `<div class="msg-avatar ai">${BI}</div><div><div class="msg-bubble ai">${html}</div>${followUps && followUps.length ? `<div class="fu-chips">${followUps.map(f => `<button type="button" class="fu-chip" onclick="fillAndSend('${f.replace(/'/g,"\\'")}')"> ${f}</button>`).join('')}</div>` : ''}</div>`;
     chatMsgs.appendChild(row);

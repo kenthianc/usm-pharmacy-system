@@ -2,6 +2,7 @@
 
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
+use Illuminate\Support\Facades\Http;
 
 it('renders the welcome landing page with AI health assistant and guest counter without embedded store catalog', function () {
     $response = $this->get(route('home'));
@@ -9,7 +10,9 @@ it('renders the welcome landing page with AI health assistant and guest counter 
     $response->assertOk();
     $response->assertSee('USM Hospital');
     $response->assertSee('Your health,');
-    $response->assertSee('50/50 messages left');
+    $response->assertSee('15/15 messages left')
+        ->assertSee('MAX_GUEST_MSGS = 15;', false)
+        ->assertSee('15 complimentary guest inquiries');
     $response->assertSee('Pharmacy Store');
     $response->assertDontSee('Showing 34 products');
 });
@@ -47,6 +50,74 @@ it('configures the AI assistant with OPD referral and clinic hours instead of cl
     $response->assertSee('USM Hospital &amp; Infirmary Consultation Hours', false);
     $response->assertSee('8:00 AM &ndash; 5:00 PM', false);
     $response->assertDontSee('First aid help');
+});
+
+it('returns emergency guidance before processing any critical red flag', function (string $redFlag) {
+    config(['services.gemini.api_key' => 'test-key']);
+    Http::preventStrayRequests();
+    Http::fake([
+        'https://generativelanguage.googleapis.com/*' => Http::response([]),
+    ]);
+
+    $response = $this->postJson(route('chatbot.message'), ['message' => "I have {$redFlag}"]);
+
+    $response->assertOk()
+        ->assertJsonPath('source', 'emergency')
+        ->assertJsonPath('emergency.name', 'USM Emergency Room')
+        ->assertJsonPath('emergency.phone', '09164796137')
+        ->assertJsonPath('emergency.availability', '24/7');
+
+    expect($response->json('reply'))->toContain('immediate emergency care');
+
+    Http::assertNothingSent();
+})->with([
+    'chest pain',
+    'difficulty breathing',
+    'severe bleeding',
+    'loss of consciousness',
+    'seizure',
+    'choking',
+    'stroke',
+]);
+
+it('appends the statutory advisory to local OTC medicine replies', function () {
+    config(['services.gemini.api_key' => null]);
+    $this->seed(DatabaseSeeder::class);
+
+    $response = $this->postJson(route('chatbot.message'), ['message' => 'Magkano ang Paracetamol 500mg?']);
+
+    $response->assertOk()->assertJsonPath('source', 'local');
+    expect($response->json('reply'))->toContain(
+        'This information is for general health literacy and does not constitute medical advice or a prescription. Please consult a licensed physician at the USM Hospital OPD.'
+    );
+});
+
+it('appends the statutory advisory to Gemini replies discussing OTC medicines', function () {
+    $this->seed(DatabaseSeeder::class);
+    config(['services.gemini.api_key' => 'test-key']);
+    Http::preventStrayRequests();
+    Http::fake([
+        'https://generativelanguage.googleapis.com/*' => Http::response([
+            'candidates' => [
+                [
+                    'content' => [
+                        'parts' => [
+                            ['text' => 'Paracetamol is an over-the-counter medicine available at our Pharmacy Store.'],
+                        ],
+                    ],
+                ],
+            ],
+        ]),
+    ]);
+
+    $response = $this->postJson(route('chatbot.message'), ['message' => 'What is the price of Paracetamol?']);
+
+    $response->assertOk()->assertJsonPath('source', 'gemini');
+    expect($response->json('reply'))->toContain(
+        'This information is for general health literacy and does not constitute medical advice or a prescription. Please consult a licensed physician at the USM Hospital OPD.'
+    );
+
+    Http::assertSentCount(1);
 });
 
 it('correctly answers specific medicine questions and refers symptoms via chatbot api endpoint', function () {

@@ -11,6 +11,26 @@ use Illuminate\Support\Facades\Log;
 
 class ChatbotController extends Controller
 {
+    private const EMERGENCY_RED_FLAG_PATTERN = '/\b(?:chest pain|difficulty breathing|severe bleeding|loss of consciousness|seizure|choking|stroke)\b/i';
+
+    private const OTC_DISCLAIMER = 'This information is for general health literacy and does not constitute medical advice or a prescription. Please consult a licensed physician at the USM Hospital OPD.';
+
+    private const OTC_MEDICINE_ALIASES = [
+        'biogesic',
+        'tempra',
+        'calpol',
+        'acetaminophen',
+        'ibuprofen',
+        'carbocisteine',
+        'loperamide',
+    ];
+
+    private const EMERGENCY_CONTACT = [
+        'name' => 'USM Emergency Room',
+        'phone' => '09164796137',
+        'availability' => '24/7',
+    ];
+
     /**
      * Handle incoming chatbot message inquiries.
      */
@@ -21,6 +41,16 @@ class ChatbotController extends Controller
         ]);
 
         $query = trim($validated['message']);
+
+        if (preg_match(self::EMERGENCY_RED_FLAG_PATTERN, $query) === 1) {
+            return response()->json([
+                'reply' => 'The symptoms described may signal a medical emergency. Seek immediate emergency care now.',
+                'follow_ups' => [],
+                'source' => 'emergency',
+                'emergency' => self::EMERGENCY_CONTACT,
+            ]);
+        }
+
         $apiKey = config('services.gemini.api_key');
         $model = config('services.gemini.model', 'gemini-1.5-flash');
 
@@ -29,6 +59,8 @@ class ChatbotController extends Controller
             try {
                 $geminiReply = $this->queryGemini($query, $apiKey, $model);
                 if (! empty($geminiReply)) {
+                    $geminiReply = $this->appendOtcDisclaimer($query, $geminiReply);
+
                     return response()->json([
                         'reply' => $geminiReply,
                         'source' => 'gemini',
@@ -43,7 +75,7 @@ class ChatbotController extends Controller
         $localReply = $this->buildLocalResponse($query);
 
         return response()->json([
-            'reply' => $localReply['text'],
+            'reply' => $this->appendOtcDisclaimer($query, $localReply['text']),
             'follow_ups' => $localReply['follow_ups'],
             'source' => 'local',
         ]);
@@ -83,9 +115,10 @@ STRICT RULES:
    - Emergency & Inpatient Wards: 24/7 Always Open
    - Location: USM Hospital Complex, Main Campus, Kabacan, Cotabato.
 8. Statutory Discounts: Senior Citizen (20%), PWD (20%), USM Students (10% health subsidy).
+9. Whenever you discuss an Over-The-Counter (OTC) medicine, append this exact advisory: \"".self::OTC_DISCLAIMER.'"
 
 Current active medicines in USM Pharmacy Store:
-".json_encode($medicines);
+'.json_encode($medicines);
 
         $response = Http::timeout(8)->post("https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent?key={$apiKey}", [
             'contents' => [
@@ -334,6 +367,46 @@ Current active medicines in USM Pharmacy Store:
             'text' => "Hindi ko nahanap ang gamot o katanungan na iyan sa ating Pharmacy Store formulary.\n\nMaaari kang magtanong sa akin tungkol sa:\n• Availability at presyo ng specific na gamot (hal. \"May amoxyclav ba?\", \"Magkano ang Paracetamol?\")\n• OPD clinic hours at lokasyon ng infirmary\n• Student at Senior/PWD discounts sa store\n\nAnong gamot o serbisyo sa ospital ang nais mong itanong?",
             'follow_ups' => ['What medicines are in stock?', 'What are the OPD clinic hours?', 'What discounts apply?'],
         ];
+    }
+
+    private function appendOtcDisclaimer(string $query, string $reply): string
+    {
+        if (str_contains($reply, self::OTC_DISCLAIMER) || ! $this->discussesOtcMedicine($query, $reply)) {
+            return $reply;
+        }
+
+        return rtrim($reply)."\n\n".self::OTC_DISCLAIMER;
+    }
+
+    private function discussesOtcMedicine(string $query, string $reply): bool
+    {
+        $context = strtolower($query.' '.$reply);
+
+        if (preg_match('/\b(?:otc|over[\s-]?the[\s-]?counter)\b/i', $context) === 1) {
+            return true;
+        }
+
+        foreach (self::OTC_MEDICINE_ALIASES as $alias) {
+            if (str_contains($context, $alias)) {
+                return true;
+            }
+        }
+
+        foreach (Medicine::query()->get() as $medicine) {
+            if ($this->isRxMedicine($medicine)) {
+                continue;
+            }
+
+            foreach ([$medicine->name, $medicine->generic_name] as $medicineName) {
+                $medicineName = strtolower(trim((string) $medicineName));
+
+                if ($medicineName !== '' && str_contains($context, $medicineName)) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     /**
