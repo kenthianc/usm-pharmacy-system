@@ -340,6 +340,10 @@
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-100 text-xs">
+                            @php
+                                $batchExpiryRisks = app(\App\Services\RiskPredictionService::class)
+                                    ->calculateExpiryRisksForMedicine($medicine, (float) $stockoutRisk['daily_consumption']);
+                            @endphp
                             @forelse ($medicine->stockBatches as $batch)
                                 @php
                                     $isExpired = $batch->expiry_date->isPast();
@@ -405,9 +409,7 @@
                                         @endif
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap">
-                                        @php
-                                            $batchRisk = app(\App\Services\RiskPredictionService::class)->calculateExpiryRisk($batch, (float) $stockoutRisk['daily_consumption']);
-                                        @endphp
+                                        @php $batchRisk = $batchExpiryRisks[$batch->id]; @endphp
                                         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold {{ $batchRisk['badge_class'] }}">
                                             <span class="font-mono">{{ number_format($batchRisk['score'], 1) }}%</span>
                                             <span>{{ $batchRisk['label'] }}</span>
@@ -420,7 +422,7 @@
                                             @elseif ($batchRisk['projected_loss_units'] > 0)
                                                 Loss: ~{{ number_format($batchRisk['projected_loss_units']) }} {{ $medicine->unit }}
                                             @else
-                                                Safe FEFO
+                                                Expected depletion before expiry
                                             @endif
                                         </div>
                                     </td>

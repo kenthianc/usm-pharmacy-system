@@ -34,7 +34,7 @@ test('dual-risk engine generates actionable decision support recommendations and
     ]);
 
     // 2. High expiry batch: 150 units remaining, expires in 10 days, 1.0/d velocity, unit price 28
-    // Projected consumption = 10 -> at risk = 140 units -> financial loss = 3,920.00
+    // Projected consumption = 10 -> at risk = 140 units -> cost-based loss = 2,744.00
     $expiringMed = Medicine::factory()->create([
         'code' => 'TEST-AMX-02',
         'name' => 'Co-Amoxiclav 625mg',
@@ -75,7 +75,8 @@ test('dual-risk engine generates actionable decision support recommendations and
     expect($expiryItem)->not->toBeNull()
         ->and($expiryItem['score'])->toBeGreaterThanOrEqual(70.0)
         ->and($expiryItem['recommended_action'])->toBe('Review for Supplier Return')
-        ->and($expiryItem['financial_loss'])->toBeGreaterThan(3000.0);
+        ->and($expiryItem['unit_cost'])->toBe(19.6)
+        ->and($expiryItem['financial_loss'])->toBe(2744.0);
 });
 
 test('what-if lead time simulator dynamically recalculates stockout risk and recommended reorders', function () {

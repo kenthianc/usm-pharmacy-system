@@ -86,9 +86,7 @@ test('it clamps stockout risk between 0 and 100 and handles edge cases', functio
 });
 
 test('it calculates expiry risk correctly using mathematical formula', function () {
-    // Ic = 100, Te = 6 days, Dc = 10 units/day
-    // Projected consumption = 10 * 6 = 60
-    // Er = max(0, min(100, (1 - 60 / 100) * 100)) = (1 - 0.6) * 100 = 40.0%
+    // Qprior = 0, Qb = 100, DUR = 10, Eb = 6: Db = 10 days, ER = 1.67, Qrisk = 40.
     $medicine = Medicine::factory()->create();
 
     $batch = StockBatch::factory()->create([
@@ -102,8 +100,8 @@ test('it calculates expiry risk correctly using mathematical formula', function 
     $result = $this->riskService->calculateExpiryRisk($batch, dailyConsumption: 10.0);
 
     expect($result['score'])->toEqual(40.0)
-        ->and($result['category'])->toBe('moderate')
-        ->and($result['label'])->toBe('Moderate Risk')
+        ->and($result['category'])->toBe('high')
+        ->and($result['label'])->toBe('High Risk')
         ->and($result['remaining_stock'])->toBe(100)
         ->and($result['projected_consumption'])->toEqual(60.0)
         ->and($result['projected_loss_units'])->toEqual(40.0);
@@ -112,18 +110,28 @@ test('it calculates expiry risk correctly using mathematical formula', function 
 test('it clamps expiry risk between 0 and 100 and handles edge cases', function () {
     $medicine = Medicine::factory()->create();
 
-    // 1. High consumption covers entire batch before expiry: Dc * Te >= Ic -> Er = 0%
-    $safeBatch = StockBatch::factory()->create([
+    // 1. Projected consumption covers the batch, and expiry is at the 60-day threshold.
+    $nearExpiryBatch = StockBatch::factory()->create([
         'medicine_id' => $medicine->id,
         'quantity_received' => 100,
         'quantity_remaining' => 50,
         'status' => 'received',
-        'expiry_date' => Carbon::now()->addDays(20)->toDateString(),
+        'expiry_date' => Carbon::now()->addDays(60)->toDateString(),
     ]);
-    // Projected consumption: 5 * 20 = 100 >= 50 remaining -> 0%
-    $safeResult = $this->riskService->calculateExpiryRisk($safeBatch, dailyConsumption: 5.0);
+    // Projected consumption: 5 * 60 = 300 >= 50 remaining -> 0% quantity at risk.
+    $safeResult = $this->riskService->calculateExpiryRisk($nearExpiryBatch, dailyConsumption: 5.0);
     expect($safeResult['score'])->toEqual(0.0)
-        ->and($safeResult['category'])->toBe('low');
+        ->and($safeResult['category'])->toBe('moderate');
+
+    $longShelfBatch = StockBatch::factory()->create([
+        'medicine_id' => $medicine->id,
+        'quantity_received' => 100,
+        'quantity_remaining' => 50,
+        'status' => 'received',
+        'expiry_date' => Carbon::today()->addDays(61)->toDateString(),
+    ]);
+    $longShelfResult = $this->riskService->calculateExpiryRisk($longShelfBatch, dailyConsumption: 5.0);
+    expect($longShelfResult['category'])->toBe('low');
 
     // 2. Already expired batch with remaining units: Te <= 0 -> Er = 100%
     $expiredBatch = StockBatch::factory()->create([
@@ -159,6 +167,50 @@ test('it clamps expiry risk between 0 and 100 and handles edge cases', function 
     ]);
     $emptyResult = $this->riskService->calculateExpiryRisk($emptyBatch, dailyConsumption: 5.0);
     expect($emptyResult['score'])->toEqual(0.0);
+});
+
+test('it calculates FEFO queue-aware expiry risk and value at risk', function () {
+    $this->travelTo(Carbon::parse('2026-01-01'));
+
+    $medicine = Medicine::factory()->create([
+        'daily_consumption_rate' => 10.0,
+        'purchase_price' => 12.50,
+        'unit_price' => 20.00,
+    ]);
+
+    $laterBatch = StockBatch::factory()->create([
+        'medicine_id' => $medicine->id,
+        'quantity_received' => 100,
+        'quantity_remaining' => 100,
+        'status' => 'received',
+        'expiry_date' => Carbon::today()->addDays(15)->toDateString(),
+    ]);
+
+    $earlierBatch = StockBatch::factory()->create([
+        'medicine_id' => $medicine->id,
+        'quantity_received' => 100,
+        'quantity_remaining' => 100,
+        'status' => 'received',
+        'expiry_date' => Carbon::today()->addDays(10)->toDateString(),
+    ]);
+
+    $insights = $this->riskService->getDualEngineInsights();
+    $laterInsight = collect($insights['expiry_insights'])->firstWhere('batch_id', $laterBatch->id);
+    $earlierInsight = collect($insights['expiry_insights'])->firstWhere('batch_id', $earlierBatch->id);
+
+    expect($laterInsight)->not->toBeNull()
+        ->and($laterInsight['q_prior'])->toBe(100)
+        ->and($laterInsight['days_to_depletion'])->toBe(20.0)
+        ->and($laterInsight['expiry_risk_ratio'])->toBe(1.3333)
+        ->and($laterInsight['risk_category'])->toBe('high')
+        ->and($laterInsight['at_risk_qty'])->toBe(50.0)
+        ->and($laterInsight['unit_cost'])->toBe(12.5)
+        ->and($laterInsight['at_risk_val'])->toBe(625.0)
+        ->and($earlierInsight['q_prior'])->toBe(0)
+        ->and($earlierInsight['expiry_risk_ratio'])->toBe(1.0)
+        ->and($earlierInsight['risk_category'])->toBe('moderate')
+        ->and($insights['telemetry']['total_financial_loss_at_risk'])->toBe(625.0)
+        ->and($insights['global_risk']['status'])->toBe('danger');
 });
 
 test('it categorizes scores accurately across clinical triage thresholds', function () {

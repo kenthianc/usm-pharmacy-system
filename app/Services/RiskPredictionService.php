@@ -101,10 +101,7 @@ class RiskPredictionService
     }
 
     /**
-     * Calculate Expiry Risk Score (Er) for an individual stock batch.
-     *
-     * Formula:
-     * Er = max(0, min(100, (1 - (Dc * Te) / Ic) * 100))
+     * Calculate FEFO queue-aware expiry risk for an individual stock batch.
      *
      * @return array{
      *     score: float,
@@ -116,52 +113,113 @@ class RiskPredictionService
      *     days_until_expiry: int,
      *     daily_consumption: float,
      *     projected_consumption: float,
-     *     projected_loss_units: float
+     *     projected_loss_units: float,
+     *     q_prior: int,
+     *     days_to_depletion: ?float,
+     *     expiry_risk_ratio: ?float
      * }
      */
-    public function calculateExpiryRisk(StockBatch $batch, ?float $dailyConsumption = null): array
-    {
-        $ic = (int) $batch->quantity_remaining;
+    public function calculateExpiryRisk(
+        StockBatch $batch,
+        ?float $dailyConsumption = null,
+        int $priorUsableStock = 0
+    ): array {
+        $ic = max(0, (int) $batch->quantity_remaining);
         $today = Carbon::today();
         $te = (int) $today->diffInDays($batch->expiry_date, false);
 
         $dc = $dailyConsumption ?? ($batch->medicine ? $this->calculateDailyConsumptionRate($batch->medicine) : 0.0);
+        $qPrior = max(0, $priorUsableStock);
+        $daysToDepletion = $dc > 0.0 ? ($qPrior + $ic) / $dc : null;
+        $expiryRiskRatio = $daysToDepletion !== null && $te > 0
+            ? $daysToDepletion / $te
+            : null;
+        $projectedDemand = $dc * $te;
+        $projectedLossUnits = min(
+            (float) $ic,
+            max(0.0, round($qPrior + $ic - $projectedDemand, 2))
+        );
+        $score = $ic > 0
+            ? round(min(100.0, ($projectedLossUnits / $ic) * 100.0), 2)
+            : 0.0;
 
         if ($ic <= 0) {
-            // No stock left in this batch, zero risk of loss
-            $score = 0.0;
-        } elseif ($te <= 0) {
-            // Already expired with remaining inventory
-            $score = 100.0;
-        } elseif ($dc <= 0.0) {
-            // Zero consumption velocity with active stock -> all units will expire
-            $score = 100.0;
+            $category = 'low';
+        } elseif ($te <= 0 || $dc <= 0.0 || $expiryRiskRatio === null || $expiryRiskRatio > 1.0) {
+            $category = 'high';
+        } elseif ($te <= 60) {
+            $category = 'moderate';
         } else {
-            $projectedDemand = $dc * $te;
-            if ($projectedDemand >= $ic) {
-                $score = 0.0;
-            } else {
-                $rawScore = (1.0 - ($projectedDemand / $ic)) * 100.0;
-                $score = round(max(0.0, min(100.0, $rawScore)), 2);
-            }
+            $category = 'low';
         }
 
-        $triage = $this->categorizeScore($score);
+        $triageScore = match ($category) {
+            'high' => self::THRESHOLD_HIGH + 0.01,
+            'moderate' => self::THRESHOLD_LOW,
+            default => 0.0,
+        };
+        $triage = $this->categorizeScore($triageScore);
+        $action = match ($category) {
+            'high' => 'Prioritize FEFO dispensing and review supplier return options',
+            'moderate' => 'Monitor the FEFO queue and prioritize before expiry',
+            default => 'Standard FEFO dispensing',
+        };
         $projectedConsumption = round($dc * max(0, $te), 2);
-        $projectedLossUnits = max(0.0, round($ic - $projectedConsumption, 2));
 
         return [
             'score' => $score,
-            'category' => $triage['category'],
+            'category' => $category,
             'label' => $triage['label'],
             'badge_class' => $triage['badge_class'],
-            'action' => $triage['action'],
+            'action' => $action,
             'remaining_stock' => $ic,
             'days_until_expiry' => $te,
             'daily_consumption' => round($dc, 2),
             'projected_consumption' => $projectedConsumption,
             'projected_loss_units' => $projectedLossUnits,
+            'q_prior' => $qPrior,
+            'days_to_depletion' => $daysToDepletion !== null ? round($daysToDepletion, 2) : null,
+            'expiry_risk_ratio' => $expiryRiskRatio !== null ? round($expiryRiskRatio, 4) : null,
         ];
+    }
+
+    /**
+     * Calculate queue-aware expiry risks for a medicine's batches in FEFO order.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function calculateExpiryRisksForMedicine(Medicine $medicine, float $dailyConsumption): array
+    {
+        $medicine->loadMissing('stockBatches');
+
+        $batches = $medicine->stockBatches
+            ->sort(function (StockBatch $firstBatch, StockBatch $secondBatch): int {
+                return ($firstBatch->expiry_date <=> $secondBatch->expiry_date)
+                    ?: ($firstBatch->id <=> $secondBatch->id);
+            })
+            ->values();
+
+        $today = Carbon::today();
+        $priorUsableStock = 0;
+        $expiryRisks = [];
+
+        foreach ($batches as $batch) {
+            $expiryRisks[$batch->id] = $this->calculateExpiryRisk(
+                $batch,
+                $dailyConsumption,
+                $priorUsableStock
+            );
+
+            if (
+                $batch->status === 'received'
+                && $batch->expiry_date->greaterThanOrEqualTo($today)
+                && $batch->quantity_remaining > 0
+            ) {
+                $priorUsableStock += (int) $batch->quantity_remaining;
+            }
+        }
+
+        return $expiryRisks;
     }
 
     /**
@@ -253,9 +311,11 @@ class RiskPredictionService
                     $highStockoutCount++;
                 }
 
+                $expiryRisks = $this->calculateExpiryRisksForMedicine($medicine, $dailyConsumption);
+
                 // Update batches associated with this medicine
                 foreach ($medicine->stockBatches as $batch) {
-                    $expiryRisk = $this->calculateExpiryRisk($batch, $dailyConsumption);
+                    $expiryRisk = $expiryRisks[$batch->id];
 
                     $batch->update([
                         'expiry_risk_score' => $expiryRisk['score'],
@@ -311,6 +371,7 @@ class RiskPredictionService
         foreach ($medicines as $med) {
             $dc = (float) ($med->daily_consumption_rate ?? $this->calculateDailyConsumptionRate($med));
             $stockout = $this->calculateStockoutRisk($med, $leadTimeDays, $dc);
+            $expiryRisks = $this->calculateExpiryRisksForMedicine($med, $dc);
 
             $availableStock = (int) $med->available_stock;
             $unit = $med->unit ?? 'units';
@@ -341,10 +402,10 @@ class RiskPredictionService
 
             foreach ($med->stockBatches as $batch) {
                 $totalBatches++;
-                $expiry = $this->calculateExpiryRisk($batch, $dc);
+                $expiry = $expiryRisks[$batch->id];
                 $remaining = (int) $batch->quantity_remaining;
                 $te = (int) Carbon::today()->diffInDays($batch->expiry_date, false);
-                $unitCost = (float) ($med->purchase_price ?? $med->unit_price ?? 0.0);
+                $unitCost = (float) $med->cost_price;
                 $financialLoss = round($expiry['projected_loss_units'] * $unitCost, 2);
 
                 if ($expiry['category'] === 'high') {
@@ -551,7 +612,7 @@ class RiskPredictionService
             } elseif ($expiry['projected_loss_units'] > 0) {
                 $expiryNarrative = "{$expiry['projected_loss_units']} {$med->unit} at risk ({$shelfLifeLabel})";
             } else {
-                $expiryNarrative = "Zero movement ({$shelfLifeLabel})";
+                $expiryNarrative = "Expected depletion before expiry ({$shelfLifeLabel})";
             }
 
             $expiryInsights[] = [
@@ -570,6 +631,9 @@ class RiskPredictionService
                 'daily_consumption' => round((float) ($med->daily_consumption_rate ?? $this->calculateDailyConsumptionRate($med)), 2),
                 'projected_consumption' => $expiry['projected_consumption'],
                 'projected_loss_units' => $expiry['projected_loss_units'],
+                'q_prior' => $expiry['q_prior'],
+                'days_to_depletion' => $expiry['days_to_depletion'],
+                'expiry_risk_ratio' => $expiry['expiry_risk_ratio'],
                 'unit_cost' => $entry['unit_cost'],
                 'financial_loss' => $entry['financial_loss'],
                 'at_risk_qty' => $expiry['projected_loss_units'],
@@ -612,10 +676,7 @@ class RiskPredictionService
         }
 
         // Aggregate Global Risk calculation
-        // Requirements:
-        // * Danger / Red: IF max(S_r) > 70% OR max(E_r) > 70% OR any DoSR <= Lead Time.
-        // * Warning / Amber: IF any S_r or E_r is between 25% and 70%.
-        // * Nominal / Green: ONLY IF all items are < 25%.
+        // High FEFO risk is determined by the queue-aware category, not by the share of one lot at risk.
         $maxSr = ! empty($stockoutInsights) ? max(array_column($stockoutInsights, 'score')) : 0.0;
         $maxEr = ! empty($expiryInsights) ? max(array_column($expiryInsights, 'score')) : 0.0;
 
@@ -627,7 +688,7 @@ class RiskPredictionService
             }
         }
 
-        if ($maxSr > self::THRESHOLD_HIGH || $maxEr > self::THRESHOLD_HIGH || $hasCriticalDosr) {
+        if ($maxSr > self::THRESHOLD_HIGH || $highExpiry > 0 || $hasCriticalDosr) {
             $globalRisk = [
                 'status' => 'danger',
                 'level' => 3,
@@ -636,7 +697,7 @@ class RiskPredictionService
                 'dot_class' => 'bg-rose-500 animate-pulse',
                 'pill_title' => 'Critical risks active: Immediate stock replenishment or batch action needed',
             ];
-        } elseif ($maxSr >= self::THRESHOLD_LOW || $maxEr >= self::THRESHOLD_LOW) {
+        } elseif ($maxSr >= self::THRESHOLD_LOW || $modExpiry > 0) {
             $globalRisk = [
                 'status' => 'warning',
                 'level' => 2,
