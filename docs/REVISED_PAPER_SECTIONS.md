@@ -120,7 +120,7 @@ Let $S$ represent total usable (non-expired) available stock across all active b
 
 #### 3. Expiry Risk Formulation (Batch-Level FEFO Depletion)
 For batch $b$ of medicine $m$ possessing remaining quantity $Q_b$:
-Let $Q_{prior}$ denote the sum of remaining quantities across all batches of medicine $m$ with an expiration date earlier than batch $b$ ($T_{expiry, b}$), as FEFO protocol mandates these be dispensed first.
+Let $Q_{prior}$ denote the sum of remaining quantities across earlier-expiring batches of medicine $m$ that are received, have expiry dates on or after the current date, and have positive remaining stock. These usable lots are dispensed before batch $b$ under FEFO protocol.
 
 * **Projected Depletion Days ($D_b$):**
   $$D_b = \frac{Q_{prior} + Q_b}{DUR}$$
@@ -131,19 +131,20 @@ Let $Q_{prior}$ denote the sum of remaining quantities across all batches of med
 
 * **Expiry Risk Categorization:**
   * **High Risk:** $ER_b > 1.0$ (Projected depletion date exceeds batch expiry; unsold units will expire).
-  * **Moderate Risk:** $ER_b \le 1.0$ and $E_b \le \text{Threshold}_{near\text{-}expiry}$ (Batch can be depleted in time, but falls within the hospital's near-expiry warning window, e.g., $\le 60$ days).
-  * **Low Risk:** $ER_b \le 1.0$ and $E_b > \text{Threshold}_{near\text{-}expiry}$.
+  * **Moderate Risk:** $ER_b \le 1.0$ and $E_b \le 60$ days (Batch can be depleted in time, but falls within the near-expiry warning window).
+  * **Low Risk:** $ER_b \le 1.0$ and $E_b > 60$ days.
 
 * **Unsold Units at Risk ($Q_{risk}$) & Financial Value at Risk ($VaR$):**
   $$Q_{risk} = \min\Bigl(Q_b,\ \max\bigl(0,\ Q_{prior} + Q_b - (DUR \times E_b)\bigr)\Bigr)$$
   $$VaR = Q_{risk} \times \text{Unit Purchase Cost}$$
+  The application uses the medicine's purchase price for unit cost; when it is not set, the model's cost accessor estimates it as 70% of the selling price.
 
 ---
 
 ### 2.3 Recalculation & System Execution
 * **Automated Batch Cycle:** An automated console scheduler executes daily at 00:00 (midnight) via `Schedule::command('pharmacy:predict-risk')->daily()`, persisting updated metrics into the database.
 * **Manual Recalculation:** Authorized inventory managers can trigger an on-demand recalculation via the administrative dashboard.
-* **Verification in Agile Sprint 5:** The engine's calculations will be verified by comparing system triage outputs against manual spreadsheet computations using baseline benchmark datasets.
+* **Verification in Agile Sprint 5:** A deterministic Pest feature benchmark compares engine outputs with a manually calculated scenario and verifies FEFO $Q_{prior}$ accumulation, $ER_b$, $Q_{risk}$, and $VaR$. Validation against the broader spreadsheet benchmark datasets remains pending.
 
 ---
 

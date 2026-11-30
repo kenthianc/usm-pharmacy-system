@@ -11,10 +11,11 @@ Phased execution plan aligning the codebase, evaluation artifacts, and capstone 
 - [ ] Add Pest feature tests in `tests/Feature/StorefrontTest.php` verifying red-flag bypass and rate-limit behavior.
 
 ## Phase 2: Dual-Risk Engine Mathematical Alignment (Sprint 5 Verification)
-- [ ] Enhance `RiskPredictionService::calculateExpiryRisk()` to compute FEFO queue-aware depletion ($D_b = \frac{Q_{prior} + Q_b}{DUR}$) by summing remaining quantities of earlier-expiring batches ($Q_{prior}$).
-- [ ] Align $ER_b = D_b / E_b$, Unsold Units at Risk ($Q_{risk}$), and Value at Risk ($VaR$) formulas with Part 2 of `docs/REVISED_PAPER_SECTIONS.md`.
+- [x] Enhance `RiskPredictionService` to compute FEFO queue-aware depletion ($D_b = \frac{Q_{prior} + Q_b}{DUR}$) from usable, earlier-expiring batches.
+- [x] Align $ER_b = D_b / E_b$, Unsold Units at Risk ($Q_{risk}$), and purchase-cost Value at Risk ($VaR$) formulas with Part 2 of `docs/REVISED_PAPER_SECTIONS.md`.
 - [ ] Support dynamic Safety Stock ($SS = Z \times \sigma_d \times \sqrt{L}$, $Z = 1.65$) alongside configured `reorder_level`.
-- [ ] Add benchmark unit/feature tests verifying engine calculations against manual spreadsheet datasets.
+- [x] Add a deterministic Pest feature benchmark verifying FEFO queue accumulation and expiry-risk outputs in `tests/Feature/DualRiskPredictionEngineTest.php`.
+- [ ] Validate the engine against the broader manual spreadsheet benchmark datasets.
 
 ## Phase 3: UAT Execution & Staging Preparation
 - [ ] Reset staging database with strictly synthetic records (`php artisan migrate:fresh --seed`) for RA 10173 compliance.

@@ -122,7 +122,7 @@ Consumes `stock_movements`, `stock_batches`, and `medicines.reorder_level` to pr
 
 | File | Role |
 |---|---|
-| `app/Services/RiskPredictionService.php` | Calculates Daily Consumption Rate ($D_c$), Stockout Risk ($S_r$), and Batch Expiry Risk ($E_r$) |
+| `app/Services/RiskPredictionService.php` | Calculates Daily Consumption Rate ($D_c$), Stockout Risk ($S_r$), and FEFO queue-aware batch expiry risk ($Q_{prior}$, $ER_b$, $Q_{risk}$, and cost-based $VaR$) |
 | `app/Http/Controllers/InventoryController.php` | Actions for `riskEngineHub` (`/inventory/risk-engine`) and `recalculateRiskEngine` |
 | `resources/views/inventory/risk-engine.blade.php` | Interactive risk telemetry dashboard, quadrant distribution, and financial exposure |
 | `resources/views/components/risk-summary-pill.blade.php` | Global risk status indicator rendered across all staff layouts |

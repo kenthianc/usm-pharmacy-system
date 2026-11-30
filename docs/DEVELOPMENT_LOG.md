@@ -43,3 +43,8 @@ Chronological engineering log of development sessions and milestones.
 ### Session 9 — 2026-11-30: Build Fix & Documentation Standardization
 - Resolved Vite/PostCSS Tailwind v4 conflict by removing unused `@tailwindcss/vite` from `package.json` and verifying `npm run build` on Tailwind CSS v3.4.19.
 - Standardized `docs/` structure (`ARCHITECTURE.md`, `DATA_MODEL.md`, `DECISIONS.md`, `DEVELOPMENT_LOG.md`, `DEVELOPMENT_SETUP.md`, `PROJECT_STATUS.md`, `ROADMAP.md`, `SECURITY.md`, `TESTING.md`) and added root `CHANGELOG.md`.
+
+### Session 10 — 2026-11-30: FEFO Queue-Aware Expiry Risk
+- Updated `RiskPredictionService` to accumulate usable earlier-expiry stock in FEFO order and classify expiry risk using depletion days, expiry horizon, and the 60-day near-expiry threshold.
+- Calculated unsold units at risk and financial exposure using the medicine's purchase-cost accessor.
+- Added a deterministic benchmark feature test for `Q_prior`, depletion time, expiry-risk ratio, at-risk units, and value at risk; verified 28 affected feature tests (202 assertions).

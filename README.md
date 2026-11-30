@@ -1,6 +1,6 @@
 # USM Hospital Pharmacy Management System
 
-A capstone project for the **University of Southern Mindanao** that digitises and streamlines hospital pharmacy operations. The system covers digital prescription routing (nurse → pharmacy queue), FEFO-automated inventory and dispensing, a Point-of-Sale interface for both prescription and OTC transactions, and lays the data foundation for a planned dual-risk prediction engine (expiry + stockout), a patient-facing portal, and an AI chatbot for staff and patients.
+A capstone project for the **University of Southern Mindanao** that digitises and streamlines hospital pharmacy operations. The system covers digital prescription routing (nurse → pharmacy queue), FEFO-automated inventory and dispensing, a Point-of-Sale interface for both prescription and OTC transactions, a dual-risk prediction engine (expiry + stockout), a patient-facing portal, and an AI chatbot for staff and patients.
 
 ## Tech Stack
 
