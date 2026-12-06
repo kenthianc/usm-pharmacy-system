@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <x-favicon />
     <title>USM Hospital Management System with Dual Risk Prediction</title>
     <meta name="description" content="AI-powered pharmacy portal for USM students and staff.">
     <!-- Optimized Asynchronous Fonts -->
@@ -20,7 +21,7 @@
         .navbar-inner{max-width:1280px;margin:0 auto;padding:.75rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
         .nav-brand{display:flex;align-items:center;gap:.75rem;text-decoration:none}
         .nav-brand-logo{width:40px;height:40px;background:rgba(255,255,255,.12);border-radius:10px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.2)}
-        .nav-brand-logo svg{width:26px;height:26px}
+        .nav-brand-logo img{width:100%;height:100%;object-fit:contain;border-radius:9px;background:#fff}
         .nav-brand-name{font-weight:700;font-size:.875rem;color:var(--y4);line-height:1.2}
         .nav-brand-sub{font-size:.7rem;color:#bbf7d0}
         .nav-links{display:flex;align-items:center;gap:1.5rem}
@@ -154,10 +155,7 @@
     <div class="navbar-inner">
         <a href="{{ route('home') }}" class="nav-brand">
             <div class="nav-brand-logo">
-                <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M16 3L4 8v8c0 6.627 5.373 12 12 12s12-5.373 12-12V8L16 3z" stroke="#facc15" stroke-width="2" stroke-linejoin="round"/>
-                    <path d="M11 16l3 3 7-7" stroke="#facc15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
+                <x-application-logo class="w-full h-full rounded-lg bg-white" />
             </div>
             <div>
                 <div class="nav-brand-name">USM Hospital</div>

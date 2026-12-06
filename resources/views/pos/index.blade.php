@@ -5,6 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <x-favicon />
 
     <title>USM Pharmacy - POS Terminal & Dispensary</title>
 
@@ -99,10 +100,7 @@
                 </a>
 
                 <div class="flex items-center gap-3">
-                    <div
-                        class="w-10 h-10 rounded-xl bg-amber-400 text-emerald-950 flex items-center justify-center font-black text-xl shadow-md border-2 border-amber-300">
-                        ℞
-                    </div>
+                    <x-application-logo class="w-10 h-10 rounded-xl bg-white shadow-md border-2 border-amber-300 shrink-0" />
                     <div class="leading-none">
                         <div class="flex items-center gap-2">
                             <span class="text-xl font-black text-amber-400 tracking-tight">USM</span>
@@ -811,9 +809,7 @@
                                     
                                     <!-- USM Health Services Pharmacy -->
                                     <div class="mt-2.5">
-                                        <div class="w-7 h-7 rounded-lg bg-emerald-800 text-amber-300 mx-auto flex items-center justify-center font-black text-xs shadow-xs mb-1">
-                                            ℞
-                                        </div>
+                                        <x-application-logo class="w-8 h-8 rounded-lg bg-white shadow-xs mx-auto mb-1" />
                                         <h3 class="text-sm font-black text-slate-900 leading-snug">USM Health Services Pharmacy</h3>
                                         <p class="text-[11px] text-emerald-700 font-bold mt-0.5">Kabacan, Cotabato</p>
                                     </div>

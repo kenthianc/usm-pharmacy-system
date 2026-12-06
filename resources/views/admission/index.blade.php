@@ -19,10 +19,6 @@
                     <div>
                         <div class="flex items-center gap-2 flex-wrap">
                             <h1 class="text-sm font-extrabold uppercase tracking-wide text-slate-800">Admission Command Center</h1>
-                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                                Clinical Intake Live
-                            </span>
                         </div>
                         <p class="text-xs text-slate-500 mt-0.5">Real-time bed telemetry, emergency triage allotment, and floor nurse endorsements.</p>
                     </div>

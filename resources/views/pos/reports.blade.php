@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <x-favicon />
 
     <title>POS & Sales Reports - USM Pharmacy</title>
 
@@ -45,9 +46,7 @@
         <div class="h-5 w-px bg-green-800"></div>
 
         <div class="flex items-center gap-2">
-            <div class="w-7 h-7 rounded-lg bg-yellow-500 text-green-950 flex items-center justify-center font-bold text-sm shadow-sm border border-yellow-300">
-                ℞
-            </div>
+            <x-application-logo class="w-8 h-8 rounded-lg bg-white shadow-sm border border-yellow-300 shrink-0" />
             <div class="flex items-center gap-1.5">
                 <span class="text-sm font-extrabold text-yellow-400 tracking-tight">USM</span>
                 <span class="text-green-500 text-sm font-semibold">/</span>

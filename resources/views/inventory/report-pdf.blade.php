@@ -268,11 +268,20 @@
     <table class="header-table">
         <tr>
             <td style="width: 58%;">
-                <div class="brand-title">USM Hospital Pharmacy</div>
-                <div class="brand-subtitle">University of Southern Mindanao &bull; Kabacan, Cotabato, Philippines</div>
-                <div style="margin-top: 5px;">
-                    <span class="report-badge">Official Inventory & Valuation Report</span>
-                </div>
+                <table style="border-collapse: collapse;">
+                    <tr>
+                        <td style="padding-right: 10px;">
+                            <img src="{{ public_path('images/usm-hospital-logo.jpg') }}" alt="USM Hospital logo" style="width: 58px; height: 58px;">
+                        </td>
+                        <td>
+                            <div class="brand-title">USM Hospital Pharmacy</div>
+                            <div class="brand-subtitle">University of Southern Mindanao &bull; Kabacan, Cotabato, Philippines</div>
+                            <div style="margin-top: 5px;">
+                                <span class="report-badge">Official Inventory & Valuation Report</span>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
             </td>
             <td style="width: 42%;" class="meta-text">
                 <div><strong>Report Date:</strong> {{ $generatedAt->format('F d, Y \a\t h:i A') }}</div>

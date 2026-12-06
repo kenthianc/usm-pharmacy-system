@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <x-favicon />
     <title>Patient Registration &mdash; USM Hospital &amp; Health Services Pharmacy</title>
 
     <!-- Fonts -->
@@ -35,9 +36,7 @@
     <!-- Top Navigation Header -->
     <header class="w-full max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-2 flex items-center justify-between">
         <a href="{{ route('home') }}" class="flex items-center gap-3 group">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-800 to-green-900 text-yellow-400 flex items-center justify-center font-black text-xl shadow-md shadow-emerald-950/20 border border-emerald-700/60 group-hover:scale-105 transition-transform shrink-0">
-                ℞
-            </div>
+            <x-application-logo class="w-10 h-10 rounded-xl bg-white shadow-md shadow-emerald-950/20 border border-emerald-700/60 group-hover:scale-105 transition-transform shrink-0" />
             <div>
                 <div class="flex items-center gap-2">
                     <span class="text-base font-extrabold tracking-tight text-slate-900 leading-none">USM Pharmacy</span>

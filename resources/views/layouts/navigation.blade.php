@@ -6,9 +6,7 @@
                 <!-- Brand / Logo -->
                 <div class="shrink-0 flex items-center">
                     <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5 group">
-                        <div class="w-9 h-9 rounded-lg bg-yellow-500 text-green-950 flex items-center justify-center font-bold text-lg shadow-sm border border-yellow-300 group-hover:bg-yellow-400 transition-colors">
-                            ℞
-                        </div>
+                        <x-application-logo class="w-9 h-9 rounded-lg bg-white shadow-sm border border-yellow-300 transition-transform group-hover:scale-105" />
                         <div class="hidden sm:block">
                             <p class="font-bold text-yellow-400 text-sm leading-tight whitespace-nowrap">USM Pharmacy</p>
                             <p class="text-green-300 text-xs whitespace-nowrap">

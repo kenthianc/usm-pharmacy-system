@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <x-favicon />
 
     <title>{{ $title ?? 'Admission & Bed Management — USM Hospital' }}</title>
 
@@ -43,11 +44,7 @@
         <!-- Logo & Branding -->
         <div class="flex items-center justify-between h-16 px-4 border-b border-[#0b5c35] bg-[#064e2b] shrink-0">
             <a href="{{ route('admission.index') }}" class="flex items-center gap-3 overflow-hidden">
-                <div class="w-9 h-9 rounded-lg bg-emerald-800/90 border border-amber-400/40 flex items-center justify-center text-amber-300 font-bold text-base shadow-sm shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
-                    </svg>
-                </div>
+                <x-application-logo class="w-9 h-9 rounded-lg bg-white border border-amber-400/40 shadow-sm shrink-0" />
                 <div class="transition-opacity duration-200" x-show="sidebarOpen" x-transition>
                     <div class="text-sm font-bold tracking-tight text-amber-400 leading-tight">USM Hospital</div>
                     <div class="text-[11px] font-semibold text-emerald-200 flex items-center gap-1.5 mt-0.5">

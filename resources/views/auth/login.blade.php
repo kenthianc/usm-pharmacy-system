@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <x-favicon />
     <title>Sign In &mdash; USM Hospital Management System</title>
 
     <!-- Fonts -->
@@ -32,11 +33,7 @@
         <div class="relative z-10">
             <div class="flex items-center justify-between gap-4">
                 <a href="{{ route('home') }}" class="flex items-center gap-3.5 group">
-                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-yellow-300 to-yellow-500 text-green-950 flex items-center justify-center shadow-lg shadow-yellow-500/20 border-2 border-yellow-200/80 transform group-hover:scale-105 transition-transform duration-200 shrink-0">
-                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 6v12M6 12h12"/>
-                        </svg>
-                    </div>
+                    <x-application-logo class="w-11 h-11 rounded-2xl bg-white shadow-lg shadow-yellow-500/20 border-2 border-yellow-200/80 transform group-hover:scale-105 transition-transform duration-200 shrink-0" />
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="text-lg font-black tracking-tight text-white leading-none">USM Hospital</span>
@@ -59,12 +56,9 @@
             </div>
         </div>
 
-        <!-- Left Middle: Compelling Value Proposition & Feature Cards -->
+        <!-- Left Middle: Compelling Value Proposition -->
         <div class="relative z-10 my-10 sm:my-14 space-y-8">
             <div class="space-y-4 max-w-xl">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-yellow-400/15 border border-yellow-400/30 text-yellow-300 text-xs font-bold uppercase tracking-wider">
-                    <span>Clinical Operations &amp; Dual-Risk Intelligence</span>
-                </div>
                 <h1 class="text-3xl sm:text-4xl xl:text-5xl font-extrabold tracking-tight text-white leading-[1.15]">
                     Advancing Hospital Care &amp; <span class="text-yellow-400">Predictive Intelligence</span>
                 </h1>
@@ -72,72 +66,11 @@
                     The integrated medical platform connecting Patient Admission, Nurse Stations, Ward Bed Telemetry, Pharmacy POS, and Warehouse Inventory with Dual-Risk Forecasting.
                 </p>
             </div>
-
-            <!-- 4 Grid Feature Highlights -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-w-2xl">
-                <!-- Feature 1: Admission & Bed Telemetry -->
-                <div class="p-4 rounded-2xl transition-colors backdrop-blur-md flex items-start gap-3.5"
-                     style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16);">
-                    <div class="w-9 h-9 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center shrink-0 border border-amber-400/30">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <h2 class="text-xs font-bold text-white tracking-wide">Admission &amp; Beds</h2>
-                        <p class="text-[11px] text-emerald-100/80 mt-0.5 leading-snug">Patient classification, respiratory status &amp; vitals, and real-time bed assignment.</p>
-                    </div>
-                </div>
-
-                <!-- Feature 2: Nurse Clinical Station -->
-                <div class="p-4 rounded-2xl transition-colors backdrop-blur-md flex items-start gap-3.5"
-                     style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16);">
-                    <div class="w-9 h-9 rounded-xl bg-emerald-400/20 text-emerald-300 flex items-center justify-center shrink-0 border border-emerald-400/30">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <h2 class="text-xs font-bold text-white tracking-wide">Nurse Clinical Station</h2>
-                        <p class="text-[11px] text-emerald-100/80 mt-0.5 leading-snug">Shift endorsement handoffs, bedside clinical charting, and doctor prescription routing.</p>
-                    </div>
-                </div>
-
-                <!-- Feature 3: Pharmacy POS & FEFO -->
-                <div class="p-4 rounded-2xl transition-colors backdrop-blur-md flex items-start gap-3.5"
-                     style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16);">
-                    <div class="w-9 h-9 rounded-xl bg-yellow-400/20 text-yellow-300 flex items-center justify-center shrink-0 border border-yellow-400/30">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/>
-                            <path d="m8.5 8.5 7 7"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <h2 class="text-xs font-bold text-white tracking-wide">Pharmacy POS &amp; FEFO</h2>
-                        <p class="text-[11px] text-emerald-100/80 mt-0.5 leading-snug">Prescription queue verification, FEFO batch dispensing, and over-the-counter sales.</p>
-                    </div>
-                </div>
-
-                <!-- Feature 4: Dual-Risk Forecasting -->
-                <div class="p-4 rounded-2xl transition-colors backdrop-blur-md flex items-start gap-3.5"
-                     style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16);">
-                    <div class="w-9 h-9 rounded-xl bg-teal-400/20 text-teal-300 flex items-center justify-center shrink-0 border border-teal-400/30">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M3 3v18h18"/>
-                            <path d="m19 9-5 5-4-4-3 3"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <h2 class="text-xs font-bold text-white tracking-wide">Dual-Risk Forecasting</h2>
-                        <p class="text-[11px] text-emerald-100/80 mt-0.5 leading-snug">Predictive stockout horizon and batch expiration vulnerability forecasting.</p>
-                    </div>
-                </div>
-            </div>
         </div>
 
         <!-- Left Bottom: Institutional Trust Statement -->
         <div class="relative z-10 pt-6 border-t border-emerald-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-emerald-200/75">
-            <p>USM Hospital Complex &bull; Kabacan, North Cotabato</p>
+            <p>USM Hospital &bull; Kabacan, North Cotabato</p>
             <span class="font-medium text-amber-300">Authorized Personnel Only</span>
         </div>
     </div>
@@ -288,80 +221,6 @@
                 </button>
             </form>
 
-            <!-- ── 1-CLICK DEMO CREDENTIALS AUTOFILL ── -->
-            <div class="pt-4 border-t border-slate-200/80 space-y-2.5">
-                <div class="flex items-center justify-between">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                        Demo Accounts &bull; Click to Autofill
-                    </span>
-                    <span class="text-[10px] text-amber-600 font-bold bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">
-                        1-Click Access
-                    </span>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2">
-                    <!-- Admin (Full Width Accent) -->
-                    <button type="button"
-                            onclick="autofillLogin('admin@usm.edu.ph', 'admin123')"
-                            class="col-span-2 p-2.5 rounded-xl bg-amber-50/80 hover:bg-amber-100/80 border border-amber-300 text-left transition-all hover:shadow-xs group cursor-pointer flex items-center justify-between">
-                        <div class="flex items-center gap-2.5">
-                            <span class="text-base">👑</span>
-                            <div>
-                                <div class="text-xs font-bold text-amber-950 group-hover:text-amber-900">Administrator</div>
-                                <div class="text-[10px] text-amber-800/80 font-mono">admin@usm.edu.ph</div>
-                            </div>
-                        </div>
-                        <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-yellow-400 text-green-950 shadow-2xs">
-                            Admin Portal
-                        </span>
-                    </button>
-
-                    <!-- Admission Staff -->
-                    <button type="button"
-                            onclick="autofillLogin('admission001@usm.edu.ph', 'admission123')"
-                            class="p-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 hover:border-emerald-300 border border-slate-200 text-left transition-all cursor-pointer group">
-                        <div class="flex items-center gap-1.5">
-                            <span>🏨</span>
-                            <span class="text-xs font-bold text-slate-800 group-hover:text-emerald-900">Admission Staff</span>
-                        </div>
-                        <div class="text-[10px] text-slate-500 font-mono truncate mt-0.5">admission001@usm.edu.ph</div>
-                    </button>
-
-                    <!-- Nurse -->
-                    <button type="button"
-                            onclick="autofillLogin('nurse001@usm.edu.ph', 'nurse123')"
-                            class="p-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 hover:border-emerald-300 border border-slate-200 text-left transition-all cursor-pointer group">
-                        <div class="flex items-center gap-1.5">
-                            <span>🩺</span>
-                            <span class="text-xs font-bold text-slate-800 group-hover:text-emerald-900">Nurse</span>
-                        </div>
-                        <div class="text-[10px] text-slate-500 font-mono truncate mt-0.5">nurse001@usm.edu.ph</div>
-                    </button>
-
-                    <!-- Pharmacist -->
-                    <button type="button"
-                            onclick="autofillLogin('pharm001@usm.edu.ph', 'pharm123')"
-                            class="p-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 hover:border-emerald-300 border border-slate-200 text-left transition-all cursor-pointer group">
-                        <div class="flex items-center gap-1.5">
-                            <span>💊</span>
-                            <span class="text-xs font-bold text-slate-800 group-hover:text-emerald-900">Pharmacist</span>
-                        </div>
-                        <div class="text-[10px] text-slate-500 font-mono truncate mt-0.5">pharm001@usm.edu.ph</div>
-                    </button>
-
-                    <!-- Stock Manager -->
-                    <button type="button"
-                            onclick="autofillLogin('stock001@usm.edu.ph', 'stock123')"
-                            class="p-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 hover:border-emerald-300 border border-slate-200 text-left transition-all cursor-pointer group">
-                        <div class="flex items-center gap-1.5">
-                            <span>📦</span>
-                            <span class="text-xs font-bold text-slate-800 group-hover:text-emerald-900">Stock Manager</span>
-                        </div>
-                        <div class="text-[10px] text-slate-500 font-mono truncate mt-0.5">stock001@usm.edu.ph</div>
-                    </button>
-                </div>
-            </div>
-
         </div>
 
         <!-- Right Bottom: Footer Copyright -->
@@ -373,7 +232,6 @@
 </div>
 
 <script>
-    const emailInput = document.getElementById('email');
     const passwordInput = document.getElementById('password');
     const eyeIcon = document.getElementById('eyeIcon');
     const eyeOffIcon = document.getElementById('eyeOffIcon');
@@ -385,21 +243,6 @@
         eyeOffIcon.style.display = isPassword ? 'block' : 'none';
     }
 
-    function autofillLogin(email, password) {
-        emailInput.value = email;
-        passwordInput.value = password;
-
-        const serverError = document.getElementById('errorBanner');
-        if (serverError) serverError.style.display = 'none';
-
-        // Flash highlight animation
-        emailInput.classList.add('ring-2', 'ring-amber-400', 'bg-amber-50');
-        passwordInput.classList.add('ring-2', 'ring-amber-400', 'bg-amber-50');
-        setTimeout(() => {
-            emailInput.classList.remove('ring-2', 'ring-amber-400', 'bg-amber-50');
-            passwordInput.classList.remove('ring-2', 'ring-amber-400', 'bg-amber-50');
-        }, 500);
-    }
 </script>
 
 </body>

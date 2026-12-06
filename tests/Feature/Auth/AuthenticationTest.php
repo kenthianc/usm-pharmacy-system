@@ -3,9 +3,11 @@
 use App\Models\User;
 
 test('login screen can be rendered', function () {
-    $response = $this->get('/login');
-
-    $response->assertStatus(200);
+    $this->get('/login')
+        ->assertSee('Sign In to Portal')
+        ->assertSee('images/usm-hospital-logo.jpg')
+        ->assertDontSee('Demo Accounts')
+        ->assertDontSee('admin@usm.edu.ph');
 });
 
 test('users can authenticate using the login screen', function () {

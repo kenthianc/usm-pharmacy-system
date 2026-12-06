@@ -6,6 +6,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <x-favicon />
 
     <title>{{ $title }}</title>
 
@@ -52,9 +53,7 @@
         <!-- Logo & Branding -->
         <div class="flex items-center justify-between h-16 px-4 border-b border-[#0b5c35] bg-[#064e2b] shrink-0">
             <a href="{{ route('dashboard') }}" class="flex items-center gap-3 overflow-hidden">
-                <div class="w-9 h-9 rounded-lg bg-yellow-500 text-green-950 flex items-center justify-center font-bold text-lg shadow-sm border border-yellow-300 shrink-0">
-                    📦
-                </div>
+                <x-application-logo class="w-9 h-9 rounded-lg bg-white shadow-sm border border-yellow-300 shrink-0" />
                 <div class="transition-opacity duration-200" x-show="sidebarOpen" x-transition>
                     <div class="text-sm font-bold tracking-tight text-yellow-400 leading-tight">USM Pharmacy</div>
                     <div class="text-[11px] font-semibold text-emerald-300/90 flex items-center gap-1.5">

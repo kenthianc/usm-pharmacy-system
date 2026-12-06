@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <x-favicon />
 
     <title>USM Pharmacy — Store</title>
 
@@ -121,12 +122,7 @@
         <!-- Logo & Branding -->
         <div class="flex items-center justify-between h-16 px-4 border-b border-[#0b5c35] bg-[#064e2b] shrink-0">
             <a href="javascript:void(0)" @click="setView('dashboard')" class="flex items-center gap-3 overflow-hidden">
-                <div class="w-9 h-9 rounded-lg bg-yellow-500 text-green-950 flex items-center justify-center font-bold text-lg shadow-sm border border-yellow-300 shrink-0">
-                    <svg viewBox="0 0 32 32" class="w-6 h-6 text-green-950" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M16 3L4 8v8c0 6.627 5.373 12 12 12s12-5.373 12-12V8L16 3z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
-                        <path d="M11 16l3 3 7-7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </div>
+                <x-application-logo class="w-9 h-9 rounded-lg bg-white shadow-sm border border-yellow-300 shrink-0" />
                 <div class="transition-opacity duration-200" x-show="sidebarOpen" x-transition>
                     <div class="text-sm font-bold tracking-tight text-yellow-400 leading-tight">USM Pharmacy</div>
                     <div class="text-[11px] font-semibold text-emerald-300/90 flex items-center gap-1.5">

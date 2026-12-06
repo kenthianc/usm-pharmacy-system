@@ -20,31 +20,31 @@ class DatabaseSeeder extends Seeder
         $demoUsers = [
             [
                 'name' => 'Admission Officer 001',
-                'email' => 'admission001@usm.edu.ph',
+                'email' => 'admission@usm.edu.ph',
                 'password' => 'admission123',
                 'role' => 'admission',
             ],
             [
                 'name' => 'Nurse 001',
-                'email' => 'nurse001@usm.edu.ph',
+                'email' => 'nurse@usm.edu.ph',
                 'password' => 'nurse123',
                 'role' => 'nurse',
             ],
             [
                 'name' => 'Pharmacist 001',
-                'email' => 'pharm001@usm.edu.ph',
+                'email' => 'pharmacist@usm.edu.ph',
                 'password' => 'pharm123',
                 'role' => 'pharmacist',
             ],
             [
                 'name' => 'Stock Keeper 001',
-                'email' => 'stock001@usm.edu.ph',
+                'email' => 'stockkeeper@usm.edu.ph',
                 'password' => 'stock123',
                 'role' => 'stock_manager',
             ],
             [
                 'name' => 'Patient 001',
-                'email' => 'patient001@student.usm.edu.ph',
+                'email' => 'patient@student.usm.edu.ph',
                 'password' => 'patient123',
                 'role' => 'patient',
             ],

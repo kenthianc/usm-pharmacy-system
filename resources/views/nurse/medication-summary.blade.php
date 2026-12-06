@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <x-favicon />
     <title>Medication Summary &bull; {{ $admission->patient->name }} &bull; USM Hospital</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
@@ -36,9 +37,7 @@
         <!-- Header -->
         <div class="border-b-2 border-emerald-800 pb-4 flex items-center justify-between">
             <div class="flex items-center gap-3.5">
-                <div class="w-12 h-12 rounded-xl bg-emerald-900 text-amber-400 font-bold flex items-center justify-center text-xl shrink-0 font-serif border border-amber-400/40">
-                    USM
-                </div>
+                <x-application-logo class="w-12 h-12 rounded-xl bg-white border border-emerald-200 shrink-0" />
                 <div>
                     <h1 class="text-lg font-black text-emerald-950 uppercase tracking-tight">University of Southern Mindanao Hospital</h1>
                     <p class="text-xs text-slate-600 font-medium">Clinical Services &bull; Dispensary Division &bull; Kabacan, North Cotabato 9407</p>

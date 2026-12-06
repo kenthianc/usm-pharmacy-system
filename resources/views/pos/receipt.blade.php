@@ -10,6 +10,7 @@
             <div class="bg-white shadow sm:rounded-lg p-8 print:shadow-none print:p-0">
                 <!-- Receipt Header -->
                 <div class="text-center mb-8 border-b pb-4">
+                    <x-application-logo class="w-14 h-14 rounded-xl bg-white object-contain mx-auto mb-2" />
                     <h1 class="text-2xl font-bold uppercase tracking-wider">USM Pharmacy</h1>
                     <p class="text-sm text-gray-600">University of Southern Mindanao</p>
                     <p class="text-sm text-gray-600">Kabacan, Cotabato</p>
