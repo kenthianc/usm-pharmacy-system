@@ -223,13 +223,21 @@
 
         /* ── MAIN CONTENT ── */
         .main-container {
-            max-width: 1280px;
+            max-width: 1440px;
             margin: 0 auto;
             width: 100%;
-            padding: 1.5rem;
+            padding: 1.5rem 2rem;
             display: flex;
             gap: 1.75rem;
             flex: 1;
+        }
+
+        @media (min-width: 1280px) {
+            .main-container { padding-inline: 3rem; }
+        }
+
+        @media (max-width: 639px) {
+            .main-container { padding-inline: 1rem; }
         }
 
         /* ── SIDEBAR ── */
@@ -386,6 +394,8 @@
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 1rem;
+            content-visibility: auto;
+            contain-intrinsic-size: 0 1000px;
         }
         @media (min-width: 640px) {
             .products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }

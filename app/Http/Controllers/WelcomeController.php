@@ -39,7 +39,22 @@ class WelcomeController extends Controller
         $dbMedicines = Cache::remember(
             'storefront.database_medicines',
             now()->addSeconds(60),
-            fn () => Medicine::with('stockBatches')->get()
+            function () {
+                $today = now()->toDateString();
+
+                return Medicine::with('stockBatches')->get()->map(function (Medicine $medicine) use ($today): array {
+                    return [
+                        'name' => $medicine->name,
+                        'generic_name' => $medicine->generic_name,
+                        'unit_price' => (float) $medicine->unit_price,
+                        'available_stock' => (int) $medicine->stockBatches
+                            ->where('status', 'received')
+                            ->filter(fn ($batch) => $batch->expiry_date?->toDateString() >= $today)
+                            ->where('quantity_remaining', '>', 0)
+                            ->sum('quantity_remaining'),
+                    ];
+                })->all();
+            }
         );
 
         $figmaCatalog = [
@@ -632,20 +647,16 @@ class WelcomeController extends Controller
         $items = collect($figmaCatalog);
         $today = now()->toDateString();
 
-        foreach ($dbMedicines as $dbMed) {
-            $existingIndex = $items->search(function ($item) use ($dbMed) {
-                return strtolower(trim($item['name'])) === strtolower(trim($dbMed->name))
-                    || (isset($dbMed->generic_name) && strtolower(trim($item['generic_name'])) === strtolower(trim($dbMed->generic_name)));
+        foreach ($dbMedicines as $dbMedicine) {
+            $existingIndex = $items->search(function ($item) use ($dbMedicine) {
+                return strtolower(trim($item['name'])) === strtolower(trim($dbMedicine['name']))
+                    || (! empty($dbMedicine['generic_name']) && strtolower(trim($item['generic_name'])) === strtolower(trim($dbMedicine['generic_name'])));
             });
 
             if ($existingIndex !== false) {
                 $item = $items->get($existingIndex);
-                $item['available_stock'] = $dbMed->stockBatches
-                    ->where('status', 'received')
-                    ->where('expiry_date', '>=', $today)
-                    ->where('quantity_remaining', '>', 0)
-                    ->sum('quantity_remaining');
-                $item['unit_price'] = (float) $dbMed->unit_price;
+                $item['available_stock'] = $dbMedicine['available_stock'];
+                $item['unit_price'] = $dbMedicine['unit_price'];
                 $items->put($existingIndex, $item);
             }
         }
