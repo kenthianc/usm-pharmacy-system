@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Medicine;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
 
 class WelcomeController extends Controller
@@ -35,7 +36,11 @@ class WelcomeController extends Controller
      */
     private function mappedMedicines(): Collection
     {
-        $dbMedicines = Medicine::with('stockBatches')->get();
+        $dbMedicines = Cache::remember(
+            'storefront.database_medicines',
+            now()->addSeconds(60),
+            fn () => Medicine::with('stockBatches')->get()
+        );
 
         $figmaCatalog = [
             // IV Fluids
@@ -625,6 +630,8 @@ class WelcomeController extends Controller
 
         // Overlay with any live database medicines if available
         $items = collect($figmaCatalog);
+        $today = now()->toDateString();
+
         foreach ($dbMedicines as $dbMed) {
             $existingIndex = $items->search(function ($item) use ($dbMed) {
                 return strtolower(trim($item['name'])) === strtolower(trim($dbMed->name))
@@ -633,7 +640,11 @@ class WelcomeController extends Controller
 
             if ($existingIndex !== false) {
                 $item = $items->get($existingIndex);
-                $item['available_stock'] = $dbMed->available_stock;
+                $item['available_stock'] = $dbMed->stockBatches
+                    ->where('status', 'received')
+                    ->where('expiry_date', '>=', $today)
+                    ->where('quantity_remaining', '>', 0)
+                    ->sum('quantity_remaining');
                 $item['unit_price'] = (float) $dbMed->unit_price;
                 $items->put($existingIndex, $item);
             }

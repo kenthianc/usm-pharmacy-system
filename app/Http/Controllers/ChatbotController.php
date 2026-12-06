@@ -6,6 +6,7 @@ use App\Models\Medicine;
 use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
@@ -86,20 +87,28 @@ class ChatbotController extends Controller
      */
     protected function queryGemini(string $query, string $apiKey, string $model): ?string
     {
-        $medicines = Medicine::with(['stockBatches' => function ($q) {
-            $q->where('quantity_remaining', '>', 0)
-                ->where('expiry_date', '>=', now()->toDateString());
-        }])->get()->map(function ($m) {
-            return [
-                'name' => $m->name,
-                'generic_name' => $m->generic_name,
-                'category' => $m->category,
-                'unit_price' => (float) $m->unit_price,
-                'unit' => $m->unit,
-                'stock' => (int) $m->available_stock,
-                'rx_required' => (bool) $m->rx_required,
-            ];
-        });
+        $medicines = Cache::remember(
+            'chatbot.inventory_context',
+            now()->addSeconds(30),
+            function () {
+                $today = now()->toDateString();
+
+                return Medicine::with('stockBatches')->get()->map(function ($m) use ($today) {
+                    return [
+                        'name' => $m->name,
+                        'generic_name' => $m->generic_name,
+                        'category' => $m->category,
+                        'unit_price' => (float) $m->unit_price,
+                        'unit' => $m->unit,
+                        'stock' => (int) $m->stockBatches
+                            ->where('quantity_remaining', '>', 0)
+                            ->where('expiry_date', '>=', $today)
+                            ->sum('quantity_remaining'),
+                        'rx_required' => (bool) $m->rx_required,
+                    ];
+                })->values()->all();
+            }
+        );
 
         $systemPrompt = "You are the USM Hospital & Pharmacy Store AI Assistant for University of Southern Mindanao Hospital.
 STRICT RULES:
