@@ -31,11 +31,16 @@
     $lowStockCount = Auth::user()?->hasRole('admin') ? \Illuminate\Support\Facades\Cache::remember(
         'sidebar.low_stock_count',
         now()->addSeconds(30),
-        fn () => \App\Models\Medicine::with(['stockBatches' => function ($q) {
-            $q->where('status', 'received')
-                ->where('expiry_date', '>=', now()->toDateString())
-                ->where('quantity_remaining', '>', 0);
-        }])->get()->filter(fn ($m) => $m->available_stock <= $m->reorder_level)->count()
+        fn () => \App\Models\Medicine::query()
+            ->select(['id', 'reorder_level'])
+            ->withSum(['stockBatches as available_stock' => function ($q) {
+                $q->where('status', 'received')
+                    ->where('expiry_date', '>=', now()->toDateString())
+                    ->where('quantity_remaining', '>', 0);
+            }], 'quantity_remaining')
+            ->get()
+            ->filter(fn ($m) => (int) $m->available_stock <= $m->reorder_level)
+            ->count()
     ) : 0;
     $currentRoute = request()->route()->getName();
 @endphp

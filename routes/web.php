@@ -24,6 +24,7 @@ use App\Models\StockBatch;
 use App\Models\StockMovement;
 use App\Models\Ward;
 use App\Services\RiskPredictionService;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [WelcomeController::class, 'index'])->name('home');
@@ -69,7 +70,11 @@ Route::get('/dashboard', function () {
 
     $inventory = $allMedicines->take(8);
 
-    $riskEngine = app(RiskPredictionService::class)->getDualEngineInsights(7);
+    $riskEngine = Cache::remember(
+        'dashboard.risk_engine_insights',
+        now()->addSeconds(60),
+        fn () => app(RiskPredictionService::class)->getDualEngineInsights(7)
+    );
 
     $pendingEndorsements = PatientEndorsement::with(['admission.patient.user', 'admission.bed.ward', 'endorsedBy'])
         ->where('acknowledgment_status', 'pending')
