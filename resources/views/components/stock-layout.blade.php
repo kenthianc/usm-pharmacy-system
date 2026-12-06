@@ -21,14 +21,22 @@
       x-data="{ sidebarOpen: true, mobileSidebar: false }">
 
 @php
-    $medicinesList = \App\Models\Medicine::with(['stockBatches' => function ($q) {
-        $q->where('status', 'received')
-            ->where('expiry_date', '>=', now()->toDateString())
-            ->where('quantity_remaining', '>', 0);
-    }])->get();
+    [$lowStockCount, $outOfStockCount] = \Illuminate\Support\Facades\Cache::remember(
+        'sidebar.inventory_counts',
+        now()->addSeconds(30),
+        function () {
+            $medicinesList = \App\Models\Medicine::with(['stockBatches' => function ($q) {
+                $q->where('status', 'received')
+                    ->where('expiry_date', '>=', now()->toDateString())
+                    ->where('quantity_remaining', '>', 0);
+            }])->get();
 
-    $lowStockCount = $medicinesList->filter(fn ($m) => $m->available_stock <= $m->reorder_level)->count();
-    $outOfStockCount = $medicinesList->filter(fn ($m) => $m->available_stock === 0)->count();
+            return [
+                $medicinesList->filter(fn ($m) => $m->available_stock <= $m->reorder_level)->count(),
+                $medicinesList->filter(fn ($m) => $m->available_stock === 0)->count(),
+            ];
+        }
+    );
 @endphp
 
 <div class="h-screen flex flex-col lg:flex-row overflow-hidden">

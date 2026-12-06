@@ -21,12 +21,20 @@
       x-data="{ sidebarOpen: true, mobileSidebar: false }">
 
 @php
-    $pendingRxCount = \App\Models\Prescription::pending()->count();
-    $lowStockCount = \App\Models\Medicine::with(['stockBatches' => function ($q) {
-        $q->where('status', 'received')
-            ->where('expiry_date', '>=', now()->toDateString())
-            ->where('quantity_remaining', '>', 0);
-    }])->get()->filter(fn ($m) => $m->available_stock <= $m->reorder_level)->count();
+    $pendingRxCount = \Illuminate\Support\Facades\Cache::remember(
+        'sidebar.pending_prescriptions',
+        now()->addSeconds(30),
+        fn () => \App\Models\Prescription::pending()->count()
+    );
+    $lowStockCount = \Illuminate\Support\Facades\Cache::remember(
+        'sidebar.low_stock_count',
+        now()->addSeconds(30),
+        fn () => \App\Models\Medicine::with(['stockBatches' => function ($q) {
+            $q->where('status', 'received')
+                ->where('expiry_date', '>=', now()->toDateString())
+                ->where('quantity_remaining', '>', 0);
+        }])->get()->filter(fn ($m) => $m->available_stock <= $m->reorder_level)->count()
+    );
 @endphp
 
 <div class="h-screen flex flex-col lg:flex-row overflow-hidden">

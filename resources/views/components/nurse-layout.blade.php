@@ -18,13 +18,25 @@
 <body class="font-sans antialiased bg-slate-100 text-slate-900 h-screen overflow-hidden" x-data="{ sidebarOpen: true, mobileSidebar: false, showNewModal: {{ ((isset($errors) && $errors->any() && old('_is_modal')) || request('new') || request()->routeIs('prescriptions.create')) ? 'true' : 'false' }} }" @open-new-prescription.window="showNewModal = true">
 
 @php
-    $pendingCount = \App\Models\Prescription::pending()->count();
-    $pendingEndorsementsCount = \App\Models\PatientEndorsement::where('acknowledgment_status', 'pending')->count();
-    $lowStockCount = Auth::user()?->hasRole('admin') ? \App\Models\Medicine::with(['stockBatches' => function ($q) {
-        $q->where('status', 'received')
-            ->where('expiry_date', '>=', now()->toDateString())
-            ->where('quantity_remaining', '>', 0);
-    }])->get()->filter(fn ($m) => $m->available_stock <= $m->reorder_level)->count() : 0;
+    $pendingCount = \Illuminate\Support\Facades\Cache::remember(
+        'sidebar.pending_prescriptions',
+        now()->addSeconds(30),
+        fn () => \App\Models\Prescription::pending()->count()
+    );
+    $pendingEndorsementsCount = \Illuminate\Support\Facades\Cache::remember(
+        'sidebar.pending_endorsements',
+        now()->addSeconds(30),
+        fn () => \App\Models\PatientEndorsement::where('acknowledgment_status', 'pending')->count()
+    );
+    $lowStockCount = Auth::user()?->hasRole('admin') ? \Illuminate\Support\Facades\Cache::remember(
+        'sidebar.low_stock_count',
+        now()->addSeconds(30),
+        fn () => \App\Models\Medicine::with(['stockBatches' => function ($q) {
+            $q->where('status', 'received')
+                ->where('expiry_date', '>=', now()->toDateString())
+                ->where('quantity_remaining', '>', 0);
+        }])->get()->filter(fn ($m) => $m->available_stock <= $m->reorder_level)->count()
+    ) : 0;
     $currentRoute = request()->route()->getName();
 @endphp
 

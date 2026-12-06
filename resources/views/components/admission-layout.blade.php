@@ -18,8 +18,16 @@
 <body class="font-sans antialiased bg-slate-100 text-slate-900 h-screen overflow-hidden" x-data="{ sidebarOpen: true, mobileSidebar: false }">
 
 @php
-    $availBeds = \App\Models\Bed::where('occupancy_status', 'available')->count();
-    $pendingEndorsements = \App\Models\PatientEndorsement::where('acknowledgment_status', 'pending')->count();
+    $availBeds = \Illuminate\Support\Facades\Cache::remember(
+        'sidebar.available_beds',
+        now()->addSeconds(30),
+        fn () => \App\Models\Bed::where('occupancy_status', 'available')->count()
+    );
+    $pendingEndorsements = \Illuminate\Support\Facades\Cache::remember(
+        'sidebar.pending_endorsements',
+        now()->addSeconds(30),
+        fn () => \App\Models\PatientEndorsement::where('acknowledgment_status', 'pending')->count()
+    );
 @endphp
 
 <div class="h-screen flex flex-col lg:flex-row overflow-hidden">
