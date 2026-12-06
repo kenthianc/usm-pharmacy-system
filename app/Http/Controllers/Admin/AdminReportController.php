@@ -21,18 +21,21 @@ class AdminReportController extends Controller
     public function index(): View
     {
         // 1. Inventory Valuation Summary
-        $medicines = Medicine::with(['stockBatches' => function ($q) {
-            $q->where('status', 'received')
-                ->where('expiry_date', '>=', now()->toDateString())
-                ->where('quantity_remaining', '>', 0);
-        }])->get();
+        $medicines = Medicine::query()
+            ->withSum(['stockBatches as available_stock_total' => function ($q) {
+                $q->where('status', 'received')
+                    ->where('expiry_date', '>=', now()->toDateString())
+                    ->where('quantity_remaining', '>', 0);
+            }], 'quantity_remaining')
+            ->get();
 
         $totalValuation = 0.0;
         $categoryBreakdown = [];
 
         foreach ($medicines as $med) {
             $cost = (float) ($med->purchase_price ?? ($med->unit_price * 0.7));
-            $medVal = $med->available_stock * $cost;
+            $availableStock = (int) $med->available_stock_total;
+            $medVal = $availableStock * $cost;
             $totalValuation += $medVal;
 
             $unitKey = strtoupper($med->unit ?: 'OTHER');
@@ -40,7 +43,7 @@ class AdminReportController extends Controller
                 $categoryBreakdown[$unitKey] = ['count' => 0, 'stock' => 0, 'value' => 0.0];
             }
             $categoryBreakdown[$unitKey]['count']++;
-            $categoryBreakdown[$unitKey]['stock'] += $med->available_stock;
+            $categoryBreakdown[$unitKey]['stock'] += $availableStock;
             $categoryBreakdown[$unitKey]['value'] += $medVal;
         }
 

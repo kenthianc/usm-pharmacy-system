@@ -345,7 +345,20 @@ class PosController extends Controller
             default => now()->endOfDay(),
         };
 
-        $query = PosTransaction::with(['cashier', 'prescription.patient.user', 'items.medicine', 'items.batch'])
+        $query = PosTransaction::query()
+            ->select([
+                'id',
+                'prescription_id',
+                'cashier_id',
+                'payment_method',
+                'total_amount',
+                'created_at',
+            ])
+            ->with([
+                'cashier:id,name',
+                'prescription:id,patient_id',
+                'prescription.patient:id,name',
+            ])
             ->whereBetween('created_at', [$startDate, $endDate]);
 
         $transactions = (clone $query)->latest()->get();

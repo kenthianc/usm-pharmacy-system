@@ -33,24 +33,26 @@ class AdminDashboardController extends Controller
         ];
 
         // Inventory & Batches
-        $medicines = Medicine::with(['stockBatches' => function ($query) {
-            $query->where('status', 'received')
-                ->where('expiry_date', '>=', now()->toDateString())
-                ->where('quantity_remaining', '>', 0);
-        }])->get();
+        $medicines = Medicine::query()
+            ->withSum(['stockBatches as available_stock_total' => function ($query) {
+                $query->where('status', 'received')
+                    ->where('expiry_date', '>=', now()->toDateString())
+                    ->where('quantity_remaining', '>', 0);
+            }], 'quantity_remaining')
+            ->get();
 
         $inventoryValue = 0.0;
         foreach ($medicines as $medicine) {
             $cost = (float) ($medicine->purchase_price ?? ($medicine->unit_price * 0.7));
-            $inventoryValue += $medicine->available_stock * $cost;
+            $inventoryValue += (int) $medicine->available_stock_total * $cost;
         }
 
         $inventoryCounts = [
             'total_medicines' => $medicines->count(),
             'valuation' => $inventoryValue,
-            'in_stock' => $medicines->filter(fn ($m) => $m->available_stock > $m->reorder_level)->count(),
-            'low_stock' => $medicines->filter(fn ($m) => $m->available_stock > 0 && $m->available_stock <= $m->reorder_level)->count(),
-            'out_of_stock' => $medicines->filter(fn ($m) => $m->available_stock === 0)->count(),
+            'in_stock' => $medicines->filter(fn ($m) => (int) $m->available_stock_total > $m->reorder_level)->count(),
+            'low_stock' => $medicines->filter(fn ($m) => (int) $m->available_stock_total > 0 && (int) $m->available_stock_total <= $m->reorder_level)->count(),
+            'out_of_stock' => $medicines->filter(fn ($m) => (int) $m->available_stock_total === 0)->count(),
             'expiring_soon' => StockBatch::expiringSoon(30)->count(),
         ];
 
