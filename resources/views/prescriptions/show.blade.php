@@ -42,6 +42,8 @@
                           onsubmit="return confirm('Cancel this prescription?');">
                         @csrf
                         @method('DELETE')
+                        <input name="reason" required maxlength="500" placeholder="Cancellation reason" aria-label="Cancellation reason"
+                               class="rounded-xl border-slate-300 py-1.5 text-xs" value="{{ old('reason') }}">
                         <button type="submit"
                                 class="px-3 py-1.5 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-semibold transition">
                             Cancel
@@ -67,6 +69,12 @@
     </x-slot>
 
     <div class="max-w-4xl mx-auto space-y-5">
+        @error('reason') <p class="text-sm text-rose-700">{{ $message }}</p> @enderror
+        @if ($prescription->cancellation_reason)
+            <p class="rounded-xl border border-slate-200 bg-white p-3 text-sm">
+                <strong>Cancellation reason</strong> {{ $prescription->cancellation_reason }}
+            </p>
+        @endif
 
         @if (session('status'))
             <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium flex items-center gap-2 shadow-xs">

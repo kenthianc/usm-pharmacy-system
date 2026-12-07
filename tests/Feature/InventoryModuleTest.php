@@ -153,7 +153,7 @@ test('stock manager can receive a stock batch which creates batch and in movemen
 });
 
 test('stock manager can dispose of a batch', function () {
-    $medicine = Medicine::factory()->create();
+    $medicine = Medicine::factory()->create(['purchase_price' => 19.60]);
     $batch = StockBatch::factory()->create([
         'medicine_id' => $medicine->id,
         'quantity_received' => 100,
@@ -176,7 +176,11 @@ test('stock manager can dispose of a batch', function () {
     expect($movement)->not->toBeNull()
         ->and($movement->quantity)->toBe(45)
         ->and($movement->notes)->toBe('Compromised packaging during routine storage inspection')
-        ->and($movement->created_by)->toBe($this->stockManager->id);
+        ->and($movement->created_by)->toBe($this->stockManager->id)
+        ->and($movement->disposal_loss)->toBe(882.0);
+
+    $medicine->update(['purchase_price' => 25]);
+    $this->get(route('inventory.movements', ['type' => 'disposal']))->assertSee('882.00');
 });
 
 test('stock manager can adjust batch stock quantity', function () {
@@ -310,6 +314,25 @@ test('export pdf report downloads valid pdf with inventory calculations and head
         ->and(str_starts_with($pdfContent, '%PDF'))->toBeTrue()
         ->and($pdfContent)->toContain('DejaVuSans')
         ->and($hasFallbackQuestionMarks)->toBe(0);
+});
+
+test('export pdf respects the same search and stock filters as the inventory index', function () {
+    $included = Medicine::factory()->create(['name' => 'QA Filtered Included', 'reorder_level' => 20]);
+    StockBatch::factory()->create(['medicine_id' => $included->id, 'quantity_remaining' => 5, 'status' => 'received']);
+    $excluded = Medicine::factory()->create(['name' => 'QA Filtered Excluded']);
+    StockBatch::factory()->create(['medicine_id' => $excluded->id, 'quantity_remaining' => 100, 'status' => 'received']);
+
+    actingAs($this->stockManager)
+        ->get(route('inventory.index', ['search' => 'QA Filtered Included', 'stock_status' => 'low_stock']))
+        ->assertOk()
+        ->assertSee('QA Filtered Included')
+        ->assertDontSee('QA Filtered Excluded');
+
+    $response = actingAs($this->stockManager)
+        ->get(route('inventory.export-pdf', ['search' => 'QA Filtered Included', 'stock_status' => 'low_stock', 'stream' => 1]));
+
+    $response->assertOk()->assertHeader('content-type', 'application/pdf');
+    expect($response->getContent())->toStartWith('%PDF');
 });
 
 test('unauthorized roles cannot export inventory pdf report', function () {

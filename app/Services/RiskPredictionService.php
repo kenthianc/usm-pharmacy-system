@@ -32,22 +32,38 @@ class RiskPredictionService
      */
     public function calculateDailyConsumptionRate(Medicine $medicine, int $windowDays = self::DEFAULT_WINDOW_DAYS): float
     {
-        $since = Carbon::now()->subDays($windowDays);
+        $days = $this->dailyDispensedUnits($medicine, $windowDays);
 
-        $dispensedUnits = (int) StockMovement::query()
+        return round(array_sum($days) / max(1, $windowDays), 4);
+    }
+
+    /** @return list<int> */
+    private function dailyDispensedUnits(Medicine $medicine, int $windowDays): array
+    {
+        $today = Carbon::today();
+        $start = $today->copy()->subDays(max(1, $windowDays) - 1);
+        $totals = StockMovement::query()
             ->where('medicine_id', $medicine->id)
             ->where('type', 'out')
-            ->where('created_at', '>=', $since)
-            ->sum('quantity');
+            ->whereBetween('created_at', [$start, $today->copy()->endOfDay()])
+            ->selectRaw('DATE(created_at) as dispense_date, SUM(quantity) as units')
+            ->groupByRaw('DATE(created_at)')
+            ->pluck('units', 'dispense_date');
 
-        return round($dispensedUnits / max(1, $windowDays), 4);
+        $days = [];
+        for ($day = $start; $day->lte($today); $day->addDay()) {
+            $days[] = (int) ($totals[$day->toDateString()] ?? 0);
+        }
+
+        return $days;
     }
 
     /**
      * Calculate Stockout Risk Score (Sr).
      *
      * Formula:
-     * Sr = max(0, min(100, (1 - Ic / (Dc * Lt + Bs)) * 100))
+     * Reorder point is lead-time demand plus safety stock. The score expresses
+     * the proportion of that reorder point missing from usable stock.
      *
      * @return array{
      *     score: float,
@@ -58,21 +74,24 @@ class RiskPredictionService
      *     current_stock: int,
      *     daily_consumption: float,
      *     lead_time_days: int,
-     *     buffer_stock: int,
+     *     buffer_stock: float,
      *     reorder_point: float
      * }
      */
     public function calculateStockoutRisk(
         Medicine $medicine,
         ?int $leadTimeDays = null,
-        ?float $dailyConsumption = null
+        ?float $dailyConsumption = null,
     ): array {
-        $leadTime = $leadTimeDays ?? self::DEFAULT_LEAD_TIME_DAYS;
-        $dc = $dailyConsumption ?? $this->calculateDailyConsumptionRate($medicine);
+        $leadTime = max(1, $leadTimeDays ?? self::DEFAULT_LEAD_TIME_DAYS);
+        $days = $this->dailyDispensedUnits($medicine, self::DEFAULT_WINDOW_DAYS);
+        $mean = array_sum($days) / count($days);
+        $dc = $dailyConsumption ?? $mean;
         $ic = (int) $medicine->available_stock;
-        $bs = (int) $medicine->reorder_level;
-
-        $targetThreshold = ($dc * $leadTime) + $bs;
+        $variance = array_sum(array_map(fn (int $units): float => ($units - $mean) ** 2, $days)) / count($days);
+        $bs = 1.65 * sqrt($variance * $leadTime);
+        $leadDemand = $dc * $leadTime;
+        $targetThreshold = $leadDemand + $bs;
 
         if ($targetThreshold <= 0) {
             $score = $ic > 0 ? 0.0 : 100.0;
@@ -83,18 +102,23 @@ class RiskPredictionService
             $score = round(max(0.0, min(100.0, $rawScore)), 2);
         }
 
-        $triage = $this->categorizeScore($score);
+        $tierScore = match (true) {
+            $ic === 0, $dc > 0 && $ic <= $leadDemand => self::THRESHOLD_HIGH + 1,
+            $dc > 0 && $ic <= $targetThreshold => self::THRESHOLD_LOW,
+            default => 0,
+        };
+        $triage = $this->categorizeScore($tierScore);
 
         return [
             'score' => $score,
             'category' => $triage['category'],
-            'label' => $triage['label'],
+            'label' => $dc <= 0 && $ic > 0 ? 'No Recent Usage' : $triage['label'],
             'badge_class' => $triage['badge_class'],
             'action' => $triage['action'],
             'current_stock' => $ic,
-            'daily_consumption' => round($dc, 2),
+            'daily_consumption' => round($dc, 4),
             'lead_time_days' => $leadTime,
-            'buffer_stock' => $bs,
+            'buffer_stock' => round($bs, 2),
             'reorder_point' => round($targetThreshold, 2),
             'days_until_depletion' => $dc > 0 ? round($ic / $dc, 1) : null,
         ];
@@ -297,8 +321,8 @@ class RiskPredictionService
             &$highExpiryCount
         ) {
             foreach ($medicines as $medicine) {
-                $dailyConsumption = $this->calculateDailyConsumptionRate($medicine);
-                $stockoutRisk = $this->calculateStockoutRisk($medicine, $leadTimeDays, $dailyConsumption);
+                $stockoutRisk = $this->calculateStockoutRisk($medicine, $leadTimeDays);
+                $dailyConsumption = $stockoutRisk['daily_consumption'];
 
                 $medicine->update([
                     'stockout_risk_score' => $stockoutRisk['score'],
@@ -349,7 +373,7 @@ class RiskPredictionService
      *     total_alerts_count: int
      * }
      */
-    public function getDualEngineInsights(int $leadTimeDays = self::DEFAULT_LEAD_TIME_DAYS): array
+    public function getDualEngineInsights(int $leadTimeDays = self::DEFAULT_LEAD_TIME_DAYS, bool $includeLow = false): array
     {
         $medicines = Medicine::with(['stockBatches'])->get();
 
@@ -369,8 +393,8 @@ class RiskPredictionService
         $medsWithExpiry = [];
 
         foreach ($medicines as $med) {
-            $dc = (float) ($med->daily_consumption_rate ?? $this->calculateDailyConsumptionRate($med));
-            $stockout = $this->calculateStockoutRisk($med, $leadTimeDays, $dc);
+            $stockout = $this->calculateStockoutRisk($med, $leadTimeDays);
+            $dc = $stockout['daily_consumption'];
             $expiryRisks = $this->calculateExpiryRisksForMedicine($med, $dc);
 
             $availableStock = (int) $med->available_stock;
@@ -387,8 +411,10 @@ class RiskPredictionService
                 $modStockout++;
             }
 
-            if (in_array($stockout['category'], ['high', 'moderate'])) {
+            if ($stockout['category'] !== 'low') {
                 $medsWithStockout[$med->id] = true;
+            }
+            if ($includeLow || isset($medsWithStockout[$med->id])) {
                 $rawStockout[] = [
                     'medicine' => $med,
                     'stockout' => $stockout,
@@ -414,13 +440,16 @@ class RiskPredictionService
                     $modExpiry++;
                 }
 
-                if ($remaining > 0 && in_array($expiry['category'], ['high', 'moderate'])) {
+                if ($remaining > 0 && $expiry['category'] !== 'low') {
                     $totalLossAtRisk += $financialLoss;
                     $medsWithExpiry[$med->id] = true;
+                }
+                if ($remaining > 0 && ($includeLow || $expiry['category'] !== 'low')) {
                     $rawExpiry[] = [
                         'medicine' => $med,
                         'batch' => $batch,
                         'expiry' => $expiry,
+                        'daily_consumption' => $dc,
                         'remaining' => $remaining,
                         'te' => $te,
                         'unit_cost' => $unitCost,
@@ -516,7 +545,7 @@ class RiskPredictionService
                 'unit' => $entry['unit'],
                 'unit_short' => $unitShort,
                 'current_stock' => $entry['available_stock'],
-                'buffer_stock' => (int) $med->reorder_level,
+                'buffer_stock' => $stockout['buffer_stock'],
                 'reorder_level' => (int) $med->reorder_level,
                 'reorder_point' => (float) $stockout['reorder_point'],
                 'daily_consumption' => round($entry['dc'], 2),
@@ -628,7 +657,7 @@ class RiskPredictionService
                 'expiry_date' => $batch->expiry_date->format('M d, Y'),
                 'days_until_expiry' => $entry['te'],
                 'shelf_life_label' => $shelfLifeLabel,
-                'daily_consumption' => round((float) ($med->daily_consumption_rate ?? $this->calculateDailyConsumptionRate($med)), 2),
+                'daily_consumption' => round($entry['daily_consumption'], 2),
                 'projected_consumption' => $expiry['projected_consumption'],
                 'projected_loss_units' => $expiry['projected_loss_units'],
                 'q_prior' => $expiry['q_prior'],
@@ -661,7 +690,8 @@ class RiskPredictionService
         usort($stockoutInsights, fn ($a, $b) => $b['score'] <=> $a['score']);
         usort($expiryInsights, fn ($a, $b) => $b['score'] <=> $a['score']);
 
-        $totalAlertsCount = count($stockoutInsights) + count($expiryInsights);
+        $totalAlertsCount = count(array_filter($stockoutInsights, fn ($row) => $row['risk_category'] !== 'low'))
+            + count(array_filter($expiryInsights, fn ($row) => $row['risk_category'] !== 'low'));
 
         // Formulate actionable Decision Support Summary
         $formattedLoss = number_format($totalLossAtRisk, 2);

@@ -99,6 +99,24 @@ class Medicine extends Model
         return $query->where('is_active', true);
     }
 
+    public function requiresPrescription(): bool
+    {
+        $rxCategories = ['Antibiotic', 'IV Fluids', 'Antihypertensive', 'Antidiabetic', 'Injectable', 'Corticosteroid'];
+        if (in_array($this->category, $rxCategories, true)) {
+            return true;
+        }
+
+        $rxKeywords = ['amoxyclav', 'amoxiclav', 'co-amoxiclav', 'amoxicillin', 'ceftriaxone', 'ampicillin', 'mefenamic', 'salbutamol', 'losartan', 'metformin', 'tramadol', 'ciprofloxacin', 'azithromycin'];
+        $combined = strtolower($this->name.' '.($this->generic_name ?? ''));
+        foreach ($rxKeywords as $kw) {
+            if (str_contains($combined, $kw)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     /**
      * Get the stock batches for the medicine.
      */

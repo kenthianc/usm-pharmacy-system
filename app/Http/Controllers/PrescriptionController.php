@@ -193,7 +193,9 @@ class PrescriptionController extends Controller
             }
         }
 
-        $prescription->update(['status' => 'routed']);
+        if (! Prescription::query()->whereKey($prescription->id)->pending()->update(['status' => 'routed', 'routed_at' => now()])) {
+            return back()->withErrors(['error' => 'Only pending prescriptions can be routed to the pharmacy.']);
+        }
 
         return redirect()->route('prescriptions.show', $prescription)
             ->with('status', "Prescription #{$prescription->id} has been routed to the Pharmacy Queue.");
@@ -210,7 +212,13 @@ class PrescriptionController extends Controller
             return back()->withErrors(['error' => 'Only pending prescriptions can be cancelled.']);
         }
 
-        $prescription->update(['status' => 'cancelled']);
+        $validated = $request->validate(['reason' => ['required', 'string', 'max:500']]);
+
+        if (! Prescription::query()->whereKey($prescription->id)->pending()->update([
+            'status' => 'cancelled', 'cancellation_reason' => $validated['reason'],
+        ])) {
+            return back()->withErrors(['error' => 'Only pending prescriptions can be cancelled.']);
+        }
 
         return redirect()->route('prescriptions.show', $prescription)
             ->with('status', "Prescription #{$prescription->id} has been cancelled.");

@@ -253,9 +253,17 @@
 
                     <!-- ── MODE: RX QUEUE ─────────────────────────────────────── -->
                     <div x-show="mode === 'queue'" class="max-w-6xl mx-auto space-y-4">
+                        <label class="inline-flex items-center gap-2 text-sm font-bold text-slate-700">
+                            Order type
+                            <select x-model="queueType" class="rounded-xl border-slate-300 text-sm">
+                                <option value="all">All</option>
+                                <option value="inpatient">Inpatient</option>
+                                <option value="outpatient">Outpatient</option>
+                            </select>
+                        </label>
                         
                         <!-- Empty Queue State -->
-                        <template x-if="queue.length === 0">
+                        <template x-if="filteredQueue.length === 0">
                             <div class="flex flex-col items-center justify-center py-24 px-6 text-center bg-white rounded-3xl border-2 border-dashed border-slate-300 shadow-sm">
                                 <div
                                     class="w-20 h-20 rounded-3xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-5 shadow-inner">
@@ -281,7 +289,7 @@
                         </template>
 
                         <!-- Non-empty Queue List -->
-                        <template x-if="queue.length > 0">
+                        <template x-if="filteredQueue.length > 0">
                             <div class="space-y-4">
                                 <div class="flex items-center justify-between px-1 pb-1">
                                     <div class="flex items-center gap-2.5">
@@ -291,10 +299,13 @@
                                         </p>
                                     </div>
                                     <span class="text-sm font-extrabold text-emerald-800 bg-emerald-100/80 px-3.5 py-1 rounded-xl border border-emerald-200"
-                                        x-text="queue.length + ' Pending Orders'"></span>
+                                        x-text="filteredQueue.length + ' Pending Orders'"></span>
                                 </div>
 
-                                <template x-for="rx in queue" :key="rx.id">
+                                <template x-for="(rx, index) in filteredQueue" :key="rx.id">
+                                    <div>
+                                    <h3 x-show="index === 0 || filteredQueue[index - 1].nurse_station !== rx.nurse_station"
+                                        class="mb-2 text-sm font-black text-emerald-900" x-text="rx.nurse_station"></h3>
                                     <div
                                         class="border-2 border-slate-200 rounded-3xl p-6 hover:border-emerald-600 hover:shadow-xl transition-all duration-150 bg-white relative group">
                                         
@@ -416,6 +427,7 @@
                                             </div>
                                         </div>
                                     </div>
+                                    </div>
                                 </template>
                             </div>
                         </template>
@@ -439,7 +451,7 @@
                                 <div class="flex items-center gap-2">
                                     <span class="text-xs font-black uppercase tracking-wider text-slate-400">Processing:</span>
                                     <span class="font-mono text-base font-black text-emerald-800 bg-emerald-100 px-3 py-1 rounded-xl" x-text="processRx?.id"></span>
-                                    <span class="text-xs font-black text-blue-800 bg-blue-100 border border-blue-300 px-2.5 py-1 rounded-xl">In-Patient Order</span>
+                                    <span class="text-xs font-black text-blue-800 bg-blue-100 border border-blue-300 px-2.5 py-1 rounded-xl" x-text="processRx?.order_type === 'inpatient' ? 'In-Patient Order' : 'Outpatient Order'"></span>
                                 </div>
                             </div>
                         </div>
@@ -463,6 +475,7 @@
                                         x-text="processRx?.patient.type"></span>
                                 </div>
                             </div>
+                            <p class="text-sm font-semibold text-slate-700">Allergies: <span x-text="processRx?.patient.allergies"></span></p>
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                                 <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
@@ -1061,6 +1074,15 @@
 
                             <form method="POST" action="{{ route('pos.otc.store') }}" @submit="submitOtcForm($event)">
                                 @csrf
+                                <div x-show="otcPayment === 'Cash'" class="mb-3">
+                                    <label for="otc_cash_tendered" class="block text-xs font-bold text-emerald-300">Cash tendered</label>
+                                    <input id="otc_cash_tendered" name="cash_tendered" type="number" min="0" step="0.01"
+                                           x-model="cashTendered" :disabled="otcPayment !== 'Cash'" :required="otcPayment === 'Cash'"
+                                           class="mt-1 w-full rounded-xl border-emerald-700 bg-emerald-950 text-white">
+                                    <p class="mt-1 text-xs text-emerald-300" x-show="cashTendered !== '' && Number(cashTendered) >= otcBreakdown.net">
+                                        Change due <span x-text="fmt(Number(cashTendered) - otcBreakdown.net)"></span>
+                                    </p>
+                                </div>
                                 <input type="hidden" name="payment_method" :value="mapPaymentMethod(otcPayment)">
                                 <input type="hidden" name="discount_type" :value="otcDiscountType">
                                 <input type="hidden" name="discount_id_number" :value="otcDiscountId">
@@ -1317,6 +1339,11 @@
                 processRxId: null,
                 completedTx: null,
                 queue: @json($queueData),
+                queueType: 'all',
+                get filteredQueue() {
+                    return this.queue.filter(rx => this.queueType === 'all' || rx.order_type === this.queueType)
+                        .sort((first, second) => first.nurse_station.localeCompare(second.nurse_station));
+                },
                 inpatientQueue: @json($inpatientQueueData),
                 medicines: @json($medicinesData),
                 transactions: @json($transactionsData),
@@ -1326,6 +1353,7 @@
                 otcCart: [],
                 otcPayment: 'Cash',
                 otcDiscountType: 'regular',
+                cashTendered: '',
                 otcDiscountId: '',
 
                 // Processing state
@@ -1402,6 +1430,7 @@
                             this.transactions.unshift(data.transaction);
                             this.completedTx = data.transaction;
                             this.otcCart = [];
+                            this.cashTendered = '';
                             this.otcDiscountType = 'regular';
                             this.otcDiscountId = '';
                         } else if (data.error) {

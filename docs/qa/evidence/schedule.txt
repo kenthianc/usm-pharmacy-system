@@ -1,0 +1,3 @@
+
+ 0 0 * * * php artisan pharmacy:predict-risk .. Next Due: 17 hours from now
+

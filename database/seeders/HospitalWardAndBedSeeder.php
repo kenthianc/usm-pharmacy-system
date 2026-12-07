@@ -17,7 +17,7 @@ class HospitalWardAndBedSeeder extends Seeder
     /**
      * Run the database seeds.
      */
-    public function run(): void
+    public function run(bool $seedSampleAdmissions = true): void
     {
         $admissionStaff = User::whereHas('roles', fn ($q) => $q->where('name', 'admission'))->first()
             ?? User::whereHas('roles', fn ($q) => $q->where('name', 'admin'))->first()
@@ -151,6 +151,10 @@ class HospitalWardAndBedSeeder extends Seeder
         // Set one bed as under maintenance for realistic dashboard variety
         if (isset($createdBeds[5])) {
             $createdBeds[5]->update(['occupancy_status' => 'maintenance']);
+        }
+
+        if (! $seedSampleAdmissions) {
+            return;
         }
 
         // Retrieve existing patients or seed sample patients if none exist

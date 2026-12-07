@@ -282,6 +282,7 @@ class InventoryService
                 'batch_id' => $batch->id,
                 'type' => 'disposal',
                 'quantity' => $disposedQuantity,
+                'disposal_unit_cost' => $batch->medicine->cost_price,
                 'reference_type' => 'disposal',
                 'reference_id' => null,
                 'notes' => $reason,

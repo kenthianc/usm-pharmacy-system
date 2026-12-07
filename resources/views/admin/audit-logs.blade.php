@@ -50,11 +50,19 @@
                         <button type="submit" class="flex-1 py-2 px-3 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold rounded-xl transition">
                             Filter
                         </button>
-                        @if($search || $module || $action || $startDate || $endDate)
+                        @if($search || $module || $action || $role || $startDate || $endDate)
                             <a href="{{ route('admin.audit-logs') }}" class="py-2 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition text-center">
                                 Clear
                             </a>
                         @endif
+                    </div>
+                    <div class="sm:col-span-3">
+                        <select name="role" aria-label="Actor role" class="w-full py-2 text-xs rounded-xl border-slate-300">
+                            <option value="">All Actor Roles</option>
+                            @foreach ($roles as $roleName)
+                                <option value="{{ $roleName }}" @selected($role === $roleName)>{{ ucfirst(str_replace('_', ' ', $roleName)) }}</option>
+                            @endforeach
+                        </select>
                     </div>
                 </form>
             </div>

@@ -10,6 +10,7 @@ use App\Models\Prescription;
 use App\Services\DispensingService;
 use Carbon\Carbon;
 use Exception;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
@@ -22,9 +23,10 @@ class PosController extends Controller
     {
         Gate::authorize('viewAny', PosTransaction::class);
 
-        $prescriptions = Prescription::with(['patient.user', 'encodedBy', 'items.medicine.stockBatches'])
+        $prescriptions = Prescription::with(['patient.user', 'encodedBy', 'items.medicine.stockBatches', 'admission.latestEndorsement', 'admission.bed.ward'])
             ->whereIn('status', ['routed', 'prepared'])
-            ->orderBy('created_at', 'asc')
+            ->orderByRaw('COALESCE(routed_at, created_at)')
+            ->orderBy('id')
             ->get();
 
         $medicines = Medicine::with(['stockBatches' => function ($query) {
@@ -78,6 +80,7 @@ class PosController extends Controller
                     'name' => $rx->patient->name,
                     'id' => $rx->patient->id_number ?? 'PAT-'.str_pad($rx->patient->id, 4, '0', STR_PAD_LEFT),
                     'type' => $rx->patient->patient_type ?? 'Walk-in',
+                    'allergies' => $rx->patient->allergies ?: 'Not recorded',
                 ],
                 'doctor' => $rx->doctor_name,
                 'nurse' => $rx->encodedBy?->name ?? 'Staff Nurse',
@@ -85,7 +88,10 @@ class PosController extends Controller
                 'room_bed_number' => $rx->room_bed_number,
                 'status' => $rx->status,
                 'billing_status' => $rx->billing_status,
-                'routedAt' => $rx->created_at->format('Y-m-d H:i'),
+                'nurse_station' => $rx->admission?->latestEndorsement?->nurse_station
+                    ?? $rx->admission?->bed?->ward?->nurse_station_assigned
+                    ?? 'Station not recorded',
+                'routedAt' => ($rx->routed_at ?? $rx->created_at)->format('Y-m-d H:i'),
                 'notes' => $rx->patient->medical_notes ?? null,
                 'items' => $items,
             ];
@@ -208,6 +214,13 @@ class PosController extends Controller
                 ->with('success', $transaction->order_type === 'inpatient'
                     ? 'In-Patient order dispensed and charged to patient ledger.'
                     : 'Prescription dispensed successfully.');
+        } catch (QueryException $e) {
+            report($e);
+            $message = 'Dispensing could not be completed. Refresh the queue before trying again.';
+
+            return $request->expectsJson()
+                ? response()->json(['error' => $message], 503)
+                : back()->with('error', $message);
         } catch (Exception $e) {
             if ($request->wantsJson() || $request->ajax()) {
                 return response()->json(['error' => $e->getMessage()], 422);
@@ -221,15 +234,13 @@ class PosController extends Controller
     {
         Gate::authorize('create', PosTransaction::class);
 
-        if ($prescription->status !== 'routed') {
+        if (! Prescription::query()->whereKey($prescription->id)->where('status', 'routed')->update(['status' => 'prepared'])) {
             if ($request->wantsJson() || $request->ajax()) {
                 return response()->json(['error' => 'Only routed orders can be marked as prepared.'], 422);
             }
 
             return back()->with('error', 'Only routed orders can be marked as prepared.');
         }
-
-        $prescription->update(['status' => 'prepared']);
 
         if ($request->wantsJson() || $request->ajax()) {
             return response()->json([
@@ -259,7 +270,8 @@ class PosController extends Controller
                 $request->user(),
                 $request->validated('payment_method'),
                 $request->validated('discount_type', 'regular') ?? 'regular',
-                $request->validated('discount_id_number')
+                $request->validated('discount_id_number'),
+                $request->filled('cash_tendered') ? $request->float('cash_tendered') : null,
             );
 
             if ($request->wantsJson() || $request->ajax()) {
@@ -297,6 +309,8 @@ class PosController extends Controller
             'vat_exempt_amount' => (float) ($transaction->vat_exempt_amount ?? 0),
             'discount_amount' => (float) ($transaction->discount_amount ?? 0),
             'net_amount' => (float) ($transaction->net_amount ?? $transaction->total_amount),
+            'cash_tendered' => $transaction->cash_tendered === null ? null : (float) $transaction->cash_tendered,
+            'change_due' => $transaction->change_due,
             'total' => (float) $transaction->total_amount,
             'method' => ucfirst(str_replace('_', ' ', $transaction->payment_method)),
             'order_type' => $transaction->order_type ?? 'outpatient',

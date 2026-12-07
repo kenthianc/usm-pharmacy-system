@@ -12,6 +12,8 @@ use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class AdmissionController extends Controller
@@ -54,6 +56,8 @@ class AdmissionController extends Controller
      */
     public function beds(Request $request): View
     {
+        $boardRoute = $request->routeIs('nurse.beds') ? 'nurse.beds' : 'admission.beds';
+        $boardLayout = $boardRoute === 'nurse.beds' ? 'nurse-layout' : 'admission-layout';
         $statusFilter = $request->query('status');
         $wardFilter = $request->query('ward_id');
         $typeFilter = $request->query('ward_type');
@@ -88,7 +92,7 @@ class AdmissionController extends Controller
             'maintenance' => Bed::where('occupancy_status', 'maintenance')->count(),
         ];
 
-        return view('admission.beds', compact('wards', 'allWards', 'wardTypes', 'summary', 'statusFilter', 'wardFilter', 'typeFilter'));
+        return view('admission.beds', compact('wards', 'allWards', 'wardTypes', 'summary', 'statusFilter', 'wardFilter', 'typeFilter', 'boardRoute', 'boardLayout'));
     }
 
     /**
@@ -123,7 +127,7 @@ class AdmissionController extends Controller
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'patient_type' => ['required', 'string', 'in:student,employee,resident'],
-            'id_number' => ['required', 'string', 'max:50', 'unique:patients,id_number'],
+            'id_number' => ['nullable', 'string', 'max:50', 'unique:patients,id_number'],
             'contact_number' => ['nullable', 'string', 'max:20'],
             'emergency_contact' => ['nullable', 'string', 'max:255'],
             'date_of_birth' => ['nullable', 'date'],
@@ -136,7 +140,7 @@ class AdmissionController extends Controller
         $patient = Patient::create([
             'name' => $validated['name'],
             'patient_type' => $validated['patient_type'],
-            'id_number' => $validated['id_number'],
+            'id_number' => $validated['id_number'] ?? 'PAT-'.Str::ulid(),
             'contact_number' => $validated['contact_number'] ?? null,
             'emergency_contact' => $validated['emergency_contact'] ?? null,
             'date_of_birth' => $validated['date_of_birth'] ?? null,
@@ -149,7 +153,7 @@ class AdmissionController extends Controller
         AuditLog::record(
             'patient_registered',
             'admission',
-            "Patient {$validated['name']} ({$validated['id_number']}) registered via Admission Portal.",
+            "Patient {$validated['name']} ({$patient->id_number}) registered via Admission Portal.",
             ['patient_id' => $patient->id, 'id_number' => $patient->id_number]
         );
 
@@ -160,7 +164,7 @@ class AdmissionController extends Controller
     /**
      * Show form to admit a specific patient to a bed.
      */
-    public function createAdmission(Patient $patient): View
+    public function createAdmission(Patient $patient): View|RedirectResponse
     {
         if ($patient->currentAdmission) {
             return redirect()->route('admission.index')
@@ -182,6 +186,7 @@ class AdmissionController extends Controller
             'patient_id' => ['required', 'exists:patients,id'],
             'bed_id' => ['required', 'exists:beds,id'],
             'patient_classification' => ['required', 'string', 'max:50'],
+            'attending_physician' => ['nullable', 'string', 'max:255'],
             'respiratory_status' => ['required', 'string', 'max:50'],
             'chief_complaint' => ['required', 'string'],
             'bp' => ['required', 'string', 'max:20'],
@@ -193,19 +198,6 @@ class AdmissionController extends Controller
             'endorsement_notes' => ['required', 'string'],
         ]);
 
-        $bed = Bed::with('ward')->findOrFail($validated['bed_id']);
-
-        if ($bed->occupancy_status !== 'available') {
-            return back()->withInput()->with('error', "Selected {$bed->full_location} is no longer available. Please select another bed.");
-        }
-
-        $patient = Patient::findOrFail($validated['patient_id']);
-
-        if ($patient->currentAdmission) {
-            return redirect()->route('admission.index')
-                ->with('error', "Patient is already actively admitted in {$patient->currentAdmission->bed?->full_location}.");
-        }
-
         $vitals = [
             'bp' => $validated['bp'] ?? '120/80',
             'temp' => $validated['temp'] ?? '36.8',
@@ -215,11 +207,28 @@ class AdmissionController extends Controller
             'weight' => $validated['weight'] ?? null,
         ];
 
-        DB::transaction(function () use ($validated, $bed, $patient, $vitals, $request) {
+        return DB::transaction(function () use ($validated, $vitals, $request): RedirectResponse {
+            $patient = Patient::query()->lockForUpdate()->findOrFail($validated['patient_id']);
+            $bed = Bed::with('ward')->lockForUpdate()->findOrFail($validated['bed_id']);
+
+            if ($patient->currentAdmission) {
+                return redirect()->route('admission.index')
+                    ->with('error', "Patient is already actively admitted in {$patient->currentAdmission->bed?->full_location}.");
+            }
+
+            if ($bed->occupancy_status !== 'available' || $bed->ward->status !== 'active') {
+                throw ValidationException::withMessages(['bed_id' => 'The selected bed is no longer available.']);
+            }
+
+            if (Admission::requiresIsolation($validated['respiratory_status']) && $bed->ward->ward_type !== 'isolation') {
+                throw ValidationException::withMessages(['bed_id' => 'Select an available isolation ward bed for this intake.']);
+            }
+
             $admission = Admission::create([
                 'patient_id' => $patient->id,
                 'bed_id' => $bed->id,
                 'admitted_by' => $request->user()->id,
+                'attending_physician' => $validated['attending_physician'] ?? null,
                 'patient_classification' => $validated['patient_classification'],
                 'respiratory_status' => $validated['respiratory_status'],
                 'chief_complaint' => $validated['chief_complaint'],
@@ -246,10 +255,10 @@ class AdmissionController extends Controller
                 "Patient {$patient->id_number} admitted to {$bed->full_location}. Endorsement dispatched to {$bed->ward->nurse_station_assigned}.",
                 ['admission_id' => $admission->id, 'bed_id' => $bed->id, 'patient_id' => $patient->id]
             );
-        });
 
-        return redirect()->route('admission.index')
-            ->with('success', "Patient successfully admitted to {$bed->full_location} and digitally endorsed to {$bed->ward->nurse_station_assigned}.");
+            return redirect()->route('admission.index')
+                ->with('success', "Patient successfully admitted to {$bed->full_location} and digitally endorsed to {$bed->ward->nurse_station_assigned}.");
+        }, 3);
     }
 
     /**

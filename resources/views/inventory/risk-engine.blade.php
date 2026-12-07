@@ -218,6 +218,18 @@
         <!-- ══════════════════════════════════════════════════════════════════ -->
         <!-- VIEW 1: EXECUTIVE OVERVIEW TAB                                     -->
         <!-- ══════════════════════════════════════════════════════════════════ -->
+        <form method="GET" action="{{ route('inventory.risk-engine') }}" class="flex items-center gap-2">
+            <input type="hidden" name="tab" :value="activeTab">
+            <input type="hidden" name="lead_time" :value="leadTime">
+            <label for="risk-severity" class="text-xs font-semibold text-slate-700">Risk tier</label>
+            <select id="risk-severity" name="severity" onchange="this.form.submit()" class="rounded-lg border-slate-300 text-xs">
+                <option value="">All alerts</option>
+                @foreach (['high', 'moderate', 'low'] as $tier)
+                    <option value="{{ $tier }}" @selected($severity === $tier)>{{ ucfirst($tier) }}</option>
+                @endforeach
+            </select>
+        </form>
+
         <div x-show="activeTab === 'overview'" x-transition class="space-y-4">
 
             <!-- ── ELEVATED PREDICTIVE INTELLIGENCE FLASH WIDGET & DECISION BANNER ── -->

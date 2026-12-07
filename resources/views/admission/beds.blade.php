@@ -1,7 +1,10 @@
-<x-admission-layout title="Ward & Bed Availability Board — USM Hospital">
+<x-dynamic-component :component="$boardLayout" title="Ward & Bed Availability Board — USM Hospital">
     <x-slot:header>
         Real-Time Ward & Bed Availability Board
     </x-slot:header>
+    <x-slot:heading>
+        Real-Time Ward & Bed Availability Board
+    </x-slot:heading>
 
     <div class="space-y-6">
 
@@ -15,19 +18,19 @@
 
                 <!-- Status Filter Pills -->
                 <div class="flex flex-wrap items-center gap-1.5">
-                    <a href="{{ route('admission.beds', array_filter(['ward_type' => $typeFilter ?? null, 'ward_id' => $wardFilter])) }}"
+                    <a href="{{ route($boardRoute, array_filter(['ward_type' => $typeFilter ?? null, 'ward_id' => $wardFilter])) }}"
                        class="px-3 py-1.5 rounded-xl text-xs font-bold transition {{ empty($statusFilter) ? 'bg-[#064e2b] text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
                         All ({{ $summary['total'] }})
                     </a>
-                    <a href="{{ route('admission.beds', array_filter(['status' => 'available', 'ward_type' => $typeFilter ?? null, 'ward_id' => $wardFilter])) }}"
+                    <a href="{{ route($boardRoute, array_filter(['status' => 'available', 'ward_type' => $typeFilter ?? null, 'ward_id' => $wardFilter])) }}"
                        class="px-3 py-1.5 rounded-xl text-xs font-bold transition {{ $statusFilter === 'available' ? 'bg-emerald-600 text-white shadow-xs' : 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100' }}">
                         🟢 Available ({{ $summary['available'] }})
                     </a>
-                    <a href="{{ route('admission.beds', array_filter(['status' => 'occupied', 'ward_type' => $typeFilter ?? null, 'ward_id' => $wardFilter])) }}"
+                    <a href="{{ route($boardRoute, array_filter(['status' => 'occupied', 'ward_type' => $typeFilter ?? null, 'ward_id' => $wardFilter])) }}"
                        class="px-3 py-1.5 rounded-xl text-xs font-bold transition {{ $statusFilter === 'occupied' ? 'bg-rose-600 text-white shadow-xs' : 'bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100' }}">
                         🔴 Occupied ({{ $summary['occupied'] }})
                     </a>
-                    <a href="{{ route('admission.beds', array_filter(['status' => 'maintenance', 'ward_type' => $typeFilter ?? null, 'ward_id' => $wardFilter])) }}"
+                    <a href="{{ route($boardRoute, array_filter(['status' => 'maintenance', 'ward_type' => $typeFilter ?? null, 'ward_id' => $wardFilter])) }}"
                        class="px-3 py-1.5 rounded-xl text-xs font-bold transition {{ $statusFilter === 'maintenance' ? 'bg-amber-600 text-white shadow-xs' : 'bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100' }}">
                         🟡 Maintenance ({{ $summary['maintenance'] }})
                     </a>
@@ -38,7 +41,7 @@
             @if(isset($wardTypes) && $wardTypes->count() > 0)
                 <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100">
                     <span class="text-xs font-bold text-slate-600">Ward Classification:</span>
-                    <a href="{{ route('admission.beds', array_filter(['status' => $statusFilter, 'ward_id' => $wardFilter])) }}"
+                    <a href="{{ route($boardRoute, array_filter(['status' => $statusFilter, 'ward_id' => $wardFilter])) }}"
                        class="px-2.5 py-1 rounded-lg text-xs font-bold transition {{ empty($typeFilter) ? 'bg-slate-800 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
                         All Types ({{ $allWards->count() }})
                     </a>
@@ -46,7 +49,7 @@
                         @php
                             $typeCount = $allWards->where('ward_type', $type)->count();
                         @endphp
-                        <a href="{{ route('admission.beds', array_filter(['status' => $statusFilter, 'ward_type' => $type])) }}"
+                        <a href="{{ route($boardRoute, array_filter(['status' => $statusFilter, 'ward_type' => $type])) }}"
                            class="px-2.5 py-1 rounded-lg text-xs font-bold capitalize transition {{ $typeFilter === $type ? 'bg-emerald-700 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
                             {{ $type }} ({{ $typeCount }})
                         </a>
@@ -55,7 +58,7 @@
             @endif
 
             <!-- Specific Ward Dropdown Filter -->
-            <form method="GET" action="{{ route('admission.beds') }}" class="flex flex-wrap items-center gap-3 pt-3 border-t border-slate-100">
+            <form method="GET" action="{{ route($boardRoute) }}" class="flex flex-wrap items-center gap-3 pt-3 border-t border-slate-100">
                 <input type="hidden" name="status" value="{{ $statusFilter }}">
                 <input type="hidden" name="ward_type" value="{{ $typeFilter ?? '' }}">
                 <label for="ward_id" class="text-xs font-bold text-slate-600">Filter by Specific Ward:</label>
@@ -69,7 +72,7 @@
                     @endforeach
                 </select>
                 @if($wardFilter || $statusFilter || !empty($typeFilter))
-                    <a href="{{ route('admission.beds') }}" class="text-xs text-rose-600 hover:underline font-bold">Clear All Filters</a>
+                    <a href="{{ route($boardRoute) }}" class="text-xs text-rose-600 hover:underline font-bold">Clear All Filters</a>
                 @endif
             </form>
         </div>
@@ -204,17 +207,21 @@
                                             </svg>
                                             Ready for patient admission
                                         </p>
+                                        @if ($boardRoute === 'admission.beds')
                                         <a href="{{ route('admission.patients') }}"
                                            class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition">
                                             <span>Assign Patient</span>
                                             &rarr;
                                         </a>
+                                        @endif
                                     @elseif($bed->occupancy_status === 'occupied' && $bed->currentAdmission)
                                         @php $ad = $bed->currentAdmission; @endphp
                                         <div class="space-y-1">
                                             <p class="font-bold text-slate-800 truncate">{{ $ad->patient->name ?? $ad->patient->user?->name ?? 'Admitted Patient' }}</p>
                                             <p class="text-[11px] text-slate-500 font-mono">{{ $ad->patient->id_number }}</p>
                                             <p class="text-[10px] text-rose-600 font-bold uppercase">{{ $ad->patient_classification }} &bull; {{ $ad->admission_date->diffForHumans() }}</p>
+                                            <p>Attending Physician: {{ $ad->attending_physician ?: 'Not recorded' }}</p>
+                                            <p class="font-semibold text-slate-700">Respiratory: {{ $ad->respiratory_status ?: 'Not recorded' }}</p>
                                         </div>
                                     @else
                                         <p class="text-[11px] text-amber-800 font-medium">Bed under routine clinical sanitization or maintenance.</p>
@@ -236,4 +243,4 @@
         </div>
 
     </div>
-</x-admission-layout>
+</x-dynamic-component>

@@ -2,6 +2,7 @@
 
 use App\Models\Medicine;
 use App\Models\StockBatch;
+use App\Models\StockMovement;
 use App\Models\User;
 use App\Services\RiskPredictionService;
 use Carbon\Carbon;
@@ -52,6 +53,9 @@ test('dual-risk engine generates actionable decision support recommendations and
         'status' => 'received',
         'expiry_date' => Carbon::now()->addDays(10)->toDateString(),
     ]);
+    $criticalBatch = StockBatch::factory()->create(['medicine_id' => $criticalMed->id, 'quantity_remaining' => 0]);
+    StockMovement::factory()->create(['medicine_id' => $criticalMed->id, 'batch_id' => $criticalBatch->id, 'type' => 'out', 'quantity' => 360, 'created_at' => now()->subDay()]);
+    StockMovement::factory()->create(['medicine_id' => $expiringMed->id, 'batch_id' => $expiringBatch->id, 'type' => 'out', 'quantity' => 30, 'created_at' => now()->subDay()]);
 
     $insights = $this->riskService->getDualEngineInsights(leadTimeDays: 7);
 
@@ -89,13 +93,14 @@ test('what-if lead time simulator dynamically recalculates stockout risk and rec
     ]);
 
     // Available stock = 90
-    StockBatch::factory()->create([
+    $batch = StockBatch::factory()->create([
         'medicine_id' => $med->id,
         'quantity_received' => 90,
         'quantity_remaining' => 90,
         'status' => 'received',
         'expiry_date' => Carbon::now()->addMonths(12)->toDateString(),
     ]);
+    StockMovement::factory()->create(['medicine_id' => $med->id, 'batch_id' => $batch->id, 'type' => 'out', 'quantity' => 300, 'created_at' => now()->subDay()]);
 
     // Scenario A: 7-day lead time -> Threshold = (10 * 7) + 50 = 120. Deficit = 30.
     // Sr = (1 - 90 / 120) * 100 = 25.0%

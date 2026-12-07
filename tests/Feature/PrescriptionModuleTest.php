@@ -200,10 +200,15 @@ test('nurse can cancel a pending prescription', function () {
     ]);
 
     $this->actingAs($this->nurse)
-        ->delete("/prescriptions/{$prescription->id}")
+        ->deleteJson("/prescriptions/{$prescription->id}")
+        ->assertUnprocessable()->assertJsonValidationErrors('reason');
+
+    $this->delete("/prescriptions/{$prescription->id}", ['reason' => 'QA duplicate order'])
         ->assertRedirect(route('prescriptions.show', $prescription));
 
-    expect($prescription->fresh()->status)->toBe('cancelled');
+    expect($prescription->fresh()->status)->toBe('cancelled')
+        ->and($prescription->fresh()->cancellation_reason)->toBe('QA duplicate order');
+    $this->get(route('prescriptions.show', $prescription))->assertSee('QA duplicate order');
 });
 
 test('pharmacist cannot encode or route prescriptions directly', function () {

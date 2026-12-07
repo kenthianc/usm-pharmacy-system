@@ -1,0 +1,109 @@
+{
+  "01": [
+    {
+      "check": "01.exact_login_with_fixture",
+      "matched": true,
+      "actual": {
+        "existed_before_provisioning": false,
+        "landed": "/admission",
+        "http": 200,
+        "active": 1,
+        "login_audit": true
+      }
+    },
+    {
+      "check": "01.exact_identity_wrong_password",
+      "matched": true,
+      "actual": {
+        "landed": "/login",
+        "clear_notice": true
+      }
+    }
+  ],
+  "02": [
+    {
+      "check": "02.exact_account_role_boundary",
+      "matched": true,
+      "actual": {
+        "path": "/admin/users",
+        "http": 403
+      }
+    },
+    {
+      "check": "02.exact_account_role_boundary",
+      "matched": true,
+      "actual": {
+        "path": "/inventory",
+        "http": 403
+      }
+    }
+  ],
+  "07": [
+    {
+      "check": "07.exact_login_with_fixture",
+      "matched": true,
+      "actual": {
+        "existed_before_provisioning": false,
+        "landed": "/nurse/dashboard",
+        "http": 200,
+        "active": 1,
+        "login_audit": true
+      }
+    },
+    {
+      "check": "07.exact_account_role_boundary",
+      "matched": true,
+      "actual": {
+        "path": "/admin/users",
+        "http": 403
+      }
+    },
+    {
+      "check": "07.exact_account_role_boundary",
+      "matched": true,
+      "actual": {
+        "path": "/inventory",
+        "http": 403
+      }
+    }
+  ],
+  "16": [
+    {
+      "check": "16.exact_login_with_fixture",
+      "matched": true,
+      "actual": {
+        "existed_before_provisioning": false,
+        "landed": "/pos",
+        "http": 200,
+        "active": 1,
+        "login_audit": true
+      }
+    }
+  ],
+  "21": [
+    {
+      "check": "21.exact_login_with_fixture",
+      "matched": true,
+      "actual": {
+        "existed_before_provisioning": false,
+        "landed": "/inventory",
+        "http": 200,
+        "active": 1,
+        "login_audit": true
+      }
+    }
+  ],
+  "28": [
+    {
+      "check": "28.exact_login_with_fixture",
+      "matched": true,
+      "actual": {
+        "existed_before_provisioning": false,
+        "landed": "/admin",
+        "http": 200,
+        "active": 1,
+        "login_audit": true
+      }
+    }
+  ]
+}

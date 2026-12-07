@@ -21,6 +21,7 @@ class StockMovement extends Model
         'batch_id',
         'type',
         'quantity',
+        'disposal_unit_cost',
         'reference_type',
         'reference_id',
         'notes',
@@ -36,7 +37,13 @@ class StockMovement extends Model
     {
         return [
             'quantity' => 'integer',
+            'disposal_unit_cost' => 'decimal:2',
         ];
+    }
+
+    public function getDisposalLossAttribute(): float
+    {
+        return round(abs($this->quantity) * (float) ($this->disposal_unit_cost ?? $this->medicine?->cost_price ?? 0), 2);
     }
 
     /**

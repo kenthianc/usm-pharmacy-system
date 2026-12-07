@@ -73,12 +73,7 @@ class AdminDashboardController extends Controller
         ];
 
         // Disposed losses
-        $disposedMovements = StockMovement::where('type', 'disposed')->with('medicine')->get();
-        $totalLoss = 0.0;
-        foreach ($disposedMovements as $mv) {
-            $price = (float) ($mv->medicine?->purchase_price ?? ($mv->medicine?->unit_price * 0.7));
-            $totalLoss += abs($mv->quantity) * $price;
-        }
+        $totalLoss = StockMovement::ofType('disposal')->with('medicine')->get()->sum('disposal_loss');
 
         // Recent Audit logs
         $recentAuditLogs = AuditLog::with('user')

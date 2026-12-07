@@ -223,16 +223,10 @@
                                             @endcan
 
                                             @can('cancel', $prescription)
-                                                <form method="POST" action="{{ route('prescriptions.cancel', $prescription) }}"
-                                                      onsubmit="return confirm('Void this prescription?');"
-                                                      class="inline">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit"
-                                                            class="px-2 py-1 rounded-lg text-rose-500 hover:bg-rose-50 font-semibold text-[11px] transition">
-                                                        Void
-                                                    </button>
-                                                </form>
+                                                <a href="{{ route('prescriptions.show', $prescription) }}"
+                                                   class="px-2 py-1 rounded-lg text-rose-500 hover:bg-rose-50 font-semibold text-[11px] transition">
+                                                    Void
+                                                </a>
                                             @endcan
                                         @endif
                                     </div>

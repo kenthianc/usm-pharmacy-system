@@ -1,0 +1,100 @@
+
+ GET|HEAD / .. home › WelcomeController@index
+ GET|HEAD admin .. admin.dashboard › Admin\AdminDashboardController@index
+ GET|HEAD admin/audit-logs .. admin.audit-logs › Admin\AdminAuditController@index
+ POST admin/beds/{bed}/toggle-status .. admin.beds.toggle-status › Admin\AdminWardController@toggleBedStatus
+ GET|HEAD admin/reports .. admin.reports › Admin\AdminReportController@index
+ GET|HEAD admin/settings .. admin.settings.index › Admin\AdminSettingController@index
+ POST admin/settings .. admin.settings.update › Admin\AdminSettingController@update
+ GET|HEAD admin/users .. admin.users.index › Admin\AdminUserController@index
+ POST admin/users .. admin.users.store › Admin\AdminUserController@store
+ PUT admin/users/{user} .. admin.users.update › Admin\AdminUserController@update
+ DELETE admin/users/{user} .. admin.users.destroy › Admin\AdminUserController@destroy
+ POST admin/users/{user}/toggle-status .. admin.users.toggle-status › Admin\AdminUserController@toggleStatus
+ GET|HEAD admin/wards .. admin.wards.index › Admin\AdminWardController@index
+ POST admin/wards .. admin.wards.store › Admin\AdminWardController@storeWard
+ PUT admin/wards/{ward} .. admin.wards.update › Admin\AdminWardController@updateWard
+ POST admin/wards/{ward}/beds .. admin.wards.beds.store › Admin\AdminWardController@storeBed
+ GET|HEAD admission .. admission.index › AdmissionController@index
+ POST admission/admit .. admission.store › AdmissionController@storeAdmission
+ POST admission/admit/{admission}/discharge .. admission.discharge › AdmissionController@discharge
+ GET|HEAD admission/admit/{patient} .. admission.create › AdmissionController@createAdmission
+ GET|HEAD admission/beds .. admission.beds › AdmissionController@beds
+ GET|HEAD admission/patients .. admission.patients › AdmissionController@patients
+ POST admission/patients .. admission.patients.store › AdmissionController@storePatient
+ GET|POST|HEAD auth/google/callback .. auth.google.callback › Auth\GoogleAuthController@handleGoogleCallback
+ GET|HEAD auth/google/redirect .. auth.google.redirect › Auth\GoogleAuthController@redirectToGoogle
+ POST chatbot/message .. chatbot.message › ChatbotController@message
+ GET|HEAD confirm-password .. password.confirm › Auth\ConfirmablePasswordController@show
+ POST confirm-password .. Auth\ConfirmablePasswordController@store
+ GET|HEAD dashboard .. dashboard › routes/web.php:34
+ POST email/verification-notification .. verification.send › Auth\EmailVerificationNotificationController@store
+ GET|HEAD forgot-password .. password.request › Auth\PasswordResetLinkController@create
+ POST forgot-password .. password.email › Auth\PasswordResetLinkController@store
+ GET|HEAD inventory .. inventory.index › InventoryController@index
+ POST inventory/batches/{batch}/adjust .. inventory.batches.adjust › InventoryController@adjustStock
+ POST inventory/batches/{batch}/confirm .. inventory.batches.confirm › InventoryController@confirmDelivery
+ POST inventory/batches/{batch}/dispose .. inventory.batches.dispose › InventoryController@disposeBatch
+ POST inventory/batches/{batch}/reject .. inventory.batches.reject › InventoryController@rejectDelivery
+ POST inventory/deliveries .. inventory.deliveries.store › InventoryController@storeDelivery
+ GET|HEAD inventory/deliveries/create .. inventory.deliveries.create › InventoryController@createDelivery
+ POST inventory/deliveries/{delivery}/cancel inventory.deliveries.cancel › InventoryController@cancelDeliveryRe…
+ POST inventory/deliveries/{delivery}/confirm inventory.deliveries.confirm › InventoryController@confirmDeliver…
+ GET|HEAD inventory/export-pdf .. inventory.export-pdf › InventoryController@exportPdf
+ POST inventory/medicines .. inventory.medicines.store › InventoryController@store
+ GET|HEAD inventory/medicines/create .. inventory.medicines.create › InventoryController@create
+ GET|HEAD inventory/medicines/{medicine} .. inventory.medicines.show › InventoryController@show
+ PATCH inventory/medicines/{medicine} .. inventory.medicines.update › InventoryController@update
+ GET|HEAD inventory/medicines/{medicine}/edit .. inventory.medicines.edit › InventoryController@edit
+ GET|HEAD inventory/medicines/{medicine}/receive .. inventory.medicines.receive › InventoryController@receiveBatch
+ POST inventory/medicines/{medicine}/receive inventory.medicines.receive.store › InventoryController@storeRecei…
+ GET|HEAD inventory/movements .. inventory.movements › InventoryController@movements
+ GET|HEAD inventory/risk-engine .. inventory.risk-engine › InventoryController@riskEngineHub
+ POST inventory/risk-engine/recalculate inventory.risk-engine.recalculate › InventoryController@recalculateRisk…
+ GET|HEAD login .. login › Auth\AuthenticatedSessionController@create
+ POST login .. Auth\AuthenticatedSessionController@store
+ POST logout .. logout › Auth\AuthenticatedSessionController@destroy
+ GET|HEAD medicines .. medicines › WelcomeController@medicines
+ GET|HEAD nurse/chart/{admission} .. nurse.chart › NurseStationController@showChart
+ POST nurse/chart/{admission}/discharge .. nurse.admissions.discharge › NurseStationController@discharge
+ GET|HEAD nurse/chart/{admission}/medication-summary nurse.chart.summary › NurseStationController@printMedicationSu…
+ POST nurse/chart/{admission}/transfer .. nurse.admissions.transfer › NurseStationController@transferBed
+ POST nurse/chart/{admission}/vitals .. nurse.chart.vitals › NurseStationController@updateVitals
+ GET|HEAD nurse/dashboard .. nurse.dashboard › NurseStationController@dashboard
+ GET|HEAD nurse/endorsements .. nurse.endorsements › NurseStationController@endorsements
+ POST nurse/endorsements/{endorsement}/acknowledge nurse.endorsements.acknowledge › NurseStationController@ackn…
+ GET|HEAD nurse/inpatients .. nurse.inpatients › NurseStationController@inpatients
+ PUT password .. password.update › Auth\PasswordController@update
+ GET|HEAD patient/dashboard .. patient.dashboard › PatientPortalController@dashboard
+ GET|HEAD patient/prescriptions .. patient.prescriptions › PatientPortalController@prescriptions
+ GET|HEAD patient/prescriptions/{prescription} patient.prescriptions.show › PatientPortalController@showPrescription
+ GET|HEAD patient/profile .. patient.profile › PatientPortalController@profile
+ PATCH patient/profile .. patient.profile.update › PatientPortalController@updateProfile
+ GET|HEAD pos .. pos.index › PosController@index
+ GET|HEAD pos/otc .. pos.otc.create › PosController@otcCreate
+ POST pos/otc .. pos.otc.store › PosController@otcStore
+ POST pos/prescriptions/{prescription}/prepare .. pos.prepare › PosController@markPrepared
+ GET|HEAD pos/receipt/{transaction} .. pos.receipt › PosController@receipt
+ GET|HEAD pos/reports .. pos.reports › PosController@reports
+ GET|HEAD pos/{prescription} .. pos.process › PosController@process
+ POST pos/{prescription} .. pos.dispense › PosController@dispense
+ GET|HEAD prescriptions .. prescriptions.index › PrescriptionController@index
+ POST prescriptions .. prescriptions.store › PrescriptionController@store
+ GET|HEAD prescriptions/create .. prescriptions.create › PrescriptionController@create
+ GET|HEAD prescriptions/inventory .. prescriptions.inventory › PrescriptionController@inventory
+ GET|HEAD prescriptions/patients .. prescriptions.patients › PrescriptionController@patients
+ GET|HEAD prescriptions/{prescription} .. prescriptions.show › PrescriptionController@show
+ DELETE prescriptions/{prescription} .. prescriptions.cancel › PrescriptionController@cancel
+ POST prescriptions/{prescription}/route .. prescriptions.route › PrescriptionController@routeToPharmacy
+ GET|HEAD profile .. profile.edit › ProfileController@edit
+ PATCH profile .. profile.update › ProfileController@update
+ DELETE profile .. profile.destroy › ProfileController@destroy
+ GET|HEAD register .. register › Auth\RegisteredUserController@create
+ POST register .. Auth\RegisteredUserController@store
+ POST reset-password .. password.store › Auth\NewPasswordController@store
+ GET|HEAD reset-password/{token} .. password.reset › Auth\NewPasswordController@create
+ GET|HEAD verify-email .. verification.notice › Auth\EmailVerificationPromptController
+ GET|HEAD verify-email/{id}/{hash} .. verification.verify › Auth\VerifyEmailController
+
+ Showing [96] routes
+

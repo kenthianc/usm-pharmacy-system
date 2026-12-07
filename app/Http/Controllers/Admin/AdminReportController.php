@@ -48,7 +48,7 @@ class AdminReportController extends Controller
         }
 
         // 2. Spoilage / Loss Report (Disposed Batches)
-        $disposedMovements = StockMovement::where('type', 'disposed')
+        $disposedMovements = StockMovement::ofType('disposal')
             ->with(['medicine', 'batch', 'createdBy'])
             ->latest()
             ->get();
@@ -57,9 +57,8 @@ class AdminReportController extends Controller
         $totalLossValue = 0.0;
         foreach ($disposedMovements as $mv) {
             $qty = abs($mv->quantity);
-            $price = (float) ($mv->medicine?->purchase_price ?? ($mv->medicine?->unit_price * 0.7));
             $totalDisposedUnits += $qty;
-            $totalLossValue += $qty * $price;
+            $totalLossValue += $mv->disposal_loss;
         }
 
         // 3. Top Dispensed Medicines (Combining RX & OTC)

@@ -189,7 +189,7 @@
 
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">Institutional / Resident ID *</label>
-                                <input type="text" name="id_number" required placeholder="e.g. USM-2026-0045"
+                                <input type="text" name="id_number" placeholder="Leave blank to generate an ID"
                                        class="w-full text-xs rounded-xl border-slate-300 focus:ring-[#064e2b] focus:border-[#064e2b]">
                             </div>
 

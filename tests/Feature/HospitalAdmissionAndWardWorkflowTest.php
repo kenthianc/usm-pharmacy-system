@@ -112,6 +112,19 @@ test('admission staff can register a new patient', function () {
         ->and($empPatient->emergency_contact)->toContain('Maria Santos');
 });
 
+test('nurse bed board shows the assigned physician and respiratory status', function () {
+    $patient = Patient::factory()->create(['name' => 'QA Board Patient']);
+    Admission::create([
+        'patient_id' => $patient->id, 'bed_id' => $this->bed->id, 'admitted_by' => $this->admissionStaff->id,
+        'attending_physician' => 'QA Attending Physician', 'respiratory_status' => 'Room Air',
+        'patient_classification' => 'Inpatient', 'chief_complaint' => 'Synthetic QA fixture', 'admission_date' => now(), 'status' => 'admitted',
+    ]);
+    $this->bed->update(['occupancy_status' => 'occupied']);
+
+    actingAs($this->nurse)->get('/nurse/beds?status=occupied')
+        ->assertOk()->assertSee('QA Board Patient')->assertSee('QA Attending Physician')->assertSee('Room Air');
+});
+
 test('admission staff can allocate an available bed and dispatch digital endorsement to nurse station', function () {
     actingAs($this->admissionStaff);
 
@@ -196,6 +209,33 @@ test('floor nurse can view incoming endorsements and execute 1-click acknowledgm
     expect($freshEndorsement->acknowledgment_status)->toBe('acknowledged')
         ->and($freshEndorsement->receiving_nurse_id)->toBe($this->nurse->id)
         ->and($freshEndorsement->acknowledged_at)->not->toBeNull();
+});
+
+test('isolation-required intake reserves only a compatible bed', function () {
+    $patient = Patient::factory()->create();
+    $isolationWard = Ward::create([
+        'ward_name' => 'QA Isolation Ward', 'ward_type' => 'isolation',
+        'nurse_station_assigned' => 'QA Station', 'status' => 'active',
+    ]);
+    $isolationBed = $isolationWard->beds()->create([
+        'room_number' => 'ISO QA', 'bed_number' => '01', 'occupancy_status' => 'available',
+    ]);
+    $intake = [
+        'patient_id' => $patient->id, 'bed_id' => $this->bed->id,
+        'patient_classification' => 'Inpatient', 'respiratory_status' => 'Infectious Respiratory Case (Isolation Required)',
+        'chief_complaint' => 'Synthetic intake', 'bp' => '110/70', 'temp' => '37.8',
+        'pulse' => '82', 'rr' => '18', 'spo2' => '98', 'endorsement_notes' => 'QA handoff',
+    ];
+
+    actingAs($this->admissionStaff)->postJson(route('admission.store'), $intake)
+        ->assertUnprocessable()->assertJsonValidationErrors('bed_id');
+    expect($this->bed->refresh()->occupancy_status)->toBe('available');
+    $this->assertDatabaseCount('admissions', 0)->assertDatabaseCount('patient_endorsements', 0);
+
+    post(route('admission.store'), [...$intake, 'bed_id' => $isolationBed->id])
+        ->assertRedirect(route('admission.index'));
+    expect($isolationBed->refresh()->occupancy_status)->toBe('occupied');
+    $this->assertDatabaseHas('patient_endorsements', ['nurse_station' => 'QA Station', 'acknowledgment_status' => 'pending']);
 });
 
 test('nurse can view inpatient clinical chart and update vitals', function () {

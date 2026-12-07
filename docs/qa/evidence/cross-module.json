@@ -1,0 +1,41 @@
+{
+  "23": [
+    {
+      "check": "23.delivery_to_risk",
+      "matched": true,
+      "actual": {
+        "http": 200,
+        "received_batch": "PEND-AZI-2026B",
+        "before": 140,
+        "balance": 139,
+        "movement": {
+          "quantity": 1,
+          "batch_id": 14
+        },
+        "calculated_CR": 1.7,
+        "persisted_risk": "low"
+      }
+    }
+  ],
+  "26": [
+    {
+      "check": "26.zero_consumption",
+      "matched": true,
+      "actual": {
+        "daily_consumption_rate": 0,
+        "stockout_risk_category": "high"
+      }
+    }
+  ],
+  "25": [
+    {
+      "check": "25.realized_loss_admin",
+      "matched": false,
+      "actual": {
+        "expected_rollup": "2,920.40",
+        "reported_rollup": null,
+        "http": 200
+      }
+    }
+  ]
+}

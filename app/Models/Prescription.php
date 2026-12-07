@@ -26,9 +26,15 @@ class Prescription extends Model
         'order_type',
         'room_bed_number',
         'status',
+        'routed_at',
         'billing_status',
         'collected_by',
     ];
+
+    protected function casts(): array
+    {
+        return ['routed_at' => 'datetime'];
+    }
 
     /**
      * Get the admission that the prescription belongs to (if inpatient).

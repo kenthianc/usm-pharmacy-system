@@ -11,6 +11,7 @@
                 <div class="mb-6">
                     <h3 class="text-lg font-medium text-gray-900">Patient Details</h3>
                     <p class="text-sm text-gray-600">Name: {{ $prescription->patient->name }} </p>
+                    <p class="text-sm font-semibold text-gray-800">Allergies: {{ $prescription->patient->allergies ?: 'Not recorded' }}</p>
                     <p class="text-sm text-gray-600">Notes: {{ $prescription->notes ?? 'None' }}</p>
                 </div>
 

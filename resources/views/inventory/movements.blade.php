@@ -388,6 +388,9 @@
                                             @if ($m->notes)
                                                 <div class="text-[11px] text-gray-500 italic mt-0.5">{{ $m->notes }}</div>
                                             @endif
+                                            @if ($m->type === 'disposal')
+                                                <div class="text-[11px] font-semibold text-rose-700">Financial loss: ₱{{ number_format($m->disposal_loss, 2) }}</div>
+                                            @endif
                                         </td>
                                         <td class="px-6 py-3.5 text-gray-600 whitespace-nowrap">
                                             {{ $m->createdBy?->name ?? 'System' }}

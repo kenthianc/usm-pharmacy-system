@@ -3,12 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\Medicine;
+use App\Services\DispensingService;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
 
 class WelcomeController extends Controller
 {
+    public function __construct(private readonly DispensingService $dispensingService) {}
+
     /**
      * Display the public landing page (hero + chatbot + features).
      */
@@ -36,27 +38,6 @@ class WelcomeController extends Controller
      */
     private function mappedMedicines(): Collection
     {
-        $dbMedicines = Cache::remember(
-            'storefront.database_medicines',
-            now()->addSeconds(60),
-            function () {
-                $today = now()->toDateString();
-
-                return Medicine::with('stockBatches')->get()->map(function (Medicine $medicine) use ($today): array {
-                    return [
-                        'name' => $medicine->name,
-                        'generic_name' => $medicine->generic_name,
-                        'unit_price' => (float) $medicine->unit_price,
-                        'available_stock' => (int) $medicine->stockBatches
-                            ->where('status', 'received')
-                            ->filter(fn ($batch) => $batch->expiry_date?->toDateString() >= $today)
-                            ->where('quantity_remaining', '>', 0)
-                            ->sum('quantity_remaining'),
-                    ];
-                })->all();
-            }
-        );
-
         $figmaCatalog = [
             // IV Fluids
             [
@@ -643,24 +624,35 @@ class WelcomeController extends Controller
             ],
         ];
 
-        // Overlay with any live database medicines if available
-        $items = collect($figmaCatalog);
-        $today = now()->toDateString();
+        $presentation = collect($figmaCatalog);
 
-        foreach ($dbMedicines as $dbMedicine) {
-            $existingIndex = $items->search(function ($item) use ($dbMedicine) {
-                return strtolower(trim($item['name'])) === strtolower(trim($dbMedicine['name']))
-                    || (! empty($dbMedicine['generic_name']) && strtolower(trim($item['generic_name'])) === strtolower(trim($dbMedicine['generic_name'])));
+        return Medicine::active()
+            ->withSum(['stockBatches as catalogue_stock' => fn ($query) => $query->active()], 'quantity_remaining')
+            ->orderBy('name')
+            ->get()
+            ->map(function (Medicine $medicine) use ($presentation): array {
+                $metadata = $presentation->first(fn (array $item): bool => strcasecmp($item['name'], $medicine->name) === 0
+                    || ($medicine->generic_name && strcasecmp($item['generic_name'], $medicine->generic_name) === 0)
+                ) ?? [];
+
+                $studentPrice = $this->dispensingService->calculateDiscountBreakdown((float) $medicine->unit_price, 'student')['net'];
+                $seniorPrice = $this->dispensingService->calculateDiscountBreakdown((float) $medicine->unit_price, 'senior')['net'];
+
+                return [
+                    'id' => $medicine->id,
+                    'name' => $medicine->name,
+                    'generic_name' => $medicine->generic_name,
+                    'category' => $medicine->category,
+                    'brand' => $metadata['brand'] ?? 'USM Hospital Formulary',
+                    'unit' => $medicine->unit,
+                    'unit_price' => (float) $medicine->unit_price,
+                    'student_price' => $studentPrice,
+                    'senior_price' => $seniorPrice,
+                    'available_stock' => (int) $medicine->catalogue_stock,
+                    'reorder_level' => (int) $medicine->reorder_level,
+                    'description' => $metadata['description'] ?? '',
+                    'rx' => $medicine->requiresPrescription(),
+                ];
             });
-
-            if ($existingIndex !== false) {
-                $item = $items->get($existingIndex);
-                $item['available_stock'] = $dbMedicine['available_stock'];
-                $item['unit_price'] = $dbMedicine['unit_price'];
-                $items->put($existingIndex, $item);
-            }
-        }
-
-        return $items;
     }
 }

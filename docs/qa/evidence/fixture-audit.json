@@ -1,0 +1,57 @@
+{
+  "original_docx_sha256": "e0f3e0a39d8feda0a700580635510f30524297150505996dd74440f6abff6521",
+  "seed_database_sha256": "aa1cb0eb31cba44ea076f2e713aeebbec3202b2298d2d67c1d84df3fc3b28bc1",
+  "counts": {
+    "users": 16,
+    "patients": 11,
+    "admissions": 10,
+    "wards": 6,
+    "beds": 30,
+    "medicines": 9,
+    "stock_batches": 13,
+    "prescriptions": 3,
+    "deliveries": 4,
+    "stock_movements": 48
+  },
+  "documented_nonprimary_count": 0,
+  "bed_collisions": [
+    {
+      "room_number": "ER-Bay 1",
+      "bed_number": "Bed 01",
+      "active_admissions": 2
+    }
+  ],
+  "medicines": [
+    {
+      "code": "PAR-500-TAB",
+      "unit_price": 5,
+      "reorder_level": 50,
+      "active_quantity": 750
+    },
+    {
+      "code": "AMX-500-CAP",
+      "unit_price": 12,
+      "reorder_level": 30,
+      "active_quantity": 8
+    },
+    {
+      "code": "AMX-CLV-625",
+      "unit_price": 28,
+      "reorder_level": 30,
+      "active_quantity": 150
+    },
+    {
+      "code": "MEF-500-CAP",
+      "unit_price": 8.5,
+      "reorder_level": 30,
+      "active_quantity": 35
+    },
+    {
+      "code": "AZI-500-TAB",
+      "unit_price": 45,
+      "reorder_level": 20,
+      "active_quantity": 0
+    }
+  ],
+  "foreign_key_integrity_seed": []
+}

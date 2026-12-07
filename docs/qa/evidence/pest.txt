@@ -1,0 +1,14 @@
+{
+  "tool": "pest",
+  "result": "failed",
+  "tests": 151,
+  "passed": 150,
+  "assertions": 875,
+  "duration_ms": 16688,
+  "failed": 1,
+  "failure": {
+    "test": "P\\Tests\\Feature\\RoleSpecificDashboardTelemetryTest::__pest_evaluable_admission_command_center_displays_immediate_live_ward_capacity_and_active_roster_without_deep_scrolling",
+    "assertion": "Admission Command Center response did not contain the expected phrase Clinical Intake Live.",
+    "evidence_excerpt": "Runner response HTML and its ephemeral CSRF value removed."
+  }
+}

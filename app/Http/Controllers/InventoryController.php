@@ -16,6 +16,7 @@ use App\Services\InventoryService;
 use App\Services\RiskPredictionService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Exception;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
@@ -37,30 +38,7 @@ class InventoryController extends Controller
         $category = $request->input('category');
         $stockStatus = $request->input('stock_status');
 
-        $medicines = Medicine::with(['stockBatches' => function ($q) {
-            $q->where('expiry_date', '>=', now()->toDateString())
-                ->where('quantity_remaining', '>', 0);
-        }])
-            ->when($search, fn ($q) => $q->where(function ($q) use ($search) {
-                $q->where('name', 'like', "%{$search}%")
-                    ->orWhere('generic_name', 'like', "%{$search}%")
-                    ->orWhere('code', 'like', "%{$search}%")
-                    ->orWhere('barcode', 'like', "%{$search}%");
-            }))
-            ->when($category, fn ($q) => $q->where('category', $category))
-            ->orderBy('name')
-            ->get();
-
-        // Apply stock status filter client-side on the collection
-        if ($stockStatus === 'low_stock') {
-            $medicines = $medicines->filter(fn ($m) => $m->available_stock > 0 && $m->available_stock <= $m->reorder_level);
-        } elseif ($stockStatus === 'out_of_stock') {
-            $medicines = $medicines->filter(fn ($m) => $m->available_stock === 0);
-        } elseif ($stockStatus === 'in_stock') {
-            $medicines = $medicines->filter(fn ($m) => $m->available_stock > $m->reorder_level);
-        } elseif ($stockStatus === 'high_risk') {
-            $medicines = $medicines->filter(fn ($m) => $m->stockout_risk_category === 'high');
-        }
+        $medicines = $this->filteredMedicines($search, $category, $stockStatus);
 
         $categories = Medicine::distinct()->orderBy('category')->pluck('category');
 
@@ -436,20 +414,17 @@ class InventoryController extends Controller
     {
         Gate::authorize('viewAny', Medicine::class);
 
-        $medicines = Medicine::with(['stockBatches' => function ($q) {
-            $q->where('status', 'received')
-                ->where('expiry_date', '>=', now()->toDateString())
-                ->where('quantity_remaining', '>', 0)
-                ->orderBy('expiry_date', 'asc');
-        }])
-            ->orderBy('name')
-            ->get();
+        $medicines = $this->filteredMedicines(
+            $request->input('search'),
+            $request->input('category'),
+            $request->input('stock_status')
+        );
 
         $totalItems = $medicines->count();
         $inStockCount = $medicines->filter(fn ($m) => $m->available_stock > $m->reorder_level)->count();
         $lowStockCount = $medicines->filter(fn ($m) => $m->available_stock > 0 && $m->available_stock <= $m->reorder_level)->count();
         $outOfStockCount = $medicines->filter(fn ($m) => $m->available_stock === 0)->count();
-        $expiringSoonCount = StockBatch::expiringSoon(30)->count();
+        $expiringSoonCount = StockBatch::whereIn('medicine_id', $medicines->modelKeys())->expiringSoon(30)->count();
 
         $totalStockValue = (float) $medicines->sum(fn ($m) => $m->available_stock * $m->cost_price);
         $totalSaleValue = (float) $medicines->sum(fn ($m) => $m->available_stock * $m->selling_price);
@@ -481,6 +456,36 @@ class InventoryController extends Controller
     }
 
     /**
+     * Apply the same inventory filters to the HTML index and PDF export.
+     */
+    private function filteredMedicines(?string $search, ?string $category, ?string $stockStatus): Collection
+    {
+        $medicines = Medicine::with(['stockBatches' => function ($q) {
+            $q->where('status', 'received')
+                ->where('expiry_date', '>=', now()->toDateString())
+                ->where('quantity_remaining', '>', 0)
+                ->orderBy('expiry_date');
+        }])
+            ->when($search, fn ($q) => $q->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                    ->orWhere('generic_name', 'like', "%{$search}%")
+                    ->orWhere('code', 'like', "%{$search}%")
+                    ->orWhere('barcode', 'like', "%{$search}%");
+            }))
+            ->when($category, fn ($q) => $q->where('category', $category))
+            ->orderBy('name')
+            ->get();
+
+        return match ($stockStatus) {
+            'low_stock' => $medicines->filter(fn ($medicine) => $medicine->available_stock > 0 && $medicine->available_stock <= $medicine->reorder_level)->values(),
+            'out_of_stock' => $medicines->filter(fn ($medicine) => $medicine->available_stock === 0)->values(),
+            'in_stock' => $medicines->filter(fn ($medicine) => $medicine->available_stock > $medicine->reorder_level)->values(),
+            'high_risk' => $medicines->filter(fn ($medicine) => $medicine->stockout_risk_category === 'high')->values(),
+            default => $medicines,
+        };
+    }
+
+    /**
      * Display Dual-Risk Prediction Engine Command Center and Live Diagnostics.
      */
     public function riskEngineHub(Request $request)
@@ -488,7 +493,13 @@ class InventoryController extends Controller
         Gate::authorize('viewAny', Medicine::class);
 
         $leadTime = (int) $request->input('lead_time', RiskPredictionService::DEFAULT_LEAD_TIME_DAYS);
-        $insights = $this->riskService->getDualEngineInsights($leadTime);
+        $severity = $request->query('severity');
+        $insights = $this->riskService->getDualEngineInsights($leadTime, includeLow: $severity === 'low');
+        if (in_array($severity, ['high', 'moderate', 'low'], true)) {
+            foreach (['stockout_insights', 'expiry_insights'] as $key) {
+                $insights[$key] = array_values(array_filter($insights[$key], fn (array $row): bool => $row['risk_category'] === $severity));
+            }
+        }
 
         if ($request->wantsJson()) {
             return response()->json($insights);
@@ -496,7 +507,7 @@ class InventoryController extends Controller
 
         $activeTab = $request->input('tab', $request->input('view', 'overview'));
 
-        return view('inventory.risk-engine', compact('insights', 'leadTime', 'activeTab'));
+        return view('inventory.risk-engine', compact('insights', 'leadTime', 'activeTab', 'severity'));
     }
 
     /**

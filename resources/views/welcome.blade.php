@@ -516,8 +516,8 @@ function buildResponse(query) {
         const unit = matched.unit || 'unit';
         const numPrice = Number(matched.unit_price || 0);
         const price = numPrice.toFixed(2);
-        const studentPrice = (numPrice * 0.90).toFixed(2);
-        const seniorPrice = (numPrice * 0.80).toFixed(2);
+        const studentPrice = Number(matched.student_price ?? numPrice).toFixed(2);
+        const seniorPrice = Number(matched.senior_price ?? numPrice).toFixed(2);
         const isRx = Boolean(matched.rx);
         const rxPolicy = isRx
             ? 'Prescription-Only (Rx) at kailangan ng opisyal na reseta mula sa doktor.'
