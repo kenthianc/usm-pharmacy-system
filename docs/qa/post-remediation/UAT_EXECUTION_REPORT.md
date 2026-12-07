@@ -12,11 +12,14 @@ This report is intentionally separate from the initial execution report. The ori
 | Pint | Passed |
 | Vite production build | Passed |
 | Official UAT scenarios | Not yet rerun after remediation |
+| Controlled HTTP UAT probe run | 32/53 individual checks passed; scenario-level disposition pending fixture reconciliation |
 | Live browser rerun | Pending |
-| MySQL concurrency rerun | Pending |
+| MySQL concurrency rerun | Blocked by unavailable expected post-remediation schema on the dedicated port |
 | Gemini provider mode | Blocked by missing QA credential |
 | Native mobile validation | Blocked by missing mobile build/service |
 
 ## Interpretation
 
 The automated evidence supports the implemented fixes and catches the two critical defects plus related module regressions. It does not establish that every original acceptance criterion is met in a live environment. No official scenario is converted to PASS without an actual post-remediation execution record.
+
+The controlled HTTP run is retained in `evidence/http-post-remediation.json`. Its non-passing checks are not treated as confirmed product regressions until the harness is aligned with the current fixture and route contract.

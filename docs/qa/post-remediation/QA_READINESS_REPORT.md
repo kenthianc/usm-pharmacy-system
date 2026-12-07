@@ -17,6 +17,10 @@ The remediation code is ready for a controlled UAT rerun. It is not certified fo
 
 The focused regression output and source changes are the post-remediation evidence for the transaction, isolation, queue, inventory, storefront, discount and reporting fixes. Initial QA evidence remains under `docs/qa/evidence/`; no baseline file was overwritten.
 
+The first controlled post-remediation HTTP run executed against a fresh SQLite seed and recorded **32/53 individual checks passed** in `evidence/http-post-remediation.json`. This is partial evidence, not a 32/36 scenario disposition. The failed checks include fixture-sensitive probes that still expect the DOCX account identities, legacy admission seed IDs, or an Admission-only bed-board route. They are retained as failures/pending investigation rather than converted to passes.
+
+Browser validation against the same listener confirmed the live catalogue, current stock quantities, guest emergency response and 390x844 mobile rendering. Browser console validation reported no application errors. Screenshots are retained as `evidence/post-guest-catalogue.png` and `evidence/post-mobile-home.png`.
+
 ## Pending checks
 
 - Execute all 36 official UAT scenarios against a fresh post-remediation disposable database and retain separate evidence.
@@ -25,6 +29,8 @@ The focused regression output and source changes are the post-remediation eviden
 - Configure a QA Gemini credential for provider-mode verification. Local deterministic fallback is covered by automated tests.
 - Supply the mobile source/build and service endpoint for native validation.
 - Verify the scheduled risk recalculation in the deployment environment.
+
+The MySQL rerun was attempted but stopped by the script's safety check because the available port did not expose the expected post-remediation schema. No MySQL data was mutated.
 
 ## Release recommendation
 

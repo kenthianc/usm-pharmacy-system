@@ -28,3 +28,5 @@ Remediation record for the 7 December 2026 QA baseline. The original `docs/qa/DE
 ## Remaining verification limits
 
 The focused and full automated suites do not replace the official live UAT. A fresh 36-scenario browser/MySQL rerun, live Gemini-provider check and native mobile run remain outstanding. These are recorded as pending rather than being marked passed.
+
+The first controlled HTTP rerun is available in `evidence/http-post-remediation.json` with 32/53 checks passing. The remaining checks are currently split between fixture/harness mismatches and environment failures. No new product defect is opened from those checks until each mismatch is reproduced against the current route and seeded data contract.
