@@ -13,7 +13,7 @@ This report is intentionally separate from the initial execution report. The ori
 | Vite production build | Passed |
 | Official UAT scenarios | Not yet rerun after remediation |
 | Controlled HTTP UAT probe run | 32/53 individual checks passed; scenario-level disposition pending fixture reconciliation |
-| Live browser rerun | Pending |
+| Live browser validation | Guest catalogue/chat and 390x844 mobile checks passed; full role-flow rerun pending |
 | MySQL concurrency rerun | Blocked by unavailable expected post-remediation schema on the dedicated port |
 | Gemini provider mode | Blocked by missing QA credential |
 | Native mobile validation | Blocked by missing mobile build/service |
