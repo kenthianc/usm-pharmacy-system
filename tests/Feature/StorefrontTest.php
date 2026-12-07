@@ -16,6 +16,7 @@ it('renders the welcome landing page with AI health assistant and guest counter 
         ->assertSee('MAX_GUEST_MSGS = 15;', false)
         ->assertSee('15 complimentary guest inquiries');
     $response->assertSee('Pharmacy Store');
+    $response->assertSee('aria-label="Send message"', false);
     $response->assertDontSee('Showing 34 products');
 });
 

@@ -500,6 +500,34 @@ test('nurse can transfer patient bed and discharge patient with immediate bed st
         ->and($admission->fresh()->status)->toBe('discharged');
 });
 
+test('admission dashboard provides an accessible discharge confirmation modal', function () {
+    actingAs($this->admissionStaff);
+
+    $patient = Patient::create([
+        'patient_type' => 'student',
+        'id_number' => 'USM-2026-DIALOG',
+    ]);
+
+    $admission = Admission::create([
+        'patient_id' => $patient->id,
+        'bed_id' => $this->bed->id,
+        'admitted_by' => $this->admissionStaff->id,
+        'patient_classification' => 'Inpatient',
+        'respiratory_status' => 'Room Air',
+        'chief_complaint' => 'Confirmation dialog coverage',
+        'admission_date' => Carbon::now(),
+        'status' => 'admitted',
+    ]);
+
+    $this->get(route('admission.index'))
+        ->assertOk()
+        ->assertSee('Confirm patient discharge')
+        ->assertSee('Confirm discharge')
+        ->assertSee('Cancel')
+        ->assertSee('x-on:submit.prevent', false)
+        ->assertDontSee('onsubmit="return confirm(', false);
+});
+
 test('admin can delete a staff user account', function () {
     actingAs($this->admin);
 

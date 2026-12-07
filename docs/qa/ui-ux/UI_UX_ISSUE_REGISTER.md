@@ -9,3 +9,5 @@ No new CRITICAL, HIGH, or MEDIUM UI defect is confirmed by the evidence reviewed
 
 These entries are intentionally limited. Existing functional defects from `docs/qa/DEFECT_REGISTER.md` and remediation records are not reclassified as UI defects without a fresh visual reproduction.
 
+Post-remediation status: `A11Y-001` is FIXED. The chatbot send control now exposes the accessible name `Send message`; verification is recorded in `post-remediation/`.
+
