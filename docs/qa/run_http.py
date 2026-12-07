@@ -168,7 +168,7 @@ def ward_snapshot(ad, nurse):
         seen = {label: label.lower() in html.lower() for label in
                 ["Available", "Occupied", "Maintenance", "Bed 06", "Juan Dela Cruz", "Physician", "Nasal Cannula"]}
         note("05." + key, ad.status == 200 and seen["Bed 06"], seen)
-    for path in ["/nurse/dashboard", "/nurse/inpatients", "/admission/beds"]:
+    for path in ["/nurse/dashboard", "/nurse/inpatients", "/nurse/beds"]:
         html = nurse.request(path)
         seen = {label: label.lower() in html.lower() for label in
                 ["Available", "Occupied", "Maintenance", "Juan Dela Cruz", "Physician", "Nasal Cannula"]}

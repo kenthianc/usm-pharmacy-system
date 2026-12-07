@@ -1,0 +1,605 @@
+{
+  "01": [
+    {
+      "check": "01.documented_login",
+      "matched": false,
+      "actual": {
+        "account_exists": false,
+        "landed": "/login",
+        "clear_error": true
+      }
+    },
+    {
+      "check": "01.alternate_login",
+      "matched": true,
+      "actual": {
+        "landed": "/admission",
+        "http": 200,
+        "audit_actions": [
+          {
+            "action": "ENDORSE_PATIENT"
+          },
+          {
+            "action": "ASSIGN_BED"
+          },
+          {
+            "action": "REGISTER_PATIENT"
+          }
+        ]
+      }
+    },
+    {
+      "check": "01.wrong_password",
+      "matched": true,
+      "actual": {
+        "http": 200,
+        "landed": "/login",
+        "clear_notice": true
+      }
+    }
+  ],
+  "07": [
+    {
+      "check": "07.documented_login",
+      "matched": false,
+      "actual": {
+        "account_exists": false,
+        "landed": "/login",
+        "clear_error": true
+      }
+    },
+    {
+      "check": "07.alternate_login",
+      "matched": true,
+      "actual": {
+        "landed": "/nurse/dashboard",
+        "http": 200,
+        "audit_actions": [
+          {
+            "action": "ROUTE_PRESCRIPTION"
+          },
+          {
+            "action": "ACKNOWLEDGE_ENDORSEMENT"
+          }
+        ]
+      }
+    },
+    {
+      "check": "07.restricted__admin_users",
+      "matched": true,
+      "actual": 403
+    },
+    {
+      "check": "07.restricted__inventory",
+      "matched": true,
+      "actual": 403
+    }
+  ],
+  "16": [
+    {
+      "check": "16.documented_login",
+      "matched": false,
+      "actual": {
+        "account_exists": false,
+        "landed": "/login",
+        "clear_error": true
+      }
+    },
+    {
+      "check": "16.alternate_login",
+      "matched": true,
+      "actual": {
+        "landed": "/pos",
+        "http": 200,
+        "audit_actions": [
+          {
+            "action": "OTC_SALE"
+          },
+          {
+            "action": "DISPENSE_INPATIENT_PRESCRIPTION"
+          }
+        ]
+      }
+    }
+  ],
+  "21": [
+    {
+      "check": "21.documented_login",
+      "matched": false,
+      "actual": {
+        "account_exists": false,
+        "landed": "/login",
+        "clear_error": true
+      }
+    },
+    {
+      "check": "21.alternate_login",
+      "matched": true,
+      "actual": {
+        "landed": "/inventory",
+        "http": 200,
+        "audit_actions": [
+          {
+            "action": "RECALCULATE_RISK_ENGINE"
+          },
+          {
+            "action": "RESTOCK_REQUEST_CREATED"
+          }
+        ]
+      }
+    }
+  ],
+  "28": [
+    {
+      "check": "28.documented_login",
+      "matched": false,
+      "actual": {
+        "account_exists": false,
+        "landed": "/login",
+        "clear_error": true
+      }
+    },
+    {
+      "check": "28.alternate_login",
+      "matched": true,
+      "actual": {
+        "landed": "/admin",
+        "http": 200,
+        "audit_actions": [
+          {
+            "action": "LOGIN"
+          }
+        ]
+      }
+    }
+  ],
+  "02": [
+    {
+      "check": "02.restricted__admin_users",
+      "matched": true,
+      "actual": 403
+    },
+    {
+      "check": "02.restricted__inventory",
+      "matched": true,
+      "actual": 403
+    }
+  ],
+  "26": [
+    {
+      "check": "26.recalculate",
+      "matched": true,
+      "actual": {
+        "result": {
+          "success": true,
+          "message": "Dual-Risk Engine metrics recalculated successfully.",
+          "results": {
+            "medicines_processed": 10,
+            "batches_processed": 14,
+            "high_stockout_count": 4,
+            "high_expiry_count": 3
+          }
+        },
+        "html_rendered": true
+      }
+    },
+    {
+      "check": "26.paper_AZI-500-TAB",
+      "matched": false,
+      "actual": {
+        "stock": 0,
+        "CR_paper": 1.6666666666666667,
+        "CR_actual": 12,
+        "lead_days": 7,
+        "DOH_paper": 0.0,
+        "ROP_paper_population_sd": 30.26772846431682,
+        "static_reorder_level": 20,
+        "paper_stockout_tier": "high",
+        "actual_stockout_tier": null,
+        "actual_stockout_score": null
+      }
+    },
+    {
+      "check": "26.paper_AMX-500-CAP",
+      "matched": false,
+      "actual": {
+        "stock": 8,
+        "CR_paper": 9.733333333333333,
+        "CR_actual": 8.2,
+        "lead_days": 7,
+        "DOH_paper": 0.8219178082191781,
+        "ROP_paper_population_sd": 176.46395596608664,
+        "static_reorder_level": 30,
+        "paper_stockout_tier": "high",
+        "actual_stockout_tier": null,
+        "actual_stockout_score": null
+      }
+    },
+    {
+      "check": "26.paper_MEF-500-CAP",
+      "matched": false,
+      "actual": {
+        "stock": 35,
+        "CR_paper": 7.166666666666667,
+        "CR_actual": 4.5,
+        "lead_days": 7,
+        "DOH_paper": 4.883720930232558,
+        "ROP_paper_population_sd": 129.95752688887507,
+        "static_reorder_level": 30,
+        "paper_stockout_tier": "high",
+        "actual_stockout_tier": null,
+        "actual_stockout_score": null
+      }
+    },
+    {
+      "check": "26.paper_AMX-CLV-625",
+      "matched": false,
+      "actual": {
+        "stock": 150,
+        "CR_paper": 1.6666666666666667,
+        "CR_actual": 1,
+        "lead_days": 7,
+        "DOH_paper": 90.0,
+        "ROP_paper_population_sd": 30.26772846431682,
+        "static_reorder_level": 30,
+        "paper_stockout_tier": "low",
+        "actual_stockout_tier": null,
+        "actual_stockout_score": null
+      }
+    }
+  ],
+  "05": [
+    {
+      "check": "05.all",
+      "matched": true,
+      "actual": {
+        "Available": true,
+        "Occupied": true,
+        "Maintenance": true,
+        "Bed 06": true,
+        "Juan Dela Cruz": true,
+        "Physician": true,
+        "Nasal Cannula": true
+      }
+    },
+    {
+      "check": "05.maintenance",
+      "matched": true,
+      "actual": {
+        "Available": true,
+        "Occupied": true,
+        "Maintenance": true,
+        "Bed 06": true,
+        "Juan Dela Cruz": false,
+        "Physician": false,
+        "Nasal Cannula": false
+      }
+    },
+    {
+      "check": "05.emergency",
+      "matched": true,
+      "actual": {
+        "Available": true,
+        "Occupied": true,
+        "Maintenance": true,
+        "Bed 06": true,
+        "Juan Dela Cruz": true,
+        "Physician": true,
+        "Nasal Cannula": true
+      }
+    }
+  ],
+  "08": [
+    {
+      "check": "08._nurse_dashboard",
+      "matched": true,
+      "actual": {
+        "status": 200,
+        "labels": {
+          "Available": true,
+          "Occupied": false,
+          "Maintenance": false,
+          "Juan Dela Cruz": true,
+          "Physician": false,
+          "Nasal Cannula": true
+        }
+      }
+    },
+    {
+      "check": "08._nurse_inpatients",
+      "matched": true,
+      "actual": {
+        "status": 200,
+        "labels": {
+          "Available": true,
+          "Occupied": false,
+          "Maintenance": false,
+          "Juan Dela Cruz": true,
+          "Physician": false,
+          "Nasal Cannula": true
+        }
+      }
+    },
+    {
+      "check": "08._admission_beds",
+      "matched": false,
+      "actual": {
+        "status": 403,
+        "labels": {
+          "Available": false,
+          "Occupied": false,
+          "Maintenance": false,
+          "Juan Dela Cruz": false,
+          "Physician": false,
+          "Nasal Cannula": false
+        }
+      }
+    }
+  ],
+  "03": [
+    {
+      "check": "03.required",
+      "matched": true,
+      "actual": {
+        "message": "The name field is required. (and 1 more error)",
+        "errors": {
+          "name": [
+            "The name field is required."
+          ],
+          "patient_type": [
+            "The patient type field is required."
+          ]
+        }
+      }
+    },
+    {
+      "check": "03.generated_patient_id",
+      "matched": true,
+      "actual": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <meta name=\"csrf-token\" content=\"EAPswuNDif1YKeUi4b5Jz4cjtBWrWVg9gMV9ifhX\">\n    <link rel=\"icon\" type=\"image/jpeg\" href=\"http://127.0.0.1:8876/images/usm-hospital-logo.jpg\">\n\n    <title>Patient Registry & Intake — USM Hospital</title>\n\n    <!-- Fonts -->\n    <link rel=\"preconnect\" href=\"https://fonts.bunny.net\">\n    <link href=\"https://fonts.bunny.net/css?family=inter:400,500,600,700,800&display=swap\" rel=\"stylesheet\" />\n\n    <!-- Scripts and Styles -->\n    <script type=\"module\" src=\"http://[::1]:5173/@vite/client\"></script><link rel=\"stylesheet\" href=\"http://[::1]:5173/resources/css/app.css\" /><script type=\"module\" src=\"http://[::1]:5173/resources/js/app.js\"></script><script id=\"browser-logger-active\">\n(function() {\n    const ENDPOINT = 'http://127.0.0.1:8876/_boost/browser-logs';\n    const logQueue = [];\n    let flushTimeout = null;\n    const captureTypes = [\"error\",\"warning\",\"info\",\"log\",\"debug\",\"table\"];\n\n    console.log('🔍 Browser logger active (MCP server detected). Posting to: ' + ENDPOINT);\n\n    // Store original console methods\n    const originalConsole = {\n        log: console.log,\n        debug: console.debug,\n        info: console.info,\n        error: console.error,\n        warn: console.warn,\n        table: console.table\n    };\n\n    // Helper to safely stringify values\n    function safeStringify(obj) {\n        const seen = new WeakSet();\n        return JSON.stringify(obj, (key, value) => {\n            if (typeof value === 'object' && value !== null) {\n                if (seen.has(value)) return '[Circular]';\n                seen.add(value);\n            }\n            if (value instanceof Error) {\n                return {\n                    name: value.name,\n                    message: value.message,\n                    stack: value.stack\n                };\n            }\n            return value;\n        });\n    }\n\n    // Normalize log type for consistency (e.g., 'warn' to 'warning')\n    function normalizeType(type) {\n        return type === 'warn' ? 'warning' : type;\n    }\n\n    // Determine if a log type should be captured based on configured levels\n    function shouldCapture(type) {\n        return captureTypes.includes(normalizeType(type));\n    }\n\n    // Batch and send logs\n    function flushLogs() {\n        if (logQueue.length === 0) return;\n\n        const batch = logQueue.splice(0, logQueue.length);\n\n        fetch(ENDPOINT, {\n            method: 'POST',\n            headers: {\n                'Content-Type': 'application/json',\n                'X-Requested-With': 'XMLHttpRequest'\n            },\n            body: JSON.stringify({ logs: batch })\n        }).catch(err => {\n            // Silently fail to avoid infinite loops\n            originalConsole.error('Failed to send logs:', err);\n        });\n    }\n\n    // Debounced flush (100ms)\n    function scheduleFlush() {\n        if (flushTimeout) clearTimeout(flushTimeout);\n        flushTimeout = setTimeout(flushLogs, 100);\n    }\n\n    // Intercept console methods\n    ['log', 'debug', 'info', 'error', 'warn', 'table'].forEach(method => {\n        console[method] = function(...args) {\n            // Call original method\n            originalConsole[method].apply(console, args);\n\n            // Capture log data\n            try {\n                if (!shouldCapture(method)) {\n                    return;\n                }\n\n                logQueue.push({\n                    type: method,\n                    timestamp: new Date().toISOString(),\n                    data: args.map(arg => {\n                        try {\n                            return typeof arg === 'object' ? JSON.parse(safeStringify(arg)) : arg;\n                        } catch (e) {\n                            return String(arg);\n                        }\n                    }),\n                    url: window.location.href,\n                    userAgent: navigator.userAgent\n                });\n\n                scheduleFlush();\n            } catch (e) {\n                // Fail silently\n            }\n        };\n    });\n\n    // Global error handlers for uncaught errors\n    const originalOnError = window.onerror;\n    window.onerror = function boostErrorHandler(errorMsg, url, lineNumber, colNumber, error) {\n        try {\n            if (shouldCapture('error')) {\n                logQueue.push({\n                    type: 'uncaught_error',\n                    timestamp: new Date().toISOString(),\n                    data: [{\n                        message: errorMsg,\n                        filename: url,\n                        lineno: lineNumber,\n                        colno: colNumber,\n                        error: error ? {\n                            name: error.name,\n                            message: error.message,\n                            stack: error.stack\n                        } : null\n                    }],\n                    url: window.location.href,\n                    userAgent: navigator.userAgent\n                });\n\n                scheduleFlush();\n            }\n\n        } catch (e) {\n            // Fail silently\n        }\n\n        // Call original handler if it exists\n        if (originalOnError && typeof originalOnError === 'function') {\n            return originalOnError(errorMsg, url, lineNumber, colNumber, error);\n        }\n\n        // Let the error continue to propagate\n        return false;\n    }\n    window.addEventListener('error', (event) => {\n        try {\n            if (!shouldCapture('error')) {\n                return false;\n            }\n\n            logQueue.push({\n                type: 'window_error',\n                timestamp: new Date().toISOString(),\n                data: [{\n                    message: event.message,\n                    filename: event.filename,\n                    lineno: event.lineno,\n                    colno: event.colno,\n                    error: event.error ? {\n                        name: event.error.name,\n                        message: event.error.message,\n                        stack: event.error.stack\n                    } : null\n                }],\n                url: window.location.href,\n                userAgent: navigator.userAgent\n            });\n\n            scheduleFlush();\n        } catch (e) {\n            // Fail silently\n        }\n\n        // Let the error continue to propagate\n        return false;\n    });\n    window.addEventListener('unhandledrejection', (event) => {\n        try {\n            if (!shouldCapture('error')) {\n                return false;\n            }\n\n            logQueue.push({\n                type: 'error',\n                timestamp: new Date().toISOString(),\n                data: [{\n                    message: 'Unhandled Promise Rejection',\n                    reason: event.reason instanceof Error ? {\n                        name: event.reason.name,\n                        message: event.reason.message,\n                        stack: event.reason.stack\n                    } : event.reason\n                }],\n                url: window.location.href,\n                userAgent: navigator.userAgent\n            });\n\n            scheduleFlush();\n        } catch (e) {\n            // Fail silently\n        }\n\n        // Let the rejection continue to propagate\n        return false;\n    });\n\n    // Flush on page unload\n    window.addEventListener('beforeunload', () => {\n        if (logQueue.length > 0) {\n            navigator.sendBeacon(ENDPOINT, JSON.stringify({ logs: logQueue }));\n        }\n    });\n})();\n</script>\n</head>\n<body class=\"font-sans antialiased bg-slate-100 text-slate-900 h-screen overflow-hidden\" x-data=\"{ sidebarOpen: true, mobileSidebar: false }\">\n\n\n<div class=\"h-screen flex flex-col lg:flex-row overflow-hidden\">\n\n    <!-- Mobile Sidebar Backdrop -->\n    <div x-show=\"mobileSidebar\"\n         x-transition:enter=\"transition-opacity ease-linear duration-200\"\n         x-transition:enter-start=\"opacity-0\"\n         x-transition:enter-end=\"opacity-100\"\n         x-transition:leave=\"transition-opacity ease-linear duration-200\"\n         x-transition:leave-start=\"opacity-100\"\n         x-transition:leave-end=\"opacity-0\"\n         class=\"fixed inset-0 z-40 bg-black/60 lg:hidden\"\n         @click=\"mobileSidebar = false\"\n         style=\"display: none;\">\n    </div>\n\n    <!-- Sidebar -->\n    <aside :class=\"{'translate-x-0': mobileSidebar, '-translate-x-full': !mobileSidebar, 'w-64': sidebarOpen, 'w-20': !sidebarOpen}\"\n           class=\"fixed inset-y-0 left-0 z-50 flex flex-col bg-[#064e2b] text-white transition-all duration-300 ease-in-out lg:static lg:translate-x-0 border-r border-[#043c20] shadow-xl h-screen shrink-0\">\n\n        <!-- Logo & Branding -->\n        <div class=\"flex items-center justify-between h-16 px-4 border-b border-[#0b5c35] bg-[#064e2b] shrink-0\">\n            <a href=\"http://127.0.0.1:8876/admission\" class=\"flex items-center gap-3 overflow-hidden\">\n                <img src=\"http://127.0.0.1:8876/images/usm-hospital-logo.jpg\" alt=\"USM Hospital logo\" decoding=\"async\" class=\"object-contain w-9 h-9 rounded-lg bg-white border border-amber-400/40 shadow-sm shrink-0\">\n                <div class=\"transition-opacity duration-200\" x-show=\"sidebarOpen\" x-transition>\n                    <div class=\"text-sm font-bold tracking-tight text-amber-400 leading-tight\">USM Hospital</div>\n                    <div class=\"text-[11px] font-semibold text-emerald-200 flex items-center gap-1.5 mt-0.5\">\n                        <span class=\"w-1.5 h-1.5 rounded-full bg-emerald-400\"></span>\n                        Admission Staff\n                    </div>\n                </div>\n            </a>\n\n            <button @click=\"mobileSidebar = false\" class=\"lg:hidden text-emerald-300 hover:text-white p-1 rounded-md\">\n                <svg class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                    <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M6 18L18 6M6 6l12 12\"/>\n                </svg>\n            </button>\n        </div>\n\n        <!-- Navigation Menu -->\n        <nav class=\"flex-1 px-3 py-4 space-y-2 overflow-y-auto\">\n            <div x-show=\"sidebarOpen\" class=\"px-3 text-[10px] font-extrabold uppercase tracking-wider text-emerald-300/80 mb-2\">\n                Clinical Intake & Wards\n            </div>\n\n            <!-- Admission Dashboard -->\n            <a href=\"http://127.0.0.1:8876/admission\"\n               class=\"flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold transition-all text-emerald-100 hover:bg-white/10 hover:text-white\"\n               :title=\"!sidebarOpen ? 'Admission Hub' : ''\">\n                <svg class=\"w-4 h-4 shrink-0\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                    <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6\"/>\n                </svg>\n                <span x-show=\"sidebarOpen\" class=\"truncate\">Admission Dashboard</span>\n            </a>\n\n            <!-- Bed & Ward Visual Board -->\n            <a href=\"http://127.0.0.1:8876/admission/beds\"\n               class=\"flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition-all text-emerald-100 hover:bg-white/10 hover:text-white\"\n               :title=\"!sidebarOpen ? 'Ward & Bed Visual Board' : ''\">\n                <div class=\"flex items-center gap-3\">\n                    <svg class=\"w-4 h-4 shrink-0\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                        <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M4 6h16M4 10h16M4 14h16M4 18h16\"/>\n                    </svg>\n                    <span x-show=\"sidebarOpen\" class=\"truncate\">Ward & Bed Board</span>\n                </div>\n                <span x-show=\"sidebarOpen\" class=\"px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-800 text-emerald-200 border border-emerald-600\">\n                    20 Free\n                </span>\n            </a>\n\n            <!-- Patient Registry & Intake -->\n            <a href=\"http://127.0.0.1:8876/admission/patients\"\n               class=\"flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold transition-all bg-amber-400 text-[#064e2b] shadow-sm\"\n               :title=\"!sidebarOpen ? 'Patient Registry' : ''\">\n                <svg class=\"w-4 h-4 shrink-0\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                    <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z\"/>\n                </svg>\n                <span x-show=\"sidebarOpen\" class=\"truncate\">Patient Registry</span>\n            </a>\n\n                    </nav>\n\n        <!-- User Profile Strip & Signout -->\n        <div class=\"p-3 border-t border-[#0b5c35] bg-[#053e22] shrink-0\" x-data=\"{ userMenu: false }\">\n            <div class=\"flex items-center justify-between\">\n                <div class=\"flex items-center gap-2.5 overflow-hidden\">\n                    <div class=\"w-8 h-8 rounded-full bg-amber-400 text-green-950 font-bold flex items-center justify-center text-xs shrink-0\">\n                        D\n                    </div>\n                    <div class=\"truncate text-left\" x-show=\"sidebarOpen\">\n                        <p class=\"text-xs font-bold text-white truncate leading-tight\">Demo Admission Officer</p>\n                        <p class=\"text-[10px] text-emerald-300 capitalize truncate\">Admission Officer</p>\n                    </div>\n                </div>\n\n                <div x-show=\"sidebarOpen\">\n                    <button type=\"button\" @click=\"$dispatch('open-signout-modal')\"\n                            class=\"p-1.5 rounded-lg text-emerald-300 hover:text-white hover:bg-white/10 transition-colors\"\n                            title=\"Sign Out\">\n                        <svg class=\"w-4 h-4\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                            <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1\"/>\n                        </svg>\n                    </button>\n                </div>\n            </div>\n        </div>\n    </aside>\n\n    <!-- Main Content Area -->\n    <div class=\"flex-1 flex flex-col min-w-0 h-screen overflow-hidden\">\n\n        <!-- Top Header Bar -->\n        <header class=\"h-16 bg-white border-b border-slate-200 shadow-xs flex items-center justify-between px-4 sm:px-6 shrink-0 z-10\">\n            <div class=\"flex items-center gap-3\">\n                <button @click=\"mobileSidebar = true\" class=\"lg:hidden text-slate-600 hover:text-slate-900 p-2 rounded-lg hover:bg-slate-100\">\n                    <svg class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                        <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M4 6h16M4 12h16M4 18h16\"/>\n                    </svg>\n                </button>\n\n                <button @click=\"sidebarOpen = !sidebarOpen\" class=\"hidden lg:flex text-slate-500 hover:text-slate-800 p-2 rounded-lg hover:bg-slate-100 transition-colors\">\n                    <svg class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                        <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M4 6h16M4 12h16M4 18h7\"/>\n                    </svg>\n                </button>\n\n                <div>\n                    <h1 class=\"text-sm font-bold text-slate-800 sm:text-base leading-tight\">Patient Registry & Clinical Intake Directory</h1>\n                    <p class=\"text-[11px] text-slate-500 hidden sm:block\">USM Hospital Management System • Patient Intake, Bed Allotment & Nurse Endorsement</p>\n                </div>\n            </div>\n\n            <div class=\"flex items-center gap-3\">\n                <!-- Free beds badge -->\n                <div class=\"hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-800\">\n                    <span class=\"w-2 h-2 rounded-full bg-emerald-500 animate-pulse\"></span>\n                    <span>20 Beds Available</span>\n                </div>\n\n                <!-- Clock / Date indicator -->\n                <div class=\"text-xs font-medium text-slate-500 hidden xl:block\">\n                    Dec 07, 2026 | 11:02 PM\n                </div>\n            </div>\n        </header>\n\n        <!-- Flash Notifications -->\n                    <div class=\"mx-4 sm:mx-6 mt-4 p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl text-xs font-medium flex items-center justify-between shadow-xs\">\n                <div class=\"flex items-center gap-2\">\n                    <svg class=\"w-4 h-4 text-emerald-600 shrink-0\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                        <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M5 13l4 4L19 7\"/>\n                    </svg>\n                    <span>Patient QA Generated ID registered successfully. Ready for clinical admission.</span>\n                </div>\n                <button type=\"button\" onclick=\"this.parentElement.remove()\" class=\"text-emerald-500 hover:text-emerald-800\">×</button>\n            </div>\n        \n        \n        <!-- Scrollable Page Content -->\n        <main class=\"flex-1 overflow-y-auto p-4 sm:p-6 min-w-0\">\n            <div class=\"space-y-6\" x-data=\"{ showRegisterModal: false }\">\n\n        <!-- Top Search & Actions Toolbar -->\n        <div class=\"bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-wrap items-center justify-between gap-4\">\n            <form method=\"GET\" action=\"http://127.0.0.1:8876/admission/patients\" class=\"flex-1 min-w-[260px] max-w-md flex items-center gap-2\">\n                <div class=\"relative w-full\">\n                    <input type=\"text\" name=\"search\" value=\"\" placeholder=\"Search by patient name, ID number, or phone...\"\n                           class=\"w-full text-xs rounded-xl border-slate-300 pl-9 pr-3 py-2 focus:ring-emerald-600 focus:border-emerald-600\">\n                    <svg class=\"w-4 h-4 text-slate-400 absolute left-3 top-2.5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                        <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z\"/>\n                    </svg>\n                </div>\n                <button type=\"submit\" class=\"px-3.5 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold hover:bg-slate-900 transition\">\n                    Search\n                </button>\n                            </form>\n\n            <button type=\"button\" @click=\"showRegisterModal = true\"\n                    class=\"inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#064e2b] hover:bg-[#053e22] text-white text-xs font-bold shadow-xs transition\">\n                <svg class=\"w-4 h-4 text-amber-300\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                    <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 4v16m8-8H4\"/>\n                </svg>\n                <span>Register New Patient</span>\n            </button>\n        </div>\n\n        <!-- Patients Roster Table -->\n        <div class=\"bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden\">\n            <div class=\"px-5 py-4 border-b border-slate-100 flex items-center justify-between\">\n                <div>\n                    <h3 class=\"text-sm font-bold text-slate-800\">Master Patient Roster</h3>\n                    <p class=\"text-xs text-slate-500\">Official catalog of registered university students and resident patients.</p>\n                </div>\n                <span class=\"px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700\">\n                    16 Total Patients\n                </span>\n            </div>\n\n            <div class=\"overflow-x-auto\">\n                <table class=\"w-full text-left text-xs text-slate-600\">\n                    <thead class=\"bg-slate-50 text-slate-500 uppercase text-[10px] font-bold tracking-wider border-b border-slate-100\">\n                        <tr>\n                            <th class=\"py-3 px-4\">Patient ID & Name</th>\n                            <th class=\"py-3 px-4\">Type</th>\n                            <th class=\"py-3 px-4\">Contact & Location</th>\n                            <th class=\"py-3 px-4\">Known Allergies</th>\n                            <th class=\"py-3 px-4\">Admission Status</th>\n                            <th class=\"py-3 px-4 text-right\">Actions</th>\n                        </tr>\n                    </thead>\n                    <tbody class=\"divide-y divide-slate-100\">\n                                                    <tr class=\"hover:bg-slate-50/60 transition\">\n                                <td class=\"py-3.5 px-4\">\n                                    <div class=\"font-bold text-slate-800\">QA Generated ID</div>\n                                    <div class=\"text-[11px] text-slate-400 font-mono\">PAT-01M98GEX52WS8N8M8T9D9GV1QM</div>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                    <span class=\"px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-blue-50 text-blue-700 border border-blue-200\">\n                                        USM Student\n                                    </span>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                    <div class=\"text-slate-700 font-medium\">No phone recorded</div>\n                                    <div class=\"text-[11px] text-slate-400 truncate max-w-xs\">Cotabato Province</div>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                                                            <span class=\"text-slate-400 text-[11px]\">No alerts</span>\n                                                                    </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                                                            <span class=\"inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600\">\n                                            Outpatient / Not Admitted\n                                        </span>\n                                                                    </td>\n\n                                <td class=\"py-3.5 px-4 text-right\">\n                                                                            <a href=\"http://127.0.0.1:8876/admission/admit/16\"\n                                           class=\"inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition\">\n                                            <span>Admit Patient</span>\n                                            →\n                                        </a>\n                                                                    </td>\n                            </tr>\n                                                    <tr class=\"hover:bg-slate-50/60 transition\">\n                                <td class=\"py-3.5 px-4\">\n                                    <div class=\"font-bold text-slate-800\">QA Synthetic resident</div>\n                                    <div class=\"text-[11px] text-slate-400 font-mono\">QA-RESIDENT</div>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                    <span class=\"px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-amber-50 text-amber-800 border border-amber-200\">\n                                        Regular Resident\n                                    </span>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                    <div class=\"text-slate-700 font-medium\">No phone recorded</div>\n                                    <div class=\"text-[11px] text-slate-400 truncate max-w-xs\">Cotabato Province</div>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                                                            <span class=\"inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200\">\n                                            <svg class=\"w-3 h-3 text-rose-500\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                                                <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z\"/>\n                                            </svg>\n                                            QA allergy fixture\n                                        </span>\n                                                                    </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                                                            <span class=\"inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600\">\n                                            Outpatient / Not Admitted\n                                        </span>\n                                                                    </td>\n\n                                <td class=\"py-3.5 px-4 text-right\">\n                                                                            <a href=\"http://127.0.0.1:8876/admission/admit/15\"\n                                           class=\"inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition\">\n                                            <span>Admit Patient</span>\n                                            →\n                                        </a>\n                                                                    </td>\n                            </tr>\n                                                    <tr class=\"hover:bg-slate-50/60 transition\">\n                                <td class=\"py-3.5 px-4\">\n                                    <div class=\"font-bold text-slate-800\">QA Synthetic employee</div>\n                                    <div class=\"text-[11px] text-slate-400 font-mono\">QA-EMPLOYEE</div>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                    <span class=\"px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-emerald-50 text-emerald-800 border border-emerald-200\">\n                                        USM Employee\n                                    </span>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                    <div class=\"text-slate-700 font-medium\">No phone recorded</div>\n                                    <div class=\"text-[11px] text-slate-400 truncate max-w-xs\">Cotabato Province</div>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                                                            <span class=\"inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200\">\n                                            <svg class=\"w-3 h-3 text-rose-500\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                                                <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z\"/>\n                                            </svg>\n                                            QA allergy fixture\n                                        </span>\n                                                                    </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                                                            <span class=\"inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600\">\n                                            Outpatient / Not Admitted\n                                        </span>\n                                                                    </td>\n\n                                <td class=\"py-3.5 px-4 text-right\">\n                                                                            <a href=\"http://127.0.0.1:8876/admission/admit/14\"\n                                           class=\"inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition\">\n                                            <span>Admit Patient</span>\n                                            →\n                                        </a>\n                                                                    </td>\n                            </tr>\n                                                    <tr class=\"hover:bg-slate-50/60 transition\">\n                                <td class=\"py-3.5 px-4\">\n                                    <div class=\"font-bold text-slate-800\">QA Synthetic student</div>\n                                    <div class=\"text-[11px] text-slate-400 font-mono\">QA-STUDENT</div>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                    <span class=\"px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-blue-50 text-blue-700 border border-blue-200\">\n                                        USM Student\n                                    </span>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                    <div class=\"text-slate-700 font-medium\">No phone recorded</div>\n                                    <div class=\"text-[11px] text-slate-400 truncate max-w-xs\">Cotabato Province</div>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                                                            <span class=\"inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200\">\n                                            <svg class=\"w-3 h-3 text-rose-500\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                                                <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z\"/>\n                                            </svg>\n                                            QA allergy fixture\n                                        </span>\n                                                                    </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                                                            <span class=\"inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600\">\n                                            Outpatient / Not Admitted\n                                        </span>\n                                                                    </td>\n\n                                <td class=\"py-3.5 px-4 text-right\">\n                                                                            <a href=\"http://127.0.0.1:8876/admission/admit/13\"\n                                           class=\"inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition\">\n                                            <span>Admit Patient</span>\n                                            →\n                                        </a>\n                                                                    </td>\n                            </tr>\n                                                    <tr class=\"hover:bg-slate-50/60 transition\">\n                                <td class=\"py-3.5 px-4\">\n                                    <div class=\"font-bold text-slate-800\">QA Generated ID</div>\n                                    <div class=\"text-[11px] text-slate-400 font-mono\">PAT-01M98G16ZB9CFDCPGV345FTVK6</div>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                    <span class=\"px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-blue-50 text-blue-700 border border-blue-200\">\n                                        USM Student\n                                    </span>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                    <div class=\"text-slate-700 font-medium\">No phone recorded</div>\n                                    <div class=\"text-[11px] text-slate-400 truncate max-w-xs\">Cotabato Province</div>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                                                            <span class=\"text-slate-400 text-[11px]\">No alerts</span>\n                                                                    </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                                                            <span class=\"inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600\">\n                                            Outpatient / Not Admitted\n                                        </span>\n                                                                    </td>\n\n                                <td class=\"py-3.5 px-4 text-right\">\n                                                                            <a href=\"http://127.0.0.1:8876/admission/admit/12\"\n                                           class=\"inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition\">\n                                            <span>Admit Patient</span>\n                                            →\n                                        </a>\n                                                                    </td>\n                            </tr>\n                                                    <tr class=\"hover:bg-slate-50/60 transition\">\n                                <td class=\"py-3.5 px-4\">\n                                    <div class=\"font-bold text-slate-800\">Baby Lucas Santos</div>\n                                    <div class=\"text-[11px] text-slate-400 font-mono\">PED-2026-0045</div>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                    <span class=\"px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-amber-50 text-amber-800 border border-amber-200\">\n                                        Regular Resident\n                                    </span>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                    <div class=\"text-slate-700 font-medium\">09287654321</div>\n                                    <div class=\"text-[11px] text-slate-400 truncate max-w-xs\">Poblacion, Kabacan, Cotabato</div>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                                                            <span class=\"text-slate-400 text-[11px]\">No alerts</span>\n                                                                    </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                                                            <span class=\"inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-xs\">\n                                            <span class=\"w-1.5 h-1.5 rounded-full bg-emerald-500\"></span>\n                                            Admitted: Pedia-A - Bed 01\n                                        </span>\n                                                                    </td>\n\n                                <td class=\"py-3.5 px-4 text-right\">\n                                                                            <a href=\"http://127.0.0.1:8876/nurse/chart/7\"\n                                           class=\"px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition\">\n                                            View Chart\n                                        </a>\n                                                                    </td>\n                            </tr>\n                                                    <tr class=\"hover:bg-slate-50/60 transition\">\n                                <td class=\"py-3.5 px-4\">\n                                    <div class=\"font-bold text-slate-800\">Clarissa Mae Soriano</div>\n                                    <div class=\"text-[11px] text-slate-400 font-mono\">MAT-2026-0088</div>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                    <span class=\"px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-amber-50 text-amber-800 border border-amber-200\">\n                                        Regular Resident\n                                    </span>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                    <div class=\"text-slate-700 font-medium\">09307778899</div>\n                                    <div class=\"text-[11px] text-slate-400 truncate max-w-xs\">Brgy. Malamote, Kabacan</div>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                                                            <span class=\"text-slate-400 text-[11px]\">No alerts</span>\n                                                                    </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                                                            <span class=\"inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-xs\">\n                                            <span class=\"w-1.5 h-1.5 rounded-full bg-emerald-500\"></span>\n                                            Admitted: OB-Room 1 - Bed 01\n                                        </span>\n                                                                    </td>\n\n                                <td class=\"py-3.5 px-4 text-right\">\n                                                                            <a href=\"http://127.0.0.1:8876/nurse/chart/8\"\n                                           class=\"px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition\">\n                                            View Chart\n                                        </a>\n                                                                    </td>\n                            </tr>\n                                                    <tr class=\"hover:bg-slate-50/60 transition\">\n                                <td class=\"py-3.5 px-4\">\n                                    <div class=\"font-bold text-slate-800\">Atty. Manuel Quezon</div>\n                                    <div class=\"text-[11px] text-slate-400 font-mono\">RES-2026-0155</div>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                    <span class=\"px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-amber-50 text-amber-800 border border-amber-200\">\n                                        Regular Resident\n                                    </span>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                    <div class=\"text-slate-700 font-medium\">09223334455</div>\n                                    <div class=\"text-[11px] text-slate-400 truncate max-w-xs\">Crossing Datu Mantil, Kabacan</div>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                                                            <span class=\"inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200\">\n                                            <svg class=\"w-3 h-3 text-rose-500\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                                                <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z\"/>\n                                            </svg>\n                                            Ciprofloxacin\n                                        </span>\n                                                                    </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                                                            <span class=\"inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600\">\n                                            Outpatient / Not Admitted\n                                        </span>\n                                                                    </td>\n\n                                <td class=\"py-3.5 px-4 text-right\">\n                                                                            <a href=\"http://127.0.0.1:8876/admission/admit/11\"\n                                           class=\"inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition\">\n                                            <span>Admit Patient</span>\n                                            →\n                                        </a>\n                                                                    </td>\n                            </tr>\n                                                    <tr class=\"hover:bg-slate-50/60 transition\">\n                                <td class=\"py-3.5 px-4\">\n                                    <div class=\"font-bold text-slate-800\">Prof. Corazon Aquino-Reyes</div>\n                                    <div class=\"text-[11px] text-slate-400 font-mono\">EMP-2018-0034</div>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                    <span class=\"px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-emerald-50 text-emerald-800 border border-emerald-200\">\n                                        USM Employee\n                                    </span>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                    <div class=\"text-slate-700 font-medium\">09187776655</div>\n                                    <div class=\"text-[11px] text-slate-400 truncate max-w-xs\">USM Faculty Housing Complex, Kabacan</div>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                                                            <span class=\"inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200\">\n                                            <svg class=\"w-3 h-3 text-rose-500\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                                                <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z\"/>\n                                            </svg>\n                                            Aspirin, Ibuprofen\n                                        </span>\n                                                                    </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                                                            <span class=\"inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-xs\">\n                                            <span class=\"w-1.5 h-1.5 rounded-full bg-emerald-500\"></span>\n                                            Admitted: Room 202 - Bed A\n                                        </span>\n                                                                    </td>\n\n                                <td class=\"py-3.5 px-4 text-right\">\n                                                                            <a href=\"http://127.0.0.1:8876/nurse/chart/6\"\n                                           class=\"px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition\">\n                                            View Chart\n                                        </a>\n                                                                    </td>\n                            </tr>\n                                                    <tr class=\"hover:bg-slate-50/60 transition\">\n                                <td class=\"py-3.5 px-4\">\n                                    <div class=\"font-bold text-slate-800\">Eduardo Mendoza</div>\n                                    <div class=\"text-[11px] text-slate-400 font-mono\">USM-2026-07777</div>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                    <span class=\"px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-blue-50 text-blue-700 border border-blue-200\">\n                                        USM Student\n                                    </span>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                    <div class=\"text-slate-700 font-medium\">09172223344</div>\n                                    <div class=\"text-[11px] text-slate-400 truncate max-w-xs\">Purok 4, Kayaga, Kabacan</div>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                                                            <span class=\"text-slate-400 text-[11px]\">No alerts</span>\n                                                                    </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                                                            <span class=\"inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-xs\">\n                                            <span class=\"w-1.5 h-1.5 rounded-full bg-emerald-500\"></span>\n                                            Admitted: Room 101 - Bed A\n                                        </span>\n                                                                    </td>\n\n                                <td class=\"py-3.5 px-4 text-right\">\n                                                                            <a href=\"http://127.0.0.1:8876/nurse/chart/3\"\n                                           class=\"px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition\">\n                                            View Chart\n                                        </a>\n                                                                    </td>\n                            </tr>\n                                                    <tr class=\"hover:bg-slate-50/60 transition\">\n                                <td class=\"py-3.5 px-4\">\n                                    <div class=\"font-bold text-slate-800\">Engr. Noel Dizon</div>\n                                    <div class=\"text-[11px] text-slate-400 font-mono\">EMP-2015-0112</div>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                    <span class=\"px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-emerald-50 text-emerald-800 border border-emerald-200\">\n                                        USM Employee\n                                    </span>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                    <div class=\"text-slate-700 font-medium\">09198887766</div>\n                                    <div class=\"text-[11px] text-slate-400 truncate max-w-xs\">Staff Housing Unit 12, USM Campus, Kabacan</div>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                                                            <span class=\"text-slate-400 text-[11px]\">No alerts</span>\n                                                                    </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                                                            <span class=\"inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-xs\">\n                                            <span class=\"w-1.5 h-1.5 rounded-full bg-emerald-500\"></span>\n                                            Admitted: Room 102 - Bed A\n                                        </span>\n                                                                    </td>\n\n                                <td class=\"py-3.5 px-4 text-right\">\n                                                                            <a href=\"http://127.0.0.1:8876/nurse/chart/4\"\n                                           class=\"px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition\">\n                                            View Chart\n                                        </a>\n                                                                    </td>\n                            </tr>\n                                                    <tr class=\"hover:bg-slate-50/60 transition\">\n                                <td class=\"py-3.5 px-4\">\n                                    <div class=\"font-bold text-slate-800\">Princess Althea Dimaculangan</div>\n                                    <div class=\"text-[11px] text-slate-400 font-mono\">USM-2024-03211</div>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                    <span class=\"px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-blue-50 text-blue-700 border border-blue-200\">\n                                        USM Student\n                                    </span>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                    <div class=\"text-slate-700 font-medium\">09204443322</div>\n                                    <div class=\"text-[11px] text-slate-400 truncate max-w-xs\">USM Ladies Dorm 2, Kabacan</div>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                                                            <span class=\"inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200\">\n                                            <svg class=\"w-3 h-3 text-rose-500\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                                                <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z\"/>\n                                            </svg>\n                                            Aspirin\n                                        </span>\n                                                                    </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                                                            <span class=\"inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-xs\">\n                                            <span class=\"w-1.5 h-1.5 rounded-full bg-emerald-500\"></span>\n                                            Admitted: ISO-Neg 1 - Bed 01\n                                        </span>\n                                                                    </td>\n\n                                <td class=\"py-3.5 px-4 text-right\">\n                                                                            <a href=\"http://127.0.0.1:8876/nurse/chart/9\"\n                                           class=\"px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition\">\n                                            View Chart\n                                        </a>\n                                                                    </td>\n                            </tr>\n                                                    <tr class=\"hover:bg-slate-50/60 transition\">\n                                <td class=\"py-3.5 px-4\">\n                                    <div class=\"font-bold text-slate-800\">Juan Dela Cruz</div>\n                                    <div class=\"text-[11px] text-slate-400 font-mono\">USM-2024-00142</div>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                    <span class=\"px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-blue-50 text-blue-700 border border-blue-200\">\n                                        USM Student\n                                    </span>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                    <div class=\"text-slate-700 font-medium\">09171234567</div>\n                                    <div class=\"text-[11px] text-slate-400 truncate max-w-xs\">USM Men Dormitory Complex, Kabacan, Cotabato</div>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                                                            <span class=\"inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200\">\n                                            <svg class=\"w-3 h-3 text-rose-500\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                                                <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z\"/>\n                                            </svg>\n                                            Penicillin, NSAIDs\n                                        </span>\n                                                                    </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                                                            <span class=\"inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-xs\">\n                                            <span class=\"w-1.5 h-1.5 rounded-full bg-emerald-500\"></span>\n                                            Admitted: ER-Bay 1 - Bed 01\n                                        </span>\n                                                                    </td>\n\n                                <td class=\"py-3.5 px-4 text-right\">\n                                                                            <a href=\"http://127.0.0.1:8876/nurse/chart/1\"\n                                           class=\"px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition\">\n                                            View Chart\n                                        </a>\n                                                                    </td>\n                            </tr>\n                                                    <tr class=\"hover:bg-slate-50/60 transition\">\n                                <td class=\"py-3.5 px-4\">\n                                    <div class=\"font-bold text-slate-800\">Maria Santos</div>\n                                    <div class=\"text-[11px] text-slate-400 font-mono\">RES-2023-0089</div>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                    <span class=\"px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-amber-50 text-amber-800 border border-amber-200\">\n                                        Regular Resident\n                                    </span>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                    <div class=\"text-slate-700 font-medium\">09287654321</div>\n                                    <div class=\"text-[11px] text-slate-400 truncate max-w-xs\">Poblacion, Kabacan, Cotabato</div>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                                                            <span class=\"text-slate-400 text-[11px]\">No alerts</span>\n                                                                    </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                                                            <span class=\"inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-xs\">\n                                            <span class=\"w-1.5 h-1.5 rounded-full bg-emerald-500\"></span>\n                                            Admitted: Room 201 - Bed A\n                                        </span>\n                                                                    </td>\n\n                                <td class=\"py-3.5 px-4 text-right\">\n                                                                            <a href=\"http://127.0.0.1:8876/nurse/chart/5\"\n                                           class=\"px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition\">\n                                            View Chart\n                                        </a>\n                                                                    </td>\n                            </tr>\n                                                    <tr class=\"hover:bg-slate-50/60 transition\">\n                                <td class=\"py-3.5 px-4\">\n                                    <div class=\"font-bold text-slate-800\">Carlo Bautista</div>\n                                    <div class=\"text-[11px] text-slate-400 font-mono\">USM-2025-01055</div>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                    <span class=\"px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-blue-50 text-blue-700 border border-blue-200\">\n                                        USM Student\n                                    </span>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                    <div class=\"text-slate-700 font-medium\">09391122334</div>\n                                    <div class=\"text-[11px] text-slate-400 truncate max-w-xs\">Brgy. Osias, Kabacan, Cotabato</div>\n                                </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                                                            <span class=\"inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200\">\n                                            <svg class=\"w-3 h-3 text-rose-500\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                                                <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z\"/>\n                                            </svg>\n                                            Sulfa drugs\n                                        </span>\n                                                                    </td>\n\n                                <td class=\"py-3.5 px-4\">\n                                                                            <span class=\"inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-xs\">\n                                            <span class=\"w-1.5 h-1.5 rounded-full bg-emerald-500\"></span>\n                                            Admitted: ER-Bay 2 - Bed 04\n                                        </span>\n                                                                    </td>\n\n                                <td class=\"py-3.5 px-4 text-right\">\n                                                                            <a href=\"http://127.0.0.1:8876/nurse/chart/2\"\n                                           class=\"px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition\">\n                                            View Chart\n                                        </a>\n                                                                    </td>\n                            </tr>\n                                            </tbody>\n                </table>\n            </div>\n\n                            <div class=\"p-4 border-t border-slate-100\">\n                    <nav role=\"navigation\" aria-label=\"Pagination Navigation\">\n\n        <div class=\"flex gap-2 items-center justify-between sm:hidden\">\n\n                            <span class=\"inline-flex items-center px-4 py-2 text-sm font-medium text-gray-600 bg-white border border-gray-300 cursor-not-allowed leading-5 rounded-md dark:text-gray-300 dark:bg-gray-700 dark:border-gray-600\">\n                    « Previous\n                </span>\n            \n                            <a href=\"http://127.0.0.1:8876/admission/patients?page=2\" rel=\"next\" class=\"inline-flex items-center px-4 py-2 text-sm font-medium text-gray-800 bg-white border border-gray-300 leading-5 rounded-md hover:text-gray-700 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-800 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-200 dark:focus:border-blue-700 dark:active:bg-gray-700 dark:active:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-900 dark:hover:text-gray-200\">\n                    Next »\n                </a>\n            \n        </div>\n\n        <div class=\"hidden sm:flex-1 sm:flex sm:gap-2 sm:items-center sm:justify-between\">\n\n            <div>\n                <p class=\"text-sm text-gray-700 leading-5 dark:text-gray-600\">\n                    Showing\n                                            <span class=\"font-medium\">1</span>\n                        to\n                        <span class=\"font-medium\">15</span>\n                                        of\n                    <span class=\"font-medium\">16</span>\n                    results\n                </p>\n            </div>\n\n            <div>\n                <span class=\"inline-flex rtl:flex-row-reverse shadow-sm rounded-md\">\n\n                    \n                                            <span aria-disabled=\"true\" aria-label=\"&laquo; Previous\">\n                            <span class=\"inline-flex items-center px-2 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 cursor-not-allowed rounded-l-md leading-5 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-400\" aria-hidden=\"true\">\n                                <svg class=\"w-5 h-5\" fill=\"currentColor\" viewBox=\"0 0 20 20\">\n                                    <path fill-rule=\"evenodd\" d=\"M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z\" clip-rule=\"evenodd\" />\n                                </svg>\n                            </span>\n                        </span>\n                    \n                    \n                                            \n                        \n                        \n                                                                                                                        <span aria-current=\"page\">\n                                        <span class=\"inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-gray-200 border border-gray-300 cursor-default leading-5 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-300\">1</span>\n                                    </span>\n                                                                                                                                <a href=\"http://127.0.0.1:8876/admission/patients?page=2\" class=\"inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-700 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800 hover:bg-gray-100 dark:hover:bg-gray-900\" aria-label=\"Go to page 2\">\n                                        2\n                                    </a>\n                                                                                                        \n                    \n                                            <a href=\"http://127.0.0.1:8876/admission/patients?page=2\" rel=\"next\" class=\"inline-flex items-center px-2 py-2 -ml-px text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-r-md leading-5 hover:text-gray-400 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-500 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:active:bg-gray-700 dark:focus:border-blue-800 dark:text-gray-300 dark:hover:bg-gray-900 dark:hover:text-gray-300\" aria-label=\"Next &raquo;\">\n                            <svg class=\"w-5 h-5\" fill=\"currentColor\" viewBox=\"0 0 20 20\">\n                                <path fill-rule=\"evenodd\" d=\"M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z\" clip-rule=\"evenodd\" />\n                            </svg>\n                        </a>\n                                    </span>\n            </div>\n        </div>\n    </nav>\n\n                </div>\n                    </div>\n\n        <!-- Register Patient Modal -->\n        <div x-show=\"showRegisterModal\"\n             x-transition:enter=\"transition ease-out duration-200\"\n             x-transition:enter-start=\"opacity-0\"\n             x-transition:enter-end=\"opacity-100\"\n             x-transition:leave=\"transition ease-in duration-150\"\n             x-transition:leave-start=\"opacity-100\"\n             x-transition:leave-end=\"opacity-0\"\n             class=\"fixed inset-0 z-50 overflow-y-auto bg-black/60 p-3 sm:p-4 md:p-6 flex min-h-full items-center justify-center\"\n             style=\"display: none;\"\n             @keydown.escape.window=\"showRegisterModal = false\">\n\n            <div class=\"relative w-full max-w-xl max-h-[calc(100vh-2rem)] sm:max-h-[calc(100vh-3rem)] bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col my-auto overflow-hidden\"\n                 @click.away=\"showRegisterModal = false\">\n\n                <!-- Pinned Header -->\n                <div class=\"px-5 py-3.5 sm:px-6 sm:py-4 border-b border-slate-100 flex items-center justify-between shrink-0 bg-white\">\n                    <div class=\"flex items-center gap-2.5\">\n                        <div class=\"w-8 h-8 rounded-xl bg-emerald-50 text-[#064e2b] border border-emerald-200 flex items-center justify-center font-bold text-sm shrink-0\">\n                            <svg class=\"w-4 h-4\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                                <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z\"/>\n                            </svg>\n                        </div>\n                        <div>\n                            <h3 class=\"text-sm sm:text-base font-extrabold text-slate-800 leading-tight\">Register New Patient</h3>\n                            <p class=\"text-[11px] text-slate-400\">Create an institutional outpatient or clinical profile</p>\n                        </div>\n                    </div>\n                    <button type=\"button\" @click=\"showRegisterModal = false\" class=\"text-slate-400 hover:text-slate-700 p-1 rounded-lg text-lg font-bold leading-none transition cursor-pointer\">×</button>\n                </div>\n\n                <!-- Form with Scrollable Body & Pinned Footer -->\n                <form method=\"POST\" action=\"http://127.0.0.1:8876/admission/patients\" class=\"flex flex-col flex-1 min-h-0\">\n                    <input type=\"hidden\" name=\"_token\" value=\"EAPswuNDif1YKeUi4b5Jz4cjtBWrWVg9gMV9ifhX\" autocomplete=\"off\">\n                    <!-- Scrollable Form Fields -->\n                    <div class=\"p-5 sm:p-6 overflow-y-auto flex-1 space-y-3.5\">\n                        <div class=\"grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5\">\n                            <div class=\"sm:col-span-2\">\n                                <label class=\"block text-xs font-bold text-slate-700 mb-1\">Full Name *</label>\n                                <input type=\"text\" name=\"name\" required placeholder=\"e.g. Juan Dela Cruz\"\n                                       class=\"w-full text-xs rounded-xl border-slate-300 focus:ring-[#064e2b] focus:border-[#064e2b]\">\n                            </div>\n\n                            <div>\n                                <label class=\"block text-xs font-bold text-slate-700 mb-1\">Patient Classification *</label>\n                                <select name=\"patient_type\" required class=\"w-full text-xs rounded-xl border-slate-300 focus:ring-[#064e2b] focus:border-[#064e2b]\">\n                                    <option value=\"student\">USM Student</option>\n                                    <option value=\"employee\">USM Employee / Faculty</option>\n                                    <option value=\"resident\">Regular Resident</option>\n                                </select>\n                            </div>\n\n                            <div>\n                                <label class=\"block text-xs font-bold text-slate-700 mb-1\">Institutional / Resident ID *</label>\n                                <input type=\"text\" name=\"id_number\" placeholder=\"Leave blank to generate an ID\"\n                                       class=\"w-full text-xs rounded-xl border-slate-300 focus:ring-[#064e2b] focus:border-[#064e2b]\">\n                            </div>\n\n                            <div>\n                                <label class=\"block text-xs font-bold text-slate-700 mb-1\">Contact Number</label>\n                                <input type=\"text\" name=\"contact_number\" placeholder=\"09xxxxxxxxx\"\n                                       class=\"w-full text-xs rounded-xl border-slate-300 focus:ring-[#064e2b] focus:border-[#064e2b]\">\n                            </div>\n\n                            <div>\n                                <label class=\"block text-xs font-bold text-slate-700 mb-1\">Emergency Contact (Name & Phone)</label>\n                                <input type=\"text\" name=\"emergency_contact\" placeholder=\"e.g. Maria Dela Cruz (09123456789)\"\n                                       class=\"w-full text-xs rounded-xl border-slate-300 focus:ring-[#064e2b] focus:border-[#064e2b]\">\n                            </div>\n\n                            <div>\n                                <label class=\"block text-xs font-bold text-slate-700 mb-1\">Date of Birth</label>\n                                <input type=\"date\" name=\"date_of_birth\"\n                                       class=\"w-full text-xs rounded-xl border-slate-300 focus:ring-[#064e2b] focus:border-[#064e2b]\">\n                            </div>\n\n                            <div>\n                                <label class=\"block text-xs font-bold text-slate-700 mb-1\">Sex</label>\n                                <select name=\"sex\" class=\"w-full text-xs rounded-xl border-slate-300 focus:ring-[#064e2b] focus:border-[#064e2b]\">\n                                    <option value=\"\">Select Sex</option>\n                                    <option value=\"male\">Male</option>\n                                    <option value=\"female\">Female</option>\n                                    <option value=\"other\">Other</option>\n                                </select>\n                            </div>\n\n                            <div class=\"sm:col-span-2\">\n                                <label class=\"block text-xs font-bold text-slate-700 mb-1\">Address</label>\n                                <input type=\"text\" name=\"address\" placeholder=\"e.g. Kabacan, Cotabato\"\n                                       class=\"w-full text-xs rounded-xl border-slate-300 focus:ring-[#064e2b] focus:border-[#064e2b]\">\n                            </div>\n\n                            <div class=\"sm:col-span-2\">\n                                <label class=\"block text-xs font-bold text-rose-700 mb-1\">Known Allergies (Food / Drugs)</label>\n                                <input type=\"text\" name=\"allergies\" placeholder=\"e.g. Penicillin, Aspirin, Seafood (or None known)\"\n                                       class=\"w-full text-xs rounded-xl border-rose-300 focus:ring-rose-600 focus:border-rose-600 bg-rose-50/30\">\n                            </div>\n\n                            <div class=\"sm:col-span-2\">\n                                <label class=\"block text-xs font-bold text-slate-700 mb-1\">Past Medical History / Clinical Notes</label>\n                                <textarea name=\"medical_notes\" rows=\"2\" placeholder=\"e.g. Asthmatic since 2018, hypertensive\"\n                                          class=\"w-full text-xs rounded-xl border-slate-300 focus:ring-[#064e2b] focus:border-[#064e2b]\"></textarea>\n                            </div>\n                        </div>\n                    </div>\n\n                    <!-- Pinned Footer -->\n                    <div class=\"px-5 py-3 sm:px-6 sm:py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-2.5 shrink-0\">\n                        <button type=\"button\" @click=\"showRegisterModal = false\"\n                                class=\"px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-800 hover:bg-slate-200/70 transition cursor-pointer\">\n                            Cancel\n                        </button>\n                        <button type=\"submit\"\n                                class=\"inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#064e2b] hover:bg-[#053e22] text-white text-xs font-bold shadow-xs transition transform active:scale-98 cursor-pointer\">\n                            <svg class=\"w-4 h-4 text-amber-300\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                                <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" d=\"M5 13l4 4L19 7\"/>\n                            </svg>\n                            <span>Save Patient Record</span>\n                        </button>\n                    </div>\n                </form>\n            </div>\n        </div>\n\n    </div>\n        </main>\n    </div>\n</div>\n\n<!-- Sign Out Confirmation Modal Component -->\n<div x-data=\"{ open: false }\"\n     @open-signout-modal.window=\"open = true\"\n     @keydown.escape.window=\"open = false\"\n     x-cloak\n     x-show=\"open\"\n     class=\"relative z-50\"\n     aria-labelledby=\"modal-title\"\n     role=\"dialog\"\n     aria-modal=\"true\"\n     style=\"display: none;\">\n\n    <!-- Backdrop Blur & Fade -->\n    <div x-show=\"open\"\n         x-transition:enter=\"ease-out duration-300\"\n         x-transition:enter-start=\"opacity-0\"\n         x-transition:enter-end=\"opacity-100\"\n         x-transition:leave=\"ease-in duration-200\"\n         x-transition:leave-start=\"opacity-100\"\n         x-transition:leave-end=\"opacity-0\"\n         class=\"fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity\"\n         @click=\"open = false\">\n    </div>\n\n    <!-- Modal Dialog Window -->\n    <div class=\"fixed inset-0 z-10 w-screen overflow-y-auto\">\n        <div class=\"flex min-h-full items-center justify-center p-4 text-center sm:p-0\">\n            <div x-show=\"open\"\n                 x-transition:enter=\"ease-out duration-300\"\n                 x-transition:enter-start=\"opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95\"\n                 x-transition:enter-end=\"opacity-100 translate-y-0 sm:scale-100\"\n                 x-transition:leave=\"ease-in duration-200\"\n                 x-transition:leave-start=\"opacity-100 translate-y-0 sm:scale-100\"\n                 x-transition:leave-end=\"opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95\"\n                 @click.outside=\"open = false\"\n                 class=\"relative transform overflow-hidden rounded-2xl bg-white text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-md border border-slate-200\">\n\n                <!-- Top Accent Gradient Line -->\n                <div class=\"h-1.5 bg-gradient-to-r from-amber-500 via-emerald-600 to-teal-700\"></div>\n\n                <div class=\"p-6\">\n                    <!-- Icon + Title Header -->\n                    <div class=\"flex items-start gap-4\">\n                        <div class=\"w-12 h-12 rounded-2xl bg-rose-50 border border-rose-100 flex items-center justify-center text-rose-600 shrink-0 shadow-xs\">\n                            <svg class=\"w-6 h-6\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                                <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1\"/>\n                            </svg>\n                        </div>\n                        <div class=\"min-w-0 flex-1\">\n                            <h3 class=\"text-base sm:text-lg font-extrabold text-slate-900 tracking-tight leading-snug\">\n                                Confirm Sign Out\n                            </h3>\n                            <p class=\"text-xs text-slate-500 mt-1 leading-relaxed\">\n                                Are you sure you want to end your active session? You will need to enter your credentials to log back in.\n                            </p>\n                        </div>\n                    </div>\n\n                                        <!-- Active Account Snapshot -->\n                    <div class=\"mt-5 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-3\">\n                        <div class=\"w-10 h-10 rounded-full bg-[#064e2b] text-amber-400 font-bold text-xs flex items-center justify-center border border-[#043c20] shrink-0 shadow-xs\">\n                            DE\n                        </div>\n                        <div class=\"min-w-0 flex-1\">\n                            <div class=\"text-xs font-bold text-slate-900 truncate\">Demo Admission Officer</div>\n                            <div class=\"text-[11px] text-slate-500 truncate\">demo.admission@usm.edu.ph</div>\n                        </div>\n                        <span class=\"inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200 shrink-0\">\n                            Patient\n                        </span>\n                    </div>\n                    \n                    <!-- Action Buttons -->\n                    <div class=\"mt-6 flex items-center justify-end gap-3\">\n                        <button type=\"button\"\n                                @click=\"open = false\"\n                                class=\"px-4 py-2.5 rounded-xl text-xs font-bold text-slate-700 bg-white hover:bg-slate-100 active:bg-slate-200 border border-slate-300 transition-colors shadow-2xs cursor-pointer\">\n                            Stay Signed In\n                        </button>\n\n                        <form method=\"POST\" action=\"http://127.0.0.1:8876/logout\" class=\"inline\" data-test=\"confirm('Are you sure you want to log out?')\">\n                            <input type=\"hidden\" name=\"_token\" value=\"EAPswuNDif1YKeUi4b5Jz4cjtBWrWVg9gMV9ifhX\" autocomplete=\"off\">                            <button type=\"submit\"\n                                    class=\"inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 active:bg-rose-800 shadow-sm shadow-rose-600/25 transition-all transform active:scale-98 cursor-pointer\">\n                                <svg class=\"w-4 h-4\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                                    <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1\"/>\n                                </svg>\n                                <span>Yes, Sign Out</span>\n                            </button>\n                        </form>\n                    </div>\n                </div>\n            </div>\n        </div>\n    </div>\n</div>\n\n</body>\n</html>\n"
+    },
+    {
+      "check": "03.duplicate",
+      "matched": true,
+      "actual": {
+        "message": "The id number has already been taken.",
+        "errors": {
+          "id_number": [
+            "The id number has already been taken."
+          ]
+        }
+      }
+    },
+    {
+      "check": "03.already_admitted",
+      "matched": true,
+      "actual": "/admission"
+    },
+    {
+      "check": "03.classification_student",
+      "matched": false,
+      "actual": {
+        "code": "QA-STUDENT",
+        "saved_classification": null
+      }
+    },
+    {
+      "check": "03.classification_employee",
+      "matched": false,
+      "actual": {
+        "code": "QA-EMPLOYEE",
+        "saved_classification": null
+      }
+    },
+    {
+      "check": "03.classification_resident",
+      "matched": false,
+      "actual": {
+        "code": "QA-RESIDENT",
+        "saved_classification": null
+      }
+    }
+  ],
+  "environment": [
+    {
+      "check": "environment.admission",
+      "matched": false,
+      "actual": "KeyError: 'id'"
+    },
+    {
+      "check": "environment.nurse_pharmacy",
+      "matched": false,
+      "actual": "NameError: cannot access free variable 'juan' where it is not associated with a value in enclosing scope"
+    },
+    {
+      "check": "environment.admin",
+      "matched": false,
+      "actual": "KeyError: 'id'"
+    }
+  ],
+  "22": [
+    {
+      "check": "22.create",
+      "matched": false,
+      "actual": {
+        "record": {},
+        "formulary_lists_it": true
+      }
+    }
+  ],
+  "23": [
+    {
+      "check": "23.confirm",
+      "matched": false,
+      "actual": {
+        "delivery": {
+          "status": "pending",
+          "confirmed_at": null
+        },
+        "batch_status": null,
+        "remaining": null,
+        "movements": []
+      }
+    }
+  ],
+  "24": [
+    {
+      "check": "24.note_required",
+      "matched": true,
+      "actual": {
+        "message": "The reason field is required.",
+        "errors": {
+          "reason": [
+            "The reason field is required."
+          ]
+        }
+      }
+    },
+    {
+      "check": "24.reconcile",
+      "matched": false,
+      "actual": {
+        "remaining": 150,
+        "movements": []
+      }
+    }
+  ],
+  "25": [
+    {
+      "check": "25.note_required",
+      "matched": true,
+      "actual": {
+        "message": "The reason field is required.",
+        "errors": {
+          "reason": [
+            "The reason field is required."
+          ]
+        }
+      }
+    },
+    {
+      "check": "25.disposal",
+      "matched": false,
+      "actual": {
+        "remaining": 150,
+        "movements": [],
+        "response_mentions_financial_loss": false
+      }
+    }
+  ],
+  "27": [
+    {
+      "check": "27.pdf_filter",
+      "matched": true,
+      "actual": {
+        "pdf_for_matching_search": true,
+        "pdf_for_empty_search": true,
+        "bytes": [
+          1011951,
+          1009892
+        ]
+      }
+    }
+  ],
+  "29": [
+    {
+      "check": "29.account_created",
+      "matched": false,
+      "actual": {
+        "role": {},
+        "audit_events": []
+      }
+    },
+    {
+      "check": "29.duplicate",
+      "matched": true,
+      "actual": {
+        "message": "The email has already been taken.",
+        "errors": {
+          "email": [
+            "The email has already been taken."
+          ]
+        }
+      }
+    },
+    {
+      "check": "29.invalid",
+      "matched": true,
+      "actual": {
+        "message": "The email field must be a valid email address.",
+        "errors": {
+          "email": [
+            "The email field must be a valid email address."
+          ]
+        }
+      }
+    }
+  ],
+  "34": [
+    {
+      "check": "34.Paracetamol",
+      "matched": true,
+      "actual": {
+        "http": 200,
+        "name_in_html": true,
+        "forms": 0,
+        "guest_preview": false
+      }
+    },
+    {
+      "check": "34.Amoxicillin",
+      "matched": true,
+      "actual": {
+        "http": 200,
+        "name_in_html": true,
+        "forms": 0,
+        "guest_preview": false
+      }
+    },
+    {
+      "check": "34.Azithromycin",
+      "matched": true,
+      "actual": {
+        "http": 200,
+        "name_in_html": true,
+        "forms": 0,
+        "guest_preview": false
+      }
+    }
+  ],
+  "35": [
+    {
+      "check": "35.price",
+      "matched": true,
+      "actual": {
+        "http": 200,
+        "source": "local"
+      }
+    },
+    {
+      "check": "35.discounts",
+      "matched": true,
+      "actual": {
+        "http": 200,
+        "source": "local"
+      }
+    }
+  ],
+  "36": [
+    {
+      "check": "36.emergency",
+      "matched": true,
+      "actual": {
+        "http": 200,
+        "source": "emergency"
+      }
+    },
+    {
+      "check": "36.non_emergency",
+      "matched": true,
+      "actual": {
+        "http": 200,
+        "source": "local"
+      }
+    }
+  ]
+}
