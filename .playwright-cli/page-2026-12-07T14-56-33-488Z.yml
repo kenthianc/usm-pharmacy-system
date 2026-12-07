@@ -1,0 +1,73 @@
+- generic [active] [ref=f1e1]:
+  - banner [ref=f1e2]:
+    - generic [ref=f1e3]:
+      - link "USM Hospital logo USM Hospital Clinical & Pharmacy Care" [ref=f1e4] [cursor=pointer]:
+        - /url: http://127.0.0.1:8876
+        - img "USM Hospital logo" [ref=f1e6]
+        - generic [ref=f1e7]:
+          - generic [ref=f1e8]: USM Hospital
+          - generic [ref=f1e9]: Clinical & Pharmacy Care
+      - generic [ref=f1e10]:
+        - link "Pharmacy Store" [ref=f1e11] [cursor=pointer]:
+          - /url: http://127.0.0.1:8876/medicines
+        - link "Log in" [ref=f1e15] [cursor=pointer]:
+          - /url: http://127.0.0.1:8876/login
+  - generic [ref=f1e16]:
+    - generic [ref=f1e17]:
+      - generic [ref=f1e18]: Powered by USM Health AI
+      - heading [level=1] [ref=f1e21]:
+        - text: Your health,
+        - emphasis [ref=f1e22]: answered
+        - text: in every visit.
+      - paragraph [ref=f1e23]: Check real-time medicine availability, verify discounts, and explore clinical hospital services — all in one unified portal for the USM community.
+      - generic [ref=f1e24]:
+        - link "Talk to AI Assistant" [ref=f1e25] [cursor=pointer]:
+          - /url: "#chatbot"
+        - link "Browse Pharmacy" [ref=f1e26] [cursor=pointer]:
+          - /url: http://127.0.0.1:8876/medicines
+    - generic [ref=f1e33]:
+      - textbox "Ask about medicines, discounts, OPD clinic hours, or hospital care..." [ref=f1e38]
+      - button [ref=f1e39] [cursor=pointer]
+  - generic [ref=f1e42]:
+    - button "Look up a medicine" [ref=f1e43] [cursor=pointer]
+    - button "Check availability" [ref=f1e47] [cursor=pointer]
+    - button "Infirmary & OPD Hours" [ref=f1e51] [cursor=pointer]
+    - button "Discounts & Prescriptions" [ref=f1e55] [cursor=pointer]
+  - generic [ref=f1e60]:
+    - paragraph [ref=f1e61]: What we offer
+    - heading "Everything you need, in one portal." [level=2] [ref=f1e62]: Everything you need,in one portal.
+    - generic [ref=f1e63]:
+      - generic [ref=f1e64]:
+        - heading "AI Hospital & Pharmacy Assistant" [level=3] [ref=f1e68]
+        - paragraph [ref=f1e69]: Instant real-time medicine stock inquiries, pricing, discounts, hospital admission guidelines, and USM Infirmary / OPD clinic schedules.
+      - generic [ref=f1e70]:
+        - heading "Pharmacy Storefront" [level=3] [ref=f1e75]
+        - paragraph [ref=f1e76]: Browse all available medicines at USM Pharmacy with real-time stock levels and transparent pricing.
+      - generic [ref=f1e77]:
+        - heading "Prescription Tracking" [level=3] [ref=f1e82]
+        - paragraph [ref=f1e83]: View your active prescriptions and track dispensing status — from Pending to At Pharmacy to Dispensed.
+      - generic [ref=f1e84]:
+        - heading "Safe & Secure" [level=3] [ref=f1e89]
+        - paragraph [ref=f1e90]: Your health data is protected with institutional-grade security. Accessible only to you and authorized staff.
+  - generic [ref=f1e92]:
+    - generic [ref=f1e93]:
+      - generic [ref=f1e94]: 5,000+
+      - generic [ref=f1e95]: Students & Staff Served
+    - generic [ref=f1e96]:
+      - generic [ref=f1e97]: 10+
+      - generic [ref=f1e98]: Medicines in Catalogue
+    - generic [ref=f1e99]:
+      - generic [ref=f1e100]: 15+
+      - generic [ref=f1e101]: Years of Service
+    - generic [ref=f1e102]:
+      - generic [ref=f1e103]: 24/7
+      - generic [ref=f1e104]: AI Assistant Availability
+  - generic [ref=f1e106]:
+    - heading "Browse what's available now." [level=2] [ref=f1e107]
+    - paragraph [ref=f1e108]: Check real-time stock, prices, and availability of all medicines at USM Pharmacy — no need to visit in person first.
+    - generic [ref=f1e109]:
+      - link "Sign in to Portal" [ref=f1e110] [cursor=pointer]:
+        - /url: http://127.0.0.1:8876/login
+      - link "Open Pharmacy Store" [ref=f1e114] [cursor=pointer]:
+        - /url: http://127.0.0.1:8876/medicines
+  - contentinfo [ref=f1e120]: © 2026 University of Southern Mindanao — Pharmacy Store. All rights reserved.
