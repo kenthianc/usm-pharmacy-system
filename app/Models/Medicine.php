@@ -154,6 +154,22 @@ class Medicine extends Model
      */
     public function getAvailableStockAttribute(): int
     {
+        if ($this->relationLoaded('stockBatches')) {
+            $today = now()->toDateString();
+
+            return (int) $this->stockBatches
+                ->filter(function (StockBatch $batch) use ($today): bool {
+                    $expiry = $batch->expiry_date instanceof \DateTimeInterface
+                        ? $batch->expiry_date->format('Y-m-d')
+                        : (string) $batch->expiry_date;
+
+                    return $batch->status === 'received'
+                        && $expiry >= $today
+                        && (int) $batch->quantity_remaining > 0;
+                })
+                ->sum('quantity_remaining');
+        }
+
         return (int) $this->stockBatches()
             ->where('status', 'received')
             ->where('expiry_date', '>=', now()->toDateString())
@@ -166,9 +182,9 @@ class Medicine extends Model
      */
     public function getPendingDeliveryStockAttribute(): int
     {
-        $batchPending = (int) $this->stockBatches()
-            ->where('status', 'pending')
-            ->sum('quantity_received');
+        $batchPending = $this->relationLoaded('stockBatches')
+            ? (int) $this->stockBatches->where('status', 'pending')->sum('quantity_received')
+            : (int) $this->stockBatches()->where('status', 'pending')->sum('quantity_received');
 
         $deliveryPending = (int) $this->deliveryItems()
             ->whereHas('delivery', fn ($q) => $q->where('status', 'pending'))
