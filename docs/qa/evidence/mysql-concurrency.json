@@ -1,0 +1,67 @@
+{
+  "db_port": "33387",
+  "db": "usm_uat_20261207",
+  "duplicate_prescription": {
+    "prescription_id": 2,
+    "responses": [
+      {
+        "http": 422,
+        "success": null,
+        "error": "SQLSTATE[40001]: Serialization failure: 1213 Deadlock found when trying to get lock; try restarting transaction",
+        "exposed_database_details": true
+      },
+      {
+        "http": 200,
+        "success": true,
+        "error": null,
+        "exposed_database_details": false
+      }
+    ],
+    "transaction_count": [
+      {
+        "n": "1"
+      }
+    ],
+    "out_moves": [
+      {
+        "n": "2",
+        "total": "7"
+      }
+    ],
+    "sequential_retry": {
+      "http": 200,
+      "success": true,
+      "transaction_count": [
+        {
+          "n": "2"
+        }
+      ]
+    }
+  },
+  "competing_otc_stock": {
+    "before": [
+      {
+        "quantity_remaining": "8"
+      }
+    ],
+    "responses": [
+      {
+        "http": 200,
+        "success": true,
+        "error": null,
+        "exposed_database_details": false
+      },
+      {
+        "http": 422,
+        "success": null,
+        "error": "Insufficient stock for medicine Amoxicillin Trihydrate.",
+        "exposed_database_details": false
+      }
+    ],
+    "after": [
+      {
+        "quantity_remaining": "2"
+      }
+    ]
+  }
+}

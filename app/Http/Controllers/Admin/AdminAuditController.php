@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Spatie\Permission\Models\Role;
 
 class AdminAuditController extends Controller
 {
@@ -19,6 +20,7 @@ class AdminAuditController extends Controller
         $action = $request->query('action');
         $startDate = $request->query('start_date');
         $endDate = $request->query('end_date');
+        $role = $request->query('role');
 
         $query = AuditLog::with('user')->latest();
 
@@ -40,6 +42,14 @@ class AdminAuditController extends Controller
             $query->where('action', $action);
         }
 
+        if ($role) {
+            $query->where(function ($query) use ($role) {
+                $query->whereJsonContains('metadata->actor_roles', $role)
+                    ->orWhere(fn ($legacy) => $legacy->whereNull('metadata->actor_roles')
+                        ->whereHas('user.roles', fn ($roles) => $roles->where('name', $role)));
+            });
+        }
+
         if ($startDate) {
             $query->whereDate('created_at', '>=', $startDate);
         }
@@ -53,6 +63,8 @@ class AdminAuditController extends Controller
         $modules = AuditLog::select('module')->distinct()->pluck('module');
         $actions = AuditLog::select('action')->distinct()->pluck('action');
 
-        return view('admin.audit-logs', compact('logs', 'modules', 'actions', 'search', 'module', 'action', 'startDate', 'endDate'));
+        $roles = Role::orderBy('name')->pluck('name');
+
+        return view('admin.audit-logs', compact('logs', 'modules', 'actions', 'roles', 'role', 'search', 'module', 'action', 'startDate', 'endDate'));
     }
 }

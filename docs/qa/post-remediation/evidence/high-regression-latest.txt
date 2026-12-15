@@ -1,0 +1,17 @@
+{
+  "tool": "pest",
+  "result": "failed",
+  "tests": 44,
+  "passed": 43,
+  "assertions": 302,
+  "duration_ms": 5479,
+  "failed": 1,
+  "failures": [
+    {
+      "test": "P\\Tests\\Feature\\DualRiskPredictionEngineTest::__pest_evaluable_it_calculates_FEFO_queue_aware_expiry_risk_and_value_at_risk",
+      "file": "\\laragon\\www\\usm-pharmacy-system\\tests\\Feature\\DualRiskPredictionEngineTest.php",
+      "line": 213,
+      "message": "Failed asserting that null is identical to 20.0."
+    }
+  ]
+}

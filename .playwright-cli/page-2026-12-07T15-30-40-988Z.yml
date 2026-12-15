@@ -1,0 +1,47 @@
+- generic [ref=f1e2]:
+  - generic [ref=f1e3]:
+    - link "USM Hospital logo USM Hospital Management System University of Southern Mindanao" [ref=f1e6] [cursor=pointer]:
+      - /url: http://127.0.0.1:8000
+      - img "USM Hospital logo" [ref=f1e7]
+      - generic [ref=f1e8]:
+        - generic [ref=f1e9]:
+          - generic [ref=f1e10]: USM Hospital
+          - generic [ref=f1e11]: Management System
+        - paragraph [ref=f1e12]: University of Southern Mindanao
+    - generic [ref=f1e14]:
+      - heading "Advancing Hospital Care & Predictive Intelligence" [level=1] [ref=f1e15]
+      - paragraph [ref=f1e16]: The integrated medical platform connecting Patient Admission, Nurse Stations, Ward Bed Telemetry, Pharmacy POS, and Warehouse Inventory with Dual-Risk Forecasting.
+    - generic [ref=f1e17]:
+      - paragraph [ref=f1e18]: USM Hospital • Kabacan, North Cotabato
+      - generic [ref=f1e19]: Authorized Personnel Only
+  - generic [ref=f1e20]:
+    - generic [ref=f1e21]:
+      - link "Back to Home" [ref=f1e22] [cursor=pointer]:
+        - /url: http://127.0.0.1:8000
+      - generic [ref=f1e26]:
+        - generic [ref=f1e27]: USM Portal
+        - generic [ref=f1e28]: •
+        - generic [ref=f1e29]: Secure SSL
+    - generic [ref=f1e30]:
+      - generic [ref=f1e31]:
+        - heading "Welcome back" [level=2] [ref=f1e32]
+        - paragraph [ref=f1e33]: Sign in to access your role-specific clinical or administrative dashboard.
+      - generic [ref=f1e34]:
+        - generic [ref=f1e35]:
+          - generic [ref=f1e36]: Institutional Email
+          - textbox "Institutional Email" [active] [ref=f1e38]:
+            - /placeholder: yourname@usm.edu.ph
+        - generic [ref=f1e39]:
+          - generic [ref=f1e40]:
+            - generic [ref=f1e41]: Password
+            - link "Forgot password?" [ref=f1e42] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/forgot-password
+          - generic [ref=f1e43]:
+            - textbox "Password" [ref=f1e44]:
+              - /placeholder: Enter your account password
+            - button "Toggle password visibility" [ref=f1e45] [cursor=pointer]
+        - generic [ref=f1e50] [cursor=pointer]:
+          - checkbox "Remember my login" [ref=f1e51]
+          - generic [ref=f1e52]: Remember my login
+        - button "Sign In to Portal" [ref=f1e53] [cursor=pointer]
+    - generic [ref=f1e57]: © 2026 University of Southern Mindanao. All rights reserved.

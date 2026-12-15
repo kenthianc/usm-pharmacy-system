@@ -1,0 +1,225 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link "USM Hospital logo USM Pharmacy Pharmacy Store" [ref=e4] [cursor=pointer]:
+        - /url: http://127.0.0.1:8876
+        - img "USM Hospital logo" [ref=e6]
+        - generic [ref=e7]:
+          - generic [ref=e8]: USM Pharmacy
+          - generic [ref=e9]: Pharmacy Store
+      - navigation [ref=e10]:
+        - link "Home" [ref=e11] [cursor=pointer]:
+          - /url: http://127.0.0.1:8876
+        - link "Product Catalog" [ref=e12] [cursor=pointer]:
+          - /url: http://127.0.0.1:8876/medicines
+      - generic [ref=e13]:
+        - link "Pharmacy Store" [ref=e14] [cursor=pointer]:
+          - /url: http://127.0.0.1:8876/medicines
+        - link "Log in" [ref=e18] [cursor=pointer]:
+          - /url: http://127.0.0.1:8876/login
+  - generic [ref=e20]:
+    - generic [ref=e21]:
+      - generic [ref=e25]: USM Hospital Pharmacy
+      - generic [ref=e26]: — Product Catalog
+    - textbox "Search products..." [ref=e31]
+  - generic [ref=e32]:
+    - complementary [ref=e33]:
+      - paragraph [ref=e34]: CATEGORIES
+      - list [ref=e35]:
+        - listitem [ref=e36]:
+          - button "All 10" [ref=e37] [cursor=pointer]:
+            - generic [ref=e41]: All
+            - generic [ref=e42]: "10"
+        - listitem [ref=e43]:
+          - button "IV Fluids 0" [ref=e44] [cursor=pointer]:
+            - generic [ref=e47]: IV Fluids
+            - generic [ref=e48]: "0"
+        - listitem [ref=e49]:
+          - button "Injectables 0" [ref=e50] [cursor=pointer]:
+            - generic [ref=e53]: Injectables
+            - generic [ref=e54]: "0"
+        - listitem [ref=e55]:
+          - button "Oral Medications 0" [ref=e56] [cursor=pointer]:
+            - generic [ref=e60]: Oral Medications
+            - generic [ref=e61]: "0"
+        - listitem [ref=e62]:
+          - button "Wound Care 0" [ref=e63] [cursor=pointer]:
+            - generic [ref=e66]: Wound Care
+            - generic [ref=e67]: "0"
+        - listitem [ref=e68]:
+          - button "Respiratory 0" [ref=e69] [cursor=pointer]:
+            - generic [ref=e72]: Respiratory
+            - generic [ref=e73]: "0"
+        - listitem [ref=e74]:
+          - button "Consumables 0" [ref=e75] [cursor=pointer]:
+            - generic [ref=e80]: Consumables
+            - generic [ref=e81]: "0"
+        - listitem [ref=e82]:
+          - button "Supplements 0" [ref=e83] [cursor=pointer]:
+            - generic [ref=e87]: Supplements
+            - generic [ref=e88]: "0"
+        - listitem [ref=e89]:
+          - button "Antibiotic 3" [ref=e90] [cursor=pointer]:
+            - generic [ref=e94]: Antibiotic
+            - generic [ref=e95]: "3"
+        - listitem [ref=e96]:
+          - button "Antihistamine 1" [ref=e97] [cursor=pointer]:
+            - generic [ref=e101]: Antihistamine
+            - generic [ref=e102]: "1"
+        - listitem [ref=e103]:
+          - button "NSAID / Pain Relief 1" [ref=e104] [cursor=pointer]:
+            - generic [ref=e108]: NSAID / Pain Relief
+            - generic [ref=e109]: "1"
+        - listitem [ref=e110]:
+          - button "Antacid / PPI 1" [ref=e111] [cursor=pointer]:
+            - generic [ref=e115]: Antacid / PPI
+            - generic [ref=e116]: "1"
+        - listitem [ref=e117]:
+          - button "Electrolytes 1" [ref=e118] [cursor=pointer]:
+            - generic [ref=e122]: Electrolytes
+            - generic [ref=e123]: "1"
+        - listitem [ref=e124]:
+          - button "Analgesic / Antipyretic 1" [ref=e125] [cursor=pointer]:
+            - generic [ref=e129]: Analgesic / Antipyretic
+            - generic [ref=e130]: "1"
+        - listitem [ref=e131]:
+          - button "Analgesic 1" [ref=e132] [cursor=pointer]:
+            - generic [ref=e136]: Analgesic
+            - generic [ref=e137]: "1"
+        - listitem [ref=e138]:
+          - button "Bronchodilator 1" [ref=e139] [cursor=pointer]:
+            - generic [ref=e143]: Bronchodilator
+            - generic [ref=e144]: "1"
+      - generic [ref=e145]:
+        - generic [ref=e146]: All items FDA registered
+        - generic [ref=e151]: Pick up at USM Pharmacy, Bldg A
+        - generic [ref=e158]: Rx items require valid prescription
+    - main [ref=e163]:
+      - paragraph [ref=e165]:
+        - text: Showing
+        - strong [ref=e166]: "10"
+        - text: products
+      - generic [ref=e167]:
+        - generic [ref=e174] [cursor=pointer]:
+          - paragraph [ref=e175]: USM Hospital Formulary · Antibiotic
+          - heading "Amoxicillin 500mg" [level=4] [ref=e176]
+          - generic [ref=e177]:
+            - generic [ref=e178]: Low Stock
+            - generic [ref=e179]: (8)
+          - generic [ref=e180]:
+            - generic [ref=e181]:
+              - generic [ref=e182]: ₱12.00
+              - generic [ref=e183]: / capsule
+            - paragraph [ref=e184]: Prescription required
+            - paragraph [ref=e187]: Only 8 left
+            - button "View Details" [ref=e188]
+        - generic [ref=e197] [cursor=pointer]:
+          - paragraph [ref=e198]: USM Hospital Formulary · Antibiotic
+          - heading "Azithromycin 500mg" [level=4] [ref=e199]
+          - generic [ref=e200]:
+            - generic [ref=e201]: In Stock
+            - generic [ref=e202]: (140)
+          - generic [ref=e203]:
+            - generic [ref=e204]:
+              - generic [ref=e205]: ₱45.00
+              - generic [ref=e206]: / tablet
+            - paragraph [ref=e207]: Prescription required
+            - button "View Details" [ref=e210]
+        - generic [ref=e219] [cursor=pointer]:
+          - paragraph [ref=e220]: USM Hospital Formulary · Antihistamine
+          - heading "Cetirizine 10mg" [level=4] [ref=e221]
+          - generic [ref=e222]:
+            - generic [ref=e223]: In Stock
+            - generic [ref=e224]: (225)
+          - generic [ref=e225]:
+            - generic [ref=e226]:
+              - generic [ref=e227]: ₱11.00
+              - generic [ref=e228]: / tablet
+            - button "View Details" [ref=e229]
+        - generic [ref=e232] [cursor=pointer]:
+          - generic [ref=e233]: Out of Stock
+          - generic [ref=e240]:
+            - paragraph [ref=e241]: USM Hospital Formulary · Antibiotic
+            - heading "Co-Amoxiclav 625mg (Amoxyclav)" [level=4] [ref=e242]
+            - generic [ref=e243]:
+              - generic [ref=e244]: Out of Stock
+              - generic [ref=e245]: (0)
+            - generic [ref=e246]:
+              - generic [ref=e247]:
+                - generic [ref=e248]: ₱28.00
+                - generic [ref=e249]: / tablet
+              - paragraph [ref=e250]: Prescription required
+              - button "View Stock Details" [ref=e253]
+        - generic [ref=e262] [cursor=pointer]:
+          - paragraph [ref=e263]: USM Hospital Formulary · NSAID / Pain Relief
+          - heading "Mefenamic Acid 500mg" [level=4] [ref=e264]
+          - generic [ref=e265]:
+            - generic [ref=e266]: In Stock
+            - generic [ref=e267]: (35)
+          - generic [ref=e268]:
+            - generic [ref=e269]:
+              - generic [ref=e270]: ₱8.50
+              - generic [ref=e271]: / capsule
+            - paragraph [ref=e272]: Prescription required
+            - paragraph [ref=e275]: Only 35 left
+            - button "View Details" [ref=e276]
+        - generic [ref=e285] [cursor=pointer]:
+          - paragraph [ref=e286]: Pharex · Antacid / PPI
+          - heading "Omeprazole 20mg" [level=4] [ref=e287]
+          - generic [ref=e288]:
+            - generic [ref=e289]: In Stock
+            - generic [ref=e290]: (405)
+          - generic [ref=e291]:
+            - generic [ref=e292]:
+              - generic [ref=e293]: ₱15.00
+              - generic [ref=e294]: / capsule
+            - button "View Details" [ref=e295]
+        - generic [ref=e304] [cursor=pointer]:
+          - paragraph [ref=e305]: USM Hospital Formulary · Electrolytes
+          - heading "Oral Rehydration Salts" [level=4] [ref=e306]
+          - generic [ref=e307]:
+            - generic [ref=e308]: In Stock
+            - generic [ref=e309]: (310)
+          - generic [ref=e310]:
+            - generic [ref=e311]:
+              - generic [ref=e312]: ₱10.00
+              - generic [ref=e313]: / sachet
+            - button "View Details" [ref=e314]
+        - generic [ref=e323] [cursor=pointer]:
+          - paragraph [ref=e324]: Biogesic · Analgesic / Antipyretic
+          - heading "Paracetamol 500mg" [level=4] [ref=e325]
+          - generic [ref=e326]:
+            - generic [ref=e327]: In Stock
+            - generic [ref=e328]: (750)
+          - generic [ref=e329]:
+            - generic [ref=e330]:
+              - generic [ref=e331]: ₱5.00
+              - generic [ref=e332]: / tablet
+            - button "View Details" [ref=e333]
+        - generic [ref=e336] [cursor=pointer]:
+          - generic [ref=e337]: Out of Stock
+          - generic [ref=e344]:
+            - paragraph [ref=e345]: USM Hospital Formulary · Analgesic
+            - heading "QA Formulary Fixture" [level=4] [ref=e346]
+            - generic [ref=e347]:
+              - generic [ref=e348]: Out of Stock
+              - generic [ref=e349]: (0)
+            - generic [ref=e350]:
+              - generic [ref=e351]:
+                - generic [ref=e352]: ₱6.50
+                - generic [ref=e353]: / tablet
+              - button "View Stock Details" [ref=e354]
+        - generic [ref=e363] [cursor=pointer]:
+          - paragraph [ref=e364]: Ventolin · Bronchodilator
+          - heading "Salbutamol 2mg/5ml Syrup 60ml" [level=4] [ref=e365]
+          - generic [ref=e366]:
+            - generic [ref=e367]: In Stock
+            - generic [ref=e368]: (117)
+          - generic [ref=e369]:
+            - generic [ref=e370]:
+              - generic [ref=e371]: ₱85.00
+              - generic [ref=e372]: / bottle
+            - paragraph [ref=e373]: Prescription required
+            - button "View Details" [ref=e376]
+  - contentinfo [ref=e379]:
+    - paragraph [ref=e380]: © 2026 University of Southern Mindanao — Pharmacy Store. All rights reserved.

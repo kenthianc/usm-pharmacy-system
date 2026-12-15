@@ -13,6 +13,15 @@ class Admission extends Model
 {
     use HasFactory;
 
+    public const ISOLATION_STATUS = 'Infectious Respiratory Case (Isolation Required)';
+
+    public static function requiresIsolation(?string $respiratoryStatus): bool
+    {
+        $status = strtolower(trim($respiratoryStatus ?? ''));
+
+        return str_contains($status, 'respiratory') && ! str_contains($status, 'non-respiratory');
+    }
+
     /**
      * @var list<string>
      */
@@ -20,6 +29,7 @@ class Admission extends Model
         'patient_id',
         'bed_id',
         'admitted_by',
+        'attending_physician',
         'patient_classification',
         'respiratory_status',
         'chief_complaint',

@@ -134,6 +134,7 @@ Route::middleware(['auth', 'role:admission'])->prefix('admission')->name('admiss
 
 // Nurse Station Module (nurse, admin)
 Route::middleware(['auth', 'role:nurse'])->prefix('nurse')->name('nurse.')->group(function () {
+    Route::get('/beds', [AdmissionController::class, 'beds'])->name('beds');
     Route::get('/dashboard', [NurseStationController::class, 'dashboard'])->name('dashboard');
     Route::get('/endorsements', [NurseStationController::class, 'endorsements'])->name('endorsements');
     Route::post('/endorsements/{endorsement}/acknowledge', [NurseStationController::class, 'acknowledgeEndorsement'])->name('endorsements.acknowledge');

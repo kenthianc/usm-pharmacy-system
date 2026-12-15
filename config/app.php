@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'USM Hospital Pharmacy System'),
+    'name' => env('APP_NAME', 'USM Hospital Management System'),
 
     /*
     |--------------------------------------------------------------------------

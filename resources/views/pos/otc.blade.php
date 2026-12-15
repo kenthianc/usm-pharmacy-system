@@ -70,6 +70,10 @@
                             <option value="cash">Cash</option>
                             <option value="card">Card</option>
                         </select>
+                        <label for="cash_tendered" class="mt-3 block text-sm font-medium text-gray-700">Cash tendered</label>
+                        <input id="cash_tendered" name="cash_tendered" type="number" step="0.01" min="0"
+                               value="{{ old('cash_tendered') }}" class="mt-1 rounded-md border-gray-300">
+                        <x-input-error :messages="$errors->get('cash_tendered')" class="mt-2" />
                         <x-input-error :messages="$errors->get('payment_method')" class="mt-2" />
                         <x-input-error :messages="$errors->get('items')" class="mt-2" />
                         @if (session('error'))

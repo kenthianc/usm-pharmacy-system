@@ -209,8 +209,7 @@
                         <tbody class="divide-y divide-slate-100">
                             @forelse($disposedMovements as $mv)
                                 @php
-                                    $price = (float) ($mv->medicine?->purchase_price ?? ($mv->medicine?->unit_price * 0.7));
-                                    $loss = abs($mv->quantity) * $price;
+                                    $loss = $mv->disposal_loss;
                                 @endphp
                                 <tr class="hover:bg-slate-50/70">
                                     <td class="py-3 px-4 whitespace-nowrap font-medium text-slate-800">

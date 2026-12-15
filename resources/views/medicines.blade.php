@@ -1052,14 +1052,16 @@
                     'Consumables' => ['icon' => '<line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>'],
                     'Supplements' => ['icon' => '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>'],
                 ];
-                $inStockMeds = $medicines->where('available_stock', '>', 0);
+                foreach ($medicines->pluck('category')->filter()->unique() as $categoryName) {
+                    $categoriesMeta[$categoryName] ??= $categoriesMeta['Oral Medications'];
+                }
             @endphp
 
             @foreach ($categoriesMeta as $catName => $meta)
                 @php
                     $count = $catName === 'All' 
-                        ? $inStockMeds->count() 
-                        : $inStockMeds->where('category', $catName)->count();
+                        ? $medicines->count() 
+                        : $medicines->where('category', $catName)->count();
                 @endphp
                 <li>
                     <button
@@ -1114,7 +1116,7 @@
         {{-- TOP RESULTS HEADER --}}
         <div class="results-header">
             <p class="results-text" id="resultsLabel">
-                Showing <strong id="resCount">{{ $inStockMeds->count() }}</strong> <span id="resContext">products</span>
+                Showing <strong id="resCount">{{ $medicines->count() }}</strong> <span id="resContext">products</span>
             </p>
             <button type="button" id="btnResetFilters" class="btn-reset-filters" onclick="resetFilters()">
                 <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -1144,8 +1146,6 @@
                     $badge = $med['badge'] ?? null;
                     $brand = $med['brand'] ?? 'USM Health';
                     $category = $med['category'] ?? 'General';
-                    $rating = (float) ($med['rating'] ?? 4.8);
-                    $sold = $med['sold'] ?? 100;
                     $unit = $med['unit'] ?? 'pc';
                     $unitPrice = (float) ($med['unit_price'] ?? 0);
                     $origPrice = isset($med['original_price']) ? (float) $med['original_price'] : null;
@@ -1162,7 +1162,10 @@
                     data-generic-display="{{ $med['generic_name'] ?? '' }}"
                     data-category="{{ $category }}"
                     data-stock="{{ $stock }}"
+                    data-reorder-level="{{ $med['reorder_level'] }}"
                     data-price="{{ $unitPrice }}"
+                    data-student-price="{{ $med['student_price'] ?? $unitPrice }}"
+                    data-senior-price="{{ $med['senior_price'] ?? $unitPrice }}"
                     data-unit="{{ $unit }}"
                     data-desc="{{ $med['description'] ?? '' }}"
                     data-rx="{{ $rx ? '1' : '0' }}"
@@ -1198,12 +1201,8 @@
                         <h4 class="card-title">{{ $med['name'] }}</h4>
 
                         <div class="rating-row">
-                            @for ($s = 1; $s <= 5; $s++)
-                                <svg class="rating-star {{ $s <= round($rating) ? 'filled' : '' }}" viewBox="0 0 24 24">
-                                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-                                </svg>
-                            @endfor
-                            <span class="sold-count">({{ $sold }})</span>
+                            <span>{{ $stock === 0 ? 'Out of Stock' : ($stock <= $med['reorder_level'] ? 'Low Stock' : 'In Stock') }}</span>
+                            <span class="sold-count">({{ $stock }})</span>
                         </div>
 
                         <div class="card-footer">
@@ -1388,13 +1387,10 @@
             const generic = card.dataset.generic || '';
             const brand = card.dataset.brand || '';
             const category = card.dataset.category || '';
-            const stock = parseInt(card.dataset.stock, 10) || 0;
 
             const matchesCategory = activeCategory === 'All' || category === activeCategory;
             const matchesSearch = !q || name.includes(q) || generic.includes(q) || brand.includes(q) || category.toLowerCase().includes(q);
-            const matchesStock = searchQuery.trim() ? true : stock > 0;
-
-            const isVisible = matchesCategory && matchesSearch && matchesStock;
+            const isVisible = matchesCategory && matchesSearch;
             card.style.display = isVisible ? 'flex' : 'none';
 
             if (isVisible) {
@@ -1453,14 +1449,15 @@
         modalStandardPrice.textContent = `₱${price.toFixed(2)}`;
         modalUnitSub.textContent = `per ${unit}`;
 
-        const studentDiscountPrice = Math.max(0, price * 0.90);
-        const seniorDiscountPrice = Math.max(0, price * 0.80);
+        const studentDiscountPrice = Number(card.dataset.studentPrice || price);
+        const seniorDiscountPrice = Number(card.dataset.seniorPrice || price);
         modalStudentPrice.textContent = `₱${studentDiscountPrice.toFixed(2)}`;
         modalSeniorPrice.textContent = `₱${seniorDiscountPrice.toFixed(2)}`;
 
         if (stock > 0) {
             modalStockBadge.className = 'modal-stock-badge in-stock';
-            modalStockText.textContent = `In Stock (${stock} ${unit}${stock > 1 ? 's' : ''} available)`;
+            const tier = stock <= Number(card.dataset.reorderLevel) ? 'Low Stock' : 'In Stock';
+            modalStockText.textContent = tier + ' (' + stock + ' ' + unit + ' available)';
         } else {
             modalStockBadge.className = 'modal-stock-badge out-of-stock';
             modalStockText.textContent = 'Out of Stock (Awaiting Next Batch Delivery)';

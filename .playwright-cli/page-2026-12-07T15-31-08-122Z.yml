@@ -1,0 +1,305 @@
+- generic [ref=f3e2]:
+  - complementary [ref=f3e3]:
+    - generic [ref=f3e4]:
+      - link "USM Hospital logo USM Hospital Admission Staff" [ref=f3e5] [cursor=pointer]:
+        - /url: http://127.0.0.1:8000/admission
+        - img "USM Hospital logo" [ref=f3e6]
+        - generic [ref=f3e7]:
+          - generic [ref=f3e8]: USM Hospital
+          - generic [ref=f3e9]: Admission Staff
+      - button [ref=f3e11] [cursor=pointer]
+    - navigation [ref=f3e14]:
+      - generic [ref=f3e15]: Clinical Intake & Wards
+      - link "Admission Dashboard" [ref=f3e16] [cursor=pointer]:
+        - /url: http://127.0.0.1:8000/admission
+      - link "Ward & Bed Board 20 Free" [ref=f3e20] [cursor=pointer]:
+        - /url: http://127.0.0.1:8000/admission/beds
+        - generic [ref=f3e21]: Ward & Bed Board
+        - generic [ref=f3e25]: 20 Free
+      - link "Patient Registry" [ref=f3e26] [cursor=pointer]:
+        - /url: http://127.0.0.1:8000/admission/patients
+    - generic [ref=f3e31]:
+      - generic [ref=f3e32]:
+        - generic [ref=f3e33]: D
+        - generic [ref=f3e34]:
+          - paragraph [ref=f3e35]: Demo Admission Officer
+          - paragraph [ref=f3e36]: Admission Officer
+      - button "Sign Out" [ref=f3e38] [cursor=pointer]
+  - generic [ref=f3e41]:
+    - banner [ref=f3e42]:
+      - generic [ref=f3e43]:
+        - button [ref=f3e44] [cursor=pointer]
+        - heading "Admission Command Center & Inpatient Telemetry" [level=1] [ref=f3e48]
+    - main [ref=f3e49]:
+      - generic [ref=f3e50]:
+        - generic [ref=f3e51]:
+          - generic [ref=f3e52]:
+            - generic [ref=f3e57]:
+              - generic [ref=f3e58]:
+                - heading "Admission Command Center" [level=1] [ref=f3e59]
+                - generic [ref=f3e60]: Clinical Intake Live
+              - paragraph [ref=f3e62]: Real-time bed telemetry, emergency triage allotment, and floor nurse endorsements.
+            - generic [ref=f3e63]:
+              - link "Patient Registry & Intake" [ref=f3e64] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/admission/patients
+              - link "Ward & Bed Board (20 Free)" [ref=f3e68] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/admission/beds
+          - generic [ref=f3e72]:
+            - generic [ref=f3e73]:
+              - generic [ref=f3e74]: "11"
+              - generic [ref=f3e75]:
+                - generic [ref=f3e76]: Active Inpatients
+                - generic [ref=f3e77]: Currently Admitted
+            - generic [ref=f3e78]:
+              - generic [ref=f3e79]: "20"
+              - generic [ref=f3e80]:
+                - generic [ref=f3e81]: Available Beds
+                - generic [ref=f3e82]: Ready for Allotment (30 total)
+            - generic [ref=f3e83]:
+              - generic [ref=f3e84]: 30%
+              - generic [ref=f3e85]:
+                - generic [ref=f3e86]: Bed Occupancy
+                - generic [ref=f3e87]: 9 Occupied • 1 Maint.
+            - generic [ref=f3e88]:
+              - generic [ref=f3e89]: "4"
+              - generic [ref=f3e90]:
+                - generic [ref=f3e91]: Pending Endorsements
+                - generic [ref=f3e92]: Awaiting Nurse Reception
+        - generic [ref=f3e93]:
+          - generic [ref=f3e94]:
+            - generic [ref=f3e95]:
+              - generic [ref=f3e96]:
+                - heading "Live Ward Capacity" [level=3] [ref=f3e99]
+                - link "Bed Board →" [ref=f3e100] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8000/admission/beds
+              - generic [ref=f3e101]:
+                - generic [ref=f3e102]:
+                  - generic [ref=f3e103]:
+                    - generic [ref=f3e104]:
+                      - heading "Emergency & Trauma Complex" [level=4] [ref=f3e105]
+                      - paragraph [ref=f3e106]: Station 1 - Emergency & Triage
+                    - generic [ref=f3e107]: 3 Free
+                  - generic [ref=f3e109]:
+                    - generic [ref=f3e110]: 2/6 Beds
+                    - generic [ref=f3e111]: 33% Full
+                - generic [ref=f3e114]:
+                  - generic [ref=f3e115]:
+                    - generic [ref=f3e116]:
+                      - heading "Male Medical-Surgical Ward" [level=4] [ref=f3e117]
+                      - paragraph [ref=f3e118]: Station 2 - Central Inpatient Wing
+                    - generic [ref=f3e119]: 4 Free
+                  - generic [ref=f3e121]:
+                    - generic [ref=f3e122]: 2/6 Beds
+                    - generic [ref=f3e123]: 33% Full
+                - generic [ref=f3e126]:
+                  - generic [ref=f3e127]:
+                    - generic [ref=f3e128]:
+                      - heading "Female Medical-Surgical Ward" [level=4] [ref=f3e129]
+                      - paragraph [ref=f3e130]: Station 2 - Central Inpatient Wing
+                    - generic [ref=f3e131]: 4 Free
+                  - generic [ref=f3e133]:
+                    - generic [ref=f3e134]: 2/6 Beds
+                    - generic [ref=f3e135]: 33% Full
+                - generic [ref=f3e138]:
+                  - generic [ref=f3e139]:
+                    - generic [ref=f3e140]:
+                      - heading "Pediatric & University Care Ward" [level=4] [ref=f3e141]
+                      - paragraph [ref=f3e142]: Station 3 - Pediatric & OB Wing
+                    - generic [ref=f3e143]: 3 Free
+                  - generic [ref=f3e145]:
+                    - generic [ref=f3e146]: 1/4 Beds
+                    - generic [ref=f3e147]: 25% Full
+                - generic [ref=f3e150]:
+                  - generic [ref=f3e151]:
+                    - generic [ref=f3e152]:
+                      - heading "Maternity & OB-GYN Pavilion" [level=4] [ref=f3e153]
+                      - paragraph [ref=f3e154]: Station 3 - Pediatric & OB Wing
+                    - generic [ref=f3e155]: 3 Free
+                  - generic [ref=f3e157]:
+                    - generic [ref=f3e158]: 1/4 Beds
+                    - generic [ref=f3e159]: 25% Full
+                - generic [ref=f3e162]:
+                  - generic [ref=f3e163]:
+                    - generic [ref=f3e164]:
+                      - heading "Respiratory & Isolation Unit" [level=4] [ref=f3e165]
+                      - paragraph [ref=f3e166]: Station 4 - Isolation Unit
+                    - generic [ref=f3e167]: 3 Free
+                  - generic [ref=f3e169]:
+                    - generic [ref=f3e170]: 1/4 Beds
+                    - generic [ref=f3e171]: 25% Full
+            - generic [ref=f3e174]:
+              - generic [ref=f3e175]:
+                - text: "Total Clinical Beds:"
+                - strong [ref=f3e176]: "30"
+              - generic [ref=f3e177]: 20 Available
+          - generic [ref=f3e178]:
+            - generic [ref=f3e179]:
+              - generic [ref=f3e180]:
+                - heading "Current Inpatients Roster & Endorsement Status" [level=3] [ref=f3e182]
+                - generic [ref=f3e183]: 11 Admitted
+              - link "+ New Admission →" [ref=f3e184] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/admission/patients
+            - table [ref=f3e186]:
+              - rowgroup [ref=f3e187]:
+                - row [ref=f3e188]:
+                  - columnheader "Patient" [ref=f3e189]
+                  - columnheader "Ward & Bed" [ref=f3e190]
+                  - columnheader "Classification" [ref=f3e191]
+                  - columnheader "Respiratory & Vitals" [ref=f3e192]
+                  - columnheader "Floor Endorsement" [ref=f3e193]
+                  - columnheader "Action" [ref=f3e194]
+              - rowgroup [ref=f3e195]:
+                - row [ref=f3e196]:
+                  - cell "Juan Dela Cruz USM-2024-00142 • student" [ref=f3e197]:
+                    - generic [ref=f3e198]: Juan Dela Cruz
+                    - generic [ref=f3e199]: USM-2024-00142 • student
+                  - cell "Emergency & Trauma Complex (ER-Bay 1 - Bed 01)" [ref=f3e200]
+                  - cell "Emergency 19 hours ago" [ref=f3e202]:
+                    - text: Emergency
+                    - generic [ref=f3e203]: 19 hours ago
+                  - 'cell "BP: 130/85 | T: 37.4°C | HR: 104 bpm | RR: 26/min | SpO2: 93% Nasal Cannula (3 LPM)" [ref=f3e204]':
+                    - generic [ref=f3e205]: "BP: 130/85 | T: 37.4°C | HR: 104 bpm | RR: 26/min | SpO2: 93%"
+                    - generic [ref=f3e206]: Nasal Cannula (3 LPM)
+                  - 'cell "Pending: Station 1 - Emergency & Triage" [ref=f3e207]'
+                  - cell [ref=f3e210]:
+                    - button "Discharge" [ref=f3e212] [cursor=pointer]
+                - row [ref=f3e213]:
+                  - cell "Clarissa Mae Soriano MAT-2026-0088 • resident" [ref=f3e214]:
+                    - generic [ref=f3e215]: Clarissa Mae Soriano
+                    - generic [ref=f3e216]: MAT-2026-0088 • resident
+                  - cell "Maternity & OB-GYN Pavilion (OB-Room 1 - Bed 01)" [ref=f3e217]
+                  - cell "Inpatient 20 hours ago" [ref=f3e219]:
+                    - text: Inpatient
+                    - generic [ref=f3e220]: 20 hours ago
+                  - 'cell "BP: 120/75 | T: 36.8°C | HR: 84 bpm | RR: 18/min | SpO2: 99% Room Air" [ref=f3e221]':
+                    - generic [ref=f3e222]: "BP: 120/75 | T: 36.8°C | HR: 84 bpm | RR: 18/min | SpO2: 99%"
+                    - generic [ref=f3e223]: Room Air
+                  - 'cell "Received: Nurse User" [ref=f3e224]'
+                  - cell [ref=f3e228]:
+                    - button "Discharge" [ref=f3e230] [cursor=pointer]
+                - row [ref=f3e231]:
+                  - cell "Carlo Bautista USM-2025-01055 • student" [ref=f3e232]:
+                    - generic [ref=f3e233]: Carlo Bautista
+                    - generic [ref=f3e234]: USM-2025-01055 • student
+                  - cell "Emergency & Trauma Complex (ER-Bay 2 - Bed 04)" [ref=f3e235]
+                  - cell "Emergency 21 hours ago" [ref=f3e237]:
+                    - text: Emergency
+                    - generic [ref=f3e238]: 21 hours ago
+                  - 'cell "BP: 115/75 | T: 36.8°C | HR: 78 bpm | RR: 18/min | SpO2: 99% Room Air" [ref=f3e239]':
+                    - generic [ref=f3e240]: "BP: 115/75 | T: 36.8°C | HR: 78 bpm | RR: 18/min | SpO2: 99%"
+                    - generic [ref=f3e241]: Room Air
+                  - 'cell "Received: Nurse User" [ref=f3e242]'
+                  - cell [ref=f3e246]:
+                    - button "Discharge" [ref=f3e248] [cursor=pointer]
+                - row [ref=f3e249]:
+                  - cell "Baby Lucas Santos PED-2026-0045 • resident" [ref=f3e250]:
+                    - generic [ref=f3e251]: Baby Lucas Santos
+                    - generic [ref=f3e252]: PED-2026-0045 • resident
+                  - cell "Pediatric & University Care Ward (Pedia-A - Bed 01)" [ref=f3e253]
+                  - cell "Inpatient 1 day ago" [ref=f3e255]:
+                    - text: Inpatient
+                    - generic [ref=f3e256]: 1 day ago
+                  - 'cell "BP: 90/60 | T: 38.1°C | HR: 110 bpm | RR: 24/min | SpO2: 98% Room Air" [ref=f3e257]':
+                    - generic [ref=f3e258]: "BP: 90/60 | T: 38.1°C | HR: 110 bpm | RR: 24/min | SpO2: 98%"
+                    - generic [ref=f3e259]: Room Air
+                  - 'cell "Received: Nurse User" [ref=f3e260]'
+                  - cell [ref=f3e264]:
+                    - button "Discharge" [ref=f3e266] [cursor=pointer]
+                - row [ref=f3e267]:
+                  - cell "Maria Santos RES-2023-0089 • resident" [ref=f3e268]:
+                    - generic [ref=f3e269]: Maria Santos
+                    - generic [ref=f3e270]: RES-2023-0089 • resident
+                  - cell "Female Medical-Surgical Ward (Room 201 - Bed A)" [ref=f3e271]
+                  - cell "Observation 1 day ago" [ref=f3e273]:
+                    - text: Observation
+                    - generic [ref=f3e274]: 1 day ago
+                  - 'cell "BP: 110/70 | T: 37.1°C | HR: 80 bpm | RR: 18/min | SpO2: 99% Room Air" [ref=f3e275]':
+                    - generic [ref=f3e276]: "BP: 110/70 | T: 37.1°C | HR: 80 bpm | RR: 18/min | SpO2: 99%"
+                    - generic [ref=f3e277]: Room Air
+                  - 'cell "Received: Nurse User" [ref=f3e278]'
+                  - cell [ref=f3e282]:
+                    - button "Discharge" [ref=f3e284] [cursor=pointer]
+                - row [ref=f3e285]:
+                  - cell "Eduardo Mendoza USM-2026-07777 • student" [ref=f3e286]:
+                    - generic [ref=f3e287]: Eduardo Mendoza
+                    - generic [ref=f3e288]: USM-2026-07777 • student
+                  - cell "Male Medical-Surgical Ward (Room 101 - Bed A)" [ref=f3e289]
+                  - cell "Inpatient 1 day ago" [ref=f3e291]:
+                    - text: Inpatient
+                    - generic [ref=f3e292]: 1 day ago
+                  - 'cell "BP: 120/80 | T: 38.6°C | HR: 88 bpm | RR: 20/min | SpO2: 97% Room Air" [ref=f3e293]':
+                    - generic [ref=f3e294]: "BP: 120/80 | T: 38.6°C | HR: 88 bpm | RR: 20/min | SpO2: 97%"
+                    - generic [ref=f3e295]: Room Air
+                  - 'cell "Received: Nurse User" [ref=f3e296]'
+                  - cell [ref=f3e300]:
+                    - button "Discharge" [ref=f3e302] [cursor=pointer]
+                - row [ref=f3e303]:
+                  - cell "Princess Althea Dimaculangan USM-2024-03211 • student" [ref=f3e304]:
+                    - generic [ref=f3e305]: Princess Althea Dimaculangan
+                    - generic [ref=f3e306]: USM-2024-03211 • student
+                  - cell "Respiratory & Isolation Unit (ISO-Neg 1 - Bed 01)" [ref=f3e307]
+                  - cell "Inpatient 1 day ago" [ref=f3e309]:
+                    - text: Inpatient
+                    - generic [ref=f3e310]: 1 day ago
+                  - 'cell "BP: 105/68 | T: 38.7°C | HR: 96 bpm | RR: 24/min | SpO2: 94% High-Flow Mask (6 LPM)" [ref=f3e311]':
+                    - generic [ref=f3e312]: "BP: 105/68 | T: 38.7°C | HR: 96 bpm | RR: 24/min | SpO2: 94%"
+                    - generic [ref=f3e313]: High-Flow Mask (6 LPM)
+                  - 'cell "Received: Nurse User" [ref=f3e314]'
+                  - cell [ref=f3e318]:
+                    - button "Discharge" [ref=f3e320] [cursor=pointer]
+                - row [ref=f3e321]:
+                  - cell "Juan Dela Cruz PT-00008 • student" [ref=f3e322]:
+                    - generic [ref=f3e323]: Juan Dela Cruz
+                    - generic [ref=f3e324]: PT-00008 • student
+                  - cell "Male Medical-Surgical Ward (Room 101 - Bed A)" [ref=f3e325]
+                  - cell "Inpatient 1 day ago" [ref=f3e327]:
+                    - text: Inpatient
+                    - generic [ref=f3e328]: 1 day ago
+                  - 'cell "BP: 118/76 | T: 38.8°C | HR: 92 bpm | RR: 22/min | SpO2: 96% Room Air" [ref=f3e329]':
+                    - generic [ref=f3e330]: "BP: 118/76 | T: 38.8°C | HR: 92 bpm | RR: 22/min | SpO2: 96%"
+                    - generic [ref=f3e331]: Room Air
+                  - 'cell "Received: Nurse User" [ref=f3e332]'
+                  - cell [ref=f3e336]:
+                    - button "Discharge" [ref=f3e338] [cursor=pointer]
+                - row [ref=f3e339]:
+                  - cell "Patient 001 PT-00005 • student" [ref=f3e340]:
+                    - generic [ref=f3e341]: Patient 001
+                    - generic [ref=f3e342]: PT-00005 • student
+                  - cell "Emergency & Trauma Complex (ER-Bay 1 - Bed 01)" [ref=f3e343]
+                  - cell "Emergency 1 day ago" [ref=f3e345]:
+                    - text: Emergency
+                    - generic [ref=f3e346]: 1 day ago
+                  - 'cell "BP: 130/85 | T: 37.4°C | HR: 104 bpm | RR: 26/min | SpO2: 93% Nasal Cannula (3 LPM)" [ref=f3e347]':
+                    - generic [ref=f3e348]: "BP: 130/85 | T: 37.4°C | HR: 104 bpm | RR: 26/min | SpO2: 93%"
+                    - generic [ref=f3e349]: Nasal Cannula (3 LPM)
+                  - 'cell "Pending: Station 1 - Emergency & Triage" [ref=f3e350]'
+                  - cell [ref=f3e353]:
+                    - button "Discharge" [ref=f3e355] [cursor=pointer]
+                - row [ref=f3e356]:
+                  - cell "Engr. Noel Dizon EMP-2015-0112 • employee" [ref=f3e357]:
+                    - generic [ref=f3e358]: Engr. Noel Dizon
+                    - generic [ref=f3e359]: EMP-2015-0112 • employee
+                  - cell "Male Medical-Surgical Ward (Room 102 - Bed A)" [ref=f3e360]
+                  - cell "Inpatient 1 day ago" [ref=f3e362]:
+                    - text: Inpatient
+                    - generic [ref=f3e363]: 1 day ago
+                  - 'cell "BP: 125/82 | T: 36.9°C | HR: 74 bpm | RR: 16/min | SpO2: 98% Room Air" [ref=f3e364]':
+                    - generic [ref=f3e365]: "BP: 125/82 | T: 36.9°C | HR: 74 bpm | RR: 16/min | SpO2: 98%"
+                    - generic [ref=f3e366]: Room Air
+                  - 'cell "Received: Nurse User" [ref=f3e367]'
+                  - cell [ref=f3e371]:
+                    - button "Discharge" [ref=f3e373] [cursor=pointer]
+                - row [ref=f3e374]:
+                  - cell "Prof. Corazon Aquino-Reyes EMP-2018-0034 • employee" [ref=f3e375]:
+                    - generic [ref=f3e376]: Prof. Corazon Aquino-Reyes
+                    - generic [ref=f3e377]: EMP-2018-0034 • employee
+                  - cell "Female Medical-Surgical Ward (Room 202 - Bed A)" [ref=f3e378]
+                  - cell "Inpatient 2 days ago" [ref=f3e380]:
+                    - text: Inpatient
+                    - generic [ref=f3e381]: 2 days ago
+                  - 'cell "BP: 135/88 | T: 38.4°C | HR: 84 bpm | RR: 18/min | SpO2: 98% Room Air" [ref=f3e382]':
+                    - generic [ref=f3e383]: "BP: 135/88 | T: 38.4°C | HR: 84 bpm | RR: 18/min | SpO2: 98%"
+                    - generic [ref=f3e384]: Room Air
+                  - 'cell "Received: Nurse User" [ref=f3e385]'
+                  - cell [ref=f3e389]:
+                    - button "Discharge" [ref=f3e391] [cursor=pointer]

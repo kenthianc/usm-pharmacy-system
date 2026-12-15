@@ -246,6 +246,15 @@
                     <span x-show="sidebarOpen" class="truncate">Admitted Inpatients</span>
                 </a>
 
+                <a href="{{ route('nurse.beds') }}"
+                   class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-bold {{ request()->routeIs('nurse.beds') ? 'bg-amber-500 text-[#064e2b]' : 'text-emerald-100/90 hover:bg-white/10' }}"
+                   title="Ward and Bed Availability">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 18V7m18 11v-5a2 2 0 00-2-2h-8v5M3 16h18M7 11h1" />
+                    </svg>
+                    <span x-show="sidebarOpen" class="truncate">Ward and Bed Availability</span>
+                </a>
+
                 @php
                     $isPrescriptions = (request()->routeIs('prescriptions.index')
                         || request()->routeIs('prescriptions.create')

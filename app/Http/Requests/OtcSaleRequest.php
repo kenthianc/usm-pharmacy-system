@@ -24,6 +24,7 @@ class OtcSaleRequest extends FormRequest
     {
         return [
             'payment_method' => ['required', 'string', 'in:cash,card,insurance'],
+            'cash_tendered' => ['exclude_unless:payment_method,cash', 'nullable', 'numeric', 'min:0', 'max:9999999999.99', 'decimal:0,2'],
             'discount_type' => ['nullable', 'string', 'in:regular,senior,pwd,student'],
             'discount_id_number' => ['nullable', 'string', 'max:50', 'required_if:discount_type,senior,pwd'],
             'items' => ['required', 'array', 'min:1'],

@@ -1,0 +1,1097 @@
+{
+  "01": [
+    {
+      "check": "01.documented_login",
+      "matched": false,
+      "actual": {
+        "account_exists": false,
+        "landed": "/login",
+        "clear_error": true
+      }
+    },
+    {
+      "check": "01.alternate_login",
+      "matched": true,
+      "actual": {
+        "landed": "/admission",
+        "http": 200,
+        "audit_actions": [
+          {
+            "action": "user_login"
+          },
+          {
+            "action": "ENDORSE_PATIENT"
+          },
+          {
+            "action": "ASSIGN_BED"
+          }
+        ]
+      }
+    },
+    {
+      "check": "01.wrong_password",
+      "matched": true,
+      "actual": {
+        "http": 200,
+        "landed": "/login",
+        "clear_notice": true
+      }
+    }
+  ],
+  "07": [
+    {
+      "check": "07.documented_login",
+      "matched": false,
+      "actual": {
+        "account_exists": false,
+        "landed": "/login",
+        "clear_error": true
+      }
+    },
+    {
+      "check": "07.alternate_login",
+      "matched": true,
+      "actual": {
+        "landed": "/nurse/dashboard",
+        "http": 200,
+        "audit_actions": [
+          {
+            "action": "user_login"
+          },
+          {
+            "action": "ROUTE_PRESCRIPTION"
+          },
+          {
+            "action": "ACKNOWLEDGE_ENDORSEMENT"
+          }
+        ]
+      }
+    },
+    {
+      "check": "07.restricted__admin_users",
+      "matched": true,
+      "actual": 403
+    },
+    {
+      "check": "07.restricted__inventory",
+      "matched": true,
+      "actual": 403
+    }
+  ],
+  "16": [
+    {
+      "check": "16.documented_login",
+      "matched": false,
+      "actual": {
+        "account_exists": false,
+        "landed": "/login",
+        "clear_error": true
+      }
+    },
+    {
+      "check": "16.alternate_login",
+      "matched": true,
+      "actual": {
+        "landed": "/pos",
+        "http": 200,
+        "audit_actions": [
+          {
+            "action": "user_login"
+          },
+          {
+            "action": "OTC_SALE"
+          },
+          {
+            "action": "DISPENSE_INPATIENT_PRESCRIPTION"
+          }
+        ]
+      }
+    }
+  ],
+  "21": [
+    {
+      "check": "21.documented_login",
+      "matched": false,
+      "actual": {
+        "account_exists": false,
+        "landed": "/login",
+        "clear_error": true
+      }
+    },
+    {
+      "check": "21.alternate_login",
+      "matched": true,
+      "actual": {
+        "landed": "/inventory",
+        "http": 200,
+        "audit_actions": [
+          {
+            "action": "user_login"
+          },
+          {
+            "action": "RECALCULATE_RISK_ENGINE"
+          },
+          {
+            "action": "RESTOCK_REQUEST_CREATED"
+          }
+        ]
+      }
+    }
+  ],
+  "28": [
+    {
+      "check": "28.documented_login",
+      "matched": false,
+      "actual": {
+        "account_exists": false,
+        "landed": "/login",
+        "clear_error": true
+      }
+    },
+    {
+      "check": "28.alternate_login",
+      "matched": true,
+      "actual": {
+        "landed": "/admin",
+        "http": 200,
+        "audit_actions": [
+          {
+            "action": "user_login"
+          },
+          {
+            "action": "LOGIN"
+          }
+        ]
+      }
+    }
+  ],
+  "02": [
+    {
+      "check": "02.restricted__admin_users",
+      "matched": true,
+      "actual": 403
+    },
+    {
+      "check": "02.restricted__inventory",
+      "matched": true,
+      "actual": 403
+    }
+  ],
+  "26": [
+    {
+      "check": "26.recalculate",
+      "matched": true,
+      "actual": {
+        "result": {
+          "success": true,
+          "message": "Dual-Risk Engine metrics recalculated successfully.",
+          "results": {
+            "medicines_processed": 9,
+            "batches_processed": 13,
+            "high_stockout_count": 2,
+            "high_expiry_count": 4
+          }
+        },
+        "html_rendered": true
+      }
+    },
+    {
+      "check": "26.paper_AZI-500-TAB",
+      "matched": true,
+      "actual": {
+        "stock": 0,
+        "CR_paper": 1.6666666666666667,
+        "CR_actual": 1.6667,
+        "lead_days": 7,
+        "DOH_paper": 0.0,
+        "ROP_paper_population_sd": 30.26772846431682,
+        "static_reorder_level": 20,
+        "paper_stockout_tier": "high",
+        "actual_stockout_tier": "high",
+        "actual_stockout_score": 100
+      }
+    },
+    {
+      "check": "26.paper_AMX-500-CAP",
+      "matched": true,
+      "actual": {
+        "stock": 8,
+        "CR_paper": 9.733333333333333,
+        "CR_actual": 9.7333,
+        "lead_days": 7,
+        "DOH_paper": 0.8219178082191781,
+        "ROP_paper_population_sd": 176.46395596608664,
+        "static_reorder_level": 30,
+        "paper_stockout_tier": "high",
+        "actual_stockout_tier": "high",
+        "actual_stockout_score": 91.85
+      }
+    },
+    {
+      "check": "26.paper_MEF-500-CAP",
+      "matched": false,
+      "actual": {
+        "stock": 35,
+        "CR_paper": 7.166666666666667,
+        "CR_actual": 7.1667,
+        "lead_days": 7,
+        "DOH_paper": 4.883720930232558,
+        "ROP_paper_population_sd": 129.95752688887507,
+        "static_reorder_level": 30,
+        "paper_stockout_tier": "high",
+        "actual_stockout_tier": "moderate",
+        "actual_stockout_score": 56.34
+      }
+    },
+    {
+      "check": "26.paper_AMX-CLV-625",
+      "matched": true,
+      "actual": {
+        "stock": 150,
+        "CR_paper": 1.6666666666666667,
+        "CR_actual": 1.6667,
+        "lead_days": 7,
+        "DOH_paper": 90.0,
+        "ROP_paper_population_sd": 30.26772846431682,
+        "static_reorder_level": 30,
+        "paper_stockout_tier": "low",
+        "actual_stockout_tier": "low",
+        "actual_stockout_score": 0
+      }
+    }
+  ],
+  "05": [
+    {
+      "check": "05.all",
+      "matched": true,
+      "actual": {
+        "Available": true,
+        "Occupied": true,
+        "Maintenance": true,
+        "Bed 06": true,
+        "Juan Dela Cruz": true,
+        "Physician": false,
+        "Nasal Cannula": false
+      }
+    },
+    {
+      "check": "05.maintenance",
+      "matched": true,
+      "actual": {
+        "Available": true,
+        "Occupied": true,
+        "Maintenance": true,
+        "Bed 06": true,
+        "Juan Dela Cruz": false,
+        "Physician": false,
+        "Nasal Cannula": false
+      }
+    },
+    {
+      "check": "05.emergency",
+      "matched": true,
+      "actual": {
+        "Available": true,
+        "Occupied": true,
+        "Maintenance": true,
+        "Bed 06": true,
+        "Juan Dela Cruz": true,
+        "Physician": false,
+        "Nasal Cannula": false
+      }
+    }
+  ],
+  "08": [
+    {
+      "check": "08._nurse_dashboard",
+      "matched": true,
+      "actual": {
+        "status": 200,
+        "labels": {
+          "Available": true,
+          "Occupied": false,
+          "Maintenance": false,
+          "Juan Dela Cruz": true,
+          "Physician": false,
+          "Nasal Cannula": true
+        }
+      }
+    },
+    {
+      "check": "08._nurse_inpatients",
+      "matched": true,
+      "actual": {
+        "status": 200,
+        "labels": {
+          "Available": true,
+          "Occupied": false,
+          "Maintenance": false,
+          "Juan Dela Cruz": true,
+          "Physician": false,
+          "Nasal Cannula": true
+        }
+      }
+    },
+    {
+      "check": "08._admission_beds",
+      "matched": false,
+      "actual": {
+        "status": 403,
+        "labels": {
+          "Available": false,
+          "Occupied": false,
+          "Maintenance": false,
+          "Juan Dela Cruz": false,
+          "Physician": false,
+          "Nasal Cannula": false
+        }
+      }
+    }
+  ],
+  "03": [
+    {
+      "check": "03.required",
+      "matched": true,
+      "actual": {
+        "message": "The name field is required. (and 2 more errors)",
+        "errors": {
+          "name": [
+            "The name field is required."
+          ],
+          "patient_type": [
+            "The patient type field is required."
+          ],
+          "id_number": [
+            "The id number field is required."
+          ]
+        }
+      }
+    },
+    {
+      "check": "03.generated_patient_id",
+      "matched": false,
+      "actual": {
+        "message": "The id number field is required.",
+        "errors": {
+          "id_number": [
+            "The id number field is required."
+          ]
+        }
+      }
+    },
+    {
+      "check": "03.duplicate",
+      "matched": true,
+      "actual": {
+        "message": "The id number has already been taken.",
+        "errors": {
+          "id_number": [
+            "The id number has already been taken."
+          ]
+        }
+      }
+    },
+    {
+      "check": "03.already_admitted",
+      "matched": false,
+      "actual": "/admission/admit/2"
+    },
+    {
+      "check": "03.classification_student",
+      "matched": true,
+      "actual": {
+        "code": "QA-STUDENT",
+        "saved_classification": "student"
+      }
+    },
+    {
+      "check": "03.classification_employee",
+      "matched": true,
+      "actual": {
+        "code": "QA-EMPLOYEE",
+        "saved_classification": "employee"
+      }
+    },
+    {
+      "check": "03.classification_resident",
+      "matched": true,
+      "actual": {
+        "code": "QA-RESIDENT",
+        "saved_classification": "resident"
+      }
+    }
+  ],
+  "04": [
+    {
+      "check": "04.intake_options",
+      "matched": true,
+      "actual": {
+        "Non-Respiratory": true,
+        "Infectious Respiratory": true,
+        "allerg": true
+      }
+    },
+    {
+      "check": "04.saved_baseline",
+      "matched": true,
+      "actual": {
+        "baseline_vitals": "{\"bp\":\"118\\/75\",\"temp\":\"36.7\",\"pulse\":\"72\",\"rr\":\"18\",\"spo2\":\"99\",\"weight\":null}",
+        "respiratory_status": "Non-Respiratory Case",
+        "chief_complaint": "QA synthetic intake"
+      }
+    }
+  ],
+  "06": [
+    {
+      "check": "06.handoff",
+      "matched": true,
+      "actual": {
+        "bed": "occupied",
+        "station": "Station 1 - Emergency & Triage",
+        "status": "pending",
+        "nurse_queue": true
+      }
+    }
+  ],
+  "09": [
+    {
+      "check": "09.seeded",
+      "matched": true,
+      "actual": {
+        "before": "pending",
+        "acknowledgment_status": "acknowledged",
+        "receiving_nurse_id": 3,
+        "acknowledged_at": "2026-12-07 06:41:43"
+      }
+    },
+    {
+      "check": "09.new_admission",
+      "matched": true,
+      "actual": {
+        "before": "pending",
+        "acknowledgment_status": "acknowledged",
+        "receiving_nurse_id": 3,
+        "acknowledged_at": "2026-12-07 06:41:44"
+      }
+    }
+  ],
+  "10": [
+    {
+      "check": "10.persisted_note",
+      "matched": true,
+      "actual": {
+        "note_with_attribution": "[2026-12-07 06:41 by Nurse Demo Nurse]: QA chart note"
+      }
+    }
+  ],
+  "11": [
+    {
+      "check": "11.transfer",
+      "matched": true,
+      "actual": {
+        "prior": {
+          "occupancy_status": "available"
+        },
+        "target": "occupied",
+        "chart_has_reason": true
+      }
+    }
+  ],
+  "12": [
+    {
+      "check": "12.discharge",
+      "matched": true,
+      "actual": {
+        "status": "discharged",
+        "date": "2026-12-07 06:41:48",
+        "bed": "available"
+      }
+    }
+  ],
+  "13": [
+    {
+      "check": "13.shortage_AZI-500-TAB",
+      "matched": true,
+      "actual": {
+        "message": "Insufficient stock for Azithromycin 500mg. Requested total: 1, but only 0 is available in active batches.",
+        "errors": {
+          "items.0.quantity": [
+            "Insufficient stock for Azithromycin 500mg. Requested total: 1, but only 0 is available in active batches."
+          ]
+        }
+      }
+    },
+    {
+      "check": "13.shortage_AMX-500-CAP",
+      "matched": true,
+      "actual": {
+        "message": "Insufficient stock for Amoxicillin 500mg. Requested total: 9, but only 8 is available in active batches.",
+        "errors": {
+          "items.0.quantity": [
+            "Insufficient stock for Amoxicillin 500mg. Requested total: 9, but only 8 is available in active batches."
+          ]
+        }
+      }
+    },
+    {
+      "check": "13.pending_routing",
+      "matched": true,
+      "actual": {
+        "id": 4,
+        "status": "pending"
+      }
+    },
+    {
+      "check": "13.pending_cancellation",
+      "matched": true,
+      "actual": {
+        "id": 5,
+        "status": "pending"
+      }
+    }
+  ],
+  "14": [
+    {
+      "check": "14.routed",
+      "matched": true,
+      "actual": {
+        "status": "routed",
+        "pharmacy_contains_patient": true
+      }
+    },
+    {
+      "check": "14.cancellation_reason",
+      "matched": false,
+      "actual": {
+        "status": "cancelled",
+        "reason_rendered": false
+      }
+    }
+  ],
+  "17": [
+    {
+      "check": "17.queue_controls",
+      "matched": false,
+      "actual": {
+        "Inpatient": true,
+        "Outpatient": false,
+        "All": true,
+        "Allergies": false,
+        "nurseStation": false
+      }
+    },
+    {
+      "check": "17.fefo_suggestion",
+      "matched": true,
+      "actual": {
+        "BATCH-PCM-2026A": true,
+        "BATCH-PCM-2026B": false
+      }
+    },
+    {
+      "check": "17.prepare_2",
+      "matched": true,
+      "actual": {
+        "success": true,
+        "message": "Order RX-00002 prepared safely.",
+        "rx_id": 2
+      }
+    },
+    {
+      "check": "17.prepare_4",
+      "matched": true,
+      "actual": {
+        "success": true,
+        "message": "Order RX-00004 prepared safely.",
+        "rx_id": 4
+      }
+    }
+  ],
+  "18": [
+    {
+      "check": "18.dispensed_2",
+      "matched": false,
+      "actual": {
+        "deductions_match": true,
+        "stock_movements_match": false,
+        "order": {
+          "status": "dispensed",
+          "billing_status": "billed_to_account",
+          "collected_by": "QA Ward Collector",
+          "admission_id": 2
+        },
+        "method": "Hospital bill",
+        "http": 200,
+        "error": null
+      }
+    },
+    {
+      "check": "18.duplicate_2",
+      "matched": false,
+      "actual": {
+        "http": 200,
+        "message": null,
+        "original_transactions": 1
+      }
+    },
+    {
+      "check": "18.dispensed_4",
+      "matched": false,
+      "actual": {
+        "deductions_match": true,
+        "stock_movements_match": false,
+        "order": {
+          "status": "dispensed",
+          "billing_status": "billed_to_account",
+          "collected_by": "QA Ward Collector",
+          "admission_id": 11
+        },
+        "method": "Hospital bill",
+        "http": 200,
+        "error": null
+      }
+    },
+    {
+      "check": "18.duplicate_4",
+      "matched": false,
+      "actual": {
+        "http": 200,
+        "message": null,
+        "original_transactions": 1
+      }
+    }
+  ],
+  "15": [
+    {
+      "check": "15.new_workflow",
+      "matched": true,
+      "actual": {
+        "http": 200,
+        "chart_has_paracetamol": true,
+        "summary_has_batch": true,
+        "summary_has_print_action": true,
+        "summary_has_unit_price": true
+      }
+    },
+    {
+      "check": "15.seeded",
+      "matched": true,
+      "actual": {
+        "http": 200,
+        "chart_has_paracetamol": true,
+        "summary_has_batch": true,
+        "summary_has_print_action": true,
+        "summary_has_unit_price": true
+      }
+    }
+  ],
+  "19": [
+    {
+      "check": "19.regular",
+      "matched": true,
+      "actual": {
+        "expected_net": "50.00",
+        "actual_net": 50,
+        "deducted": 10,
+        "movement": true,
+        "receipt_print_action": true,
+        "expected_change_from_100": "50.00",
+        "response_has_change": false,
+        "error": null
+      }
+    },
+    {
+      "check": "19.senior",
+      "matched": true,
+      "actual": {
+        "expected_net": "35.71",
+        "actual_net": 35.71,
+        "deducted": 10,
+        "movement": true,
+        "receipt_print_action": true,
+        "expected_change_from_100": "64.29",
+        "response_has_change": false,
+        "error": null
+      }
+    },
+    {
+      "check": "19.pwd",
+      "matched": true,
+      "actual": {
+        "expected_net": "35.71",
+        "actual_net": 35.71,
+        "deducted": 10,
+        "movement": true,
+        "receipt_print_action": true,
+        "expected_change_from_100": "64.29",
+        "response_has_change": false,
+        "error": null
+      }
+    },
+    {
+      "check": "19.student",
+      "matched": true,
+      "actual": {
+        "expected_net": "45.00",
+        "actual_net": 45,
+        "deducted": 10,
+        "movement": true,
+        "receipt_print_action": true,
+        "expected_change_from_100": "55.00",
+        "response_has_change": false,
+        "error": null
+      }
+    }
+  ],
+  "20": [
+    {
+      "check": "20.risk_view",
+      "matched": true,
+      "actual": {
+        "http": 200,
+        "visible_terms_in_html": [
+          "Stockout",
+          "Expiry",
+          "High",
+          "Moderate",
+          "Low",
+          "DOH",
+          "DTE"
+        ]
+      }
+    },
+    {
+      "check": "20.read_only",
+      "matched": true,
+      "actual": 403
+    }
+  ],
+  "22": [
+    {
+      "check": "22.create",
+      "matched": true,
+      "actual": {
+        "record": {
+          "id": 10,
+          "unit_price": 6.5,
+          "reorder_level": 5
+        },
+        "formulary_lists_it": true
+      }
+    }
+  ],
+  "23": [
+    {
+      "check": "23.confirm",
+      "matched": true,
+      "actual": {
+        "delivery": {
+          "status": "delivered",
+          "confirmed_at": "2026-12-07 06:42:08"
+        },
+        "batch_status": "received",
+        "remaining": 140,
+        "movements": [
+          {
+            "quantity": 140,
+            "notes": "Delivery REQ-2026-0041 confirmed by Demo Stock Manager.",
+            "reference_id": 1
+          }
+        ]
+      }
+    }
+  ],
+  "24": [
+    {
+      "check": "24.note_required",
+      "matched": true,
+      "actual": {
+        "message": "The reason field is required.",
+        "errors": {
+          "reason": [
+            "The reason field is required."
+          ]
+        }
+      }
+    },
+    {
+      "check": "24.reconcile",
+      "matched": true,
+      "actual": {
+        "remaining": 149,
+        "movements": [
+          {
+            "quantity": 1,
+            "notes": "QA count note",
+            "reference_id": null
+          }
+        ]
+      }
+    }
+  ],
+  "25": [
+    {
+      "check": "25.note_required",
+      "matched": true,
+      "actual": {
+        "message": "The reason field is required.",
+        "errors": {
+          "reason": [
+            "The reason field is required."
+          ]
+        }
+      }
+    },
+    {
+      "check": "25.disposal",
+      "matched": true,
+      "actual": {
+        "remaining": 0,
+        "movements": [
+          {
+            "quantity": 149,
+            "notes": "QA damaged batch",
+            "reference_id": null
+          }
+        ],
+        "response_mentions_financial_loss": false
+      }
+    }
+  ],
+  "27": [
+    {
+      "check": "27.pdf_filter",
+      "matched": true,
+      "actual": {
+        "pdf_for_matching_search": true,
+        "pdf_for_empty_search": true,
+        "bytes": [
+          1030985,
+          1030985
+        ]
+      }
+    }
+  ],
+  "29": [
+    {
+      "check": "29.account_created",
+      "matched": false,
+      "actual": {
+        "role": {
+          "name": "nurse"
+        },
+        "audit_events": []
+      }
+    },
+    {
+      "check": "29.duplicate",
+      "matched": true,
+      "actual": {
+        "message": "The email has already been taken.",
+        "errors": {
+          "email": [
+            "The email has already been taken."
+          ]
+        }
+      }
+    },
+    {
+      "check": "29.invalid",
+      "matched": true,
+      "actual": {
+        "message": "The email field must be a valid email address.",
+        "errors": {
+          "email": [
+            "The email field must be a valid email address."
+          ]
+        }
+      }
+    }
+  ],
+  "30": [
+    {
+      "check": "30.role_update",
+      "matched": false,
+      "actual": {
+        "record": {
+          "name": "QA Edited Staff"
+        },
+        "role": {
+          "name": "pharmacist"
+        },
+        "audit_events": []
+      }
+    }
+  ],
+  "31": [
+    {
+      "check": "31.deactivation",
+      "matched": false,
+      "actual": {
+        "is_active": 0,
+        "landed": "/login",
+        "inactive_notice": true,
+        "audit_events": [
+          {
+            "action": "deactivated_login_attempt"
+          },
+          {
+            "action": "user_status_toggled"
+          }
+        ]
+      }
+    }
+  ],
+  "32": [
+    {
+      "check": "32.risk_summary",
+      "matched": true,
+      "actual": {
+        "dashboard_has_risk": true,
+        "hub_http": 200,
+        "stockout_in_hub": true,
+        "expiry_in_hub": true
+      }
+    }
+  ],
+  "33": [
+    {
+      "check": "33./admin/wards",
+      "matched": true,
+      "actual": {
+        "http": 200,
+        "edited_staff_visible": false,
+        "PDF_in_HTML": false,
+        "print_action": false
+      }
+    },
+    {
+      "check": "33./admin/settings",
+      "matched": true,
+      "actual": {
+        "http": 200,
+        "edited_staff_visible": false,
+        "PDF_in_HTML": false,
+        "print_action": false
+      }
+    },
+    {
+      "check": "33./admin/reports",
+      "matched": true,
+      "actual": {
+        "http": 200,
+        "edited_staff_visible": false,
+        "PDF_in_HTML": true,
+        "print_action": true
+      }
+    },
+    {
+      "check": "33./admin/audit-logs",
+      "matched": true,
+      "actual": {
+        "http": 200,
+        "edited_staff_visible": true,
+        "PDF_in_HTML": false,
+        "print_action": false
+      }
+    },
+    {
+      "check": "33./admin/audit-logs?search=QA+Edited",
+      "matched": true,
+      "actual": {
+        "http": 200,
+        "edited_staff_visible": true,
+        "PDF_in_HTML": false,
+        "print_action": false
+      }
+    },
+    {
+      "check": "33./admin/audit-logs?start_date=2000-01-01&end_date=2000-01-01",
+      "matched": true,
+      "actual": {
+        "http": 200,
+        "edited_staff_visible": false,
+        "PDF_in_HTML": false,
+        "print_action": false
+      }
+    },
+    {
+      "check": "33./admin/audit-logs?role=nonexistent",
+      "matched": true,
+      "actual": {
+        "http": 200,
+        "edited_staff_visible": true,
+        "PDF_in_HTML": false,
+        "print_action": false
+      }
+    }
+  ],
+  "34": [
+    {
+      "check": "34.Paracetamol",
+      "matched": true,
+      "actual": {
+        "http": 200,
+        "name_in_html": true,
+        "forms": 0,
+        "guest_preview": false
+      }
+    },
+    {
+      "check": "34.Amoxicillin",
+      "matched": true,
+      "actual": {
+        "http": 200,
+        "name_in_html": true,
+        "forms": 0,
+        "guest_preview": false
+      }
+    },
+    {
+      "check": "34.Azithromycin",
+      "matched": false,
+      "actual": {
+        "http": 200,
+        "name_in_html": false,
+        "forms": 0,
+        "guest_preview": false
+      }
+    }
+  ],
+  "35": [
+    {
+      "check": "35.price",
+      "matched": true,
+      "actual": {
+        "http": 200,
+        "source": "local"
+      }
+    },
+    {
+      "check": "35.discounts",
+      "matched": true,
+      "actual": {
+        "http": 200,
+        "source": "local"
+      }
+    }
+  ],
+  "36": [
+    {
+      "check": "36.emergency",
+      "matched": true,
+      "actual": {
+        "http": 200,
+        "source": "emergency"
+      }
+    },
+    {
+      "check": "36.non_emergency",
+      "matched": true,
+      "actual": {
+        "http": 200,
+        "source": "local"
+      }
+    }
+  ]
+}

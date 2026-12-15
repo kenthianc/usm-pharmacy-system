@@ -1,0 +1,146 @@
+- generic [ref=f13e2]:
+  - banner [ref=f13e3]:
+    - generic [ref=f13e4]:
+      - link "Back" [ref=f13e5] [cursor=pointer]:
+        - /url: http://127.0.0.1:8000/dashboard
+      - generic [ref=f13e9]:
+        - img "USM Hospital logo" [ref=f13e10]
+        - generic [ref=f13e11]:
+          - generic [ref=f13e12]:
+            - generic [ref=f13e13]: USM
+            - generic [ref=f13e14]: /
+            - generic [ref=f13e15]: Pharmacy / POS Module
+          - paragraph [ref=f13e16]: Dispensary & Point of Sale
+    - generic [ref=f13e17]:
+      - button "Risk Summary · Critical" [ref=f13e18] [cursor=pointer]
+      - link "Sales Reports" [ref=f13e21] [cursor=pointer]:
+        - /url: http://127.0.0.1:8000/pos/reports
+      - button "3 in queue" [ref=f13e24] [cursor=pointer]
+      - generic [ref=f13e31]:
+        - generic [ref=f13e32]: D
+        - generic [ref=f13e33]:
+          - paragraph [ref=f13e34]: Demo Pharmacist
+          - paragraph [ref=f13e35]: Licensed Pharmacist
+  - generic [ref=f13e36]:
+    - generic [ref=f13e37]:
+      - generic [ref=f13e38]:
+        - button "Prescription Queue 3 1" [ref=f13e39] [cursor=pointer]:
+          - generic [ref=f13e41]: Prescription Queue
+          - generic [ref=f13e42]: "3"
+          - generic [ref=f13e43]: "1"
+        - button "Counter & OTC 2" [ref=f13e44] [cursor=pointer]:
+          - generic [ref=f13e46]: Counter & OTC
+          - generic [ref=f13e47]: "2"
+        - button "History / Dispensing Logs 3" [ref=f13e48] [cursor=pointer]:
+          - generic [ref=f13e51]: History / Dispensing Logs
+          - generic [ref=f13e52]: "3"
+        - generic [ref=f13e53]: "Shortcuts: 1-3 Switch tabs · Esc Back"
+      - generic [ref=f13e56]:
+        - generic [ref=f13e57]:
+          - text: Order type
+          - combobox "Order type" [ref=f13e58]:
+            - option "All" [selected]
+            - option "Inpatient"
+            - option "Outpatient"
+        - generic [ref=f13e59]:
+          - generic [ref=f13e60]:
+            - paragraph [ref=f13e63]: Nurse-Routed Prescriptions · FIFO Priority
+            - generic [ref=f13e64]: 3 Pending Orders
+          - generic [ref=f13e65]:
+            - heading "Station 1 - Emergency & Triage" [level=3] [ref=f13e66]
+            - generic [ref=f13e68]:
+              - generic [ref=f13e69]:
+                - generic [ref=f13e70]:
+                  - generic [ref=f13e73]: 19h ago
+                  - generic [ref=f13e74]: Wait
+                - generic [ref=f13e75]:
+                  - generic [ref=f13e76]:
+                    - heading "Juan Dela Cruz" [level=3] [ref=f13e77]
+                    - generic [ref=f13e78]: student
+                    - generic [ref=f13e79]: USM-2024-00142
+                    - generic [ref=f13e80]: RX-00002
+                    - generic [ref=f13e81]: "Bed/Room: ER-Bay 1 - Bed 01"
+                    - generic [ref=f13e85]: Pending Preparation
+                  - generic [ref=f13e88]:
+                    - generic [ref=f13e89]: "Prescribing: Dr. Ramon Reyes, FPCP"
+                    - generic [ref=f13e93]: ·
+                    - generic [ref=f13e94]: "Nurse Station: Nurse User"
+                  - generic [ref=f13e95]:
+                    - generic [ref=f13e96]:
+                      - generic [ref=f13e98]: SLB-002-SYR
+                      - generic [ref=f13e99]: Salbutamol Sulfate (Salbutamol 2mg/5ml Syrup 60ml)
+                      - generic [ref=f13e100]: ×1
+                    - generic [ref=f13e101]:
+                      - generic [ref=f13e103]: PAR-500-TAB
+                      - generic [ref=f13e104]: Paracetamol (Paracetamol 500mg)
+                      - generic [ref=f13e105]: ×6
+              - generic [ref=f13e106]:
+                - button "Mark Prepared" [ref=f13e107] [cursor=pointer]
+                - button "Process Order" [ref=f13e111] [cursor=pointer]
+          - generic [ref=f13e117]:
+            - generic [ref=f13e118]:
+              - generic [ref=f13e119]:
+                - generic [ref=f13e122]: 17h ago
+                - generic [ref=f13e123]: Wait
+              - generic [ref=f13e124]:
+                - generic [ref=f13e125]:
+                  - heading "Juan Dela Cruz" [level=3] [ref=f13e126]
+                  - generic [ref=f13e127]: student
+                  - generic [ref=f13e128]: USM-2024-00142
+                  - generic [ref=f13e129]: RX-00004
+                  - generic [ref=f13e130]: "Bed/Room: ER-Bay 1 - Bed 01"
+                  - generic [ref=f13e134]: Pending Preparation
+                - generic [ref=f13e137]:
+                  - generic [ref=f13e138]: "Prescribing: Dr. Ramon Reyes, FPCP"
+                  - generic [ref=f13e142]: ·
+                  - generic [ref=f13e143]: "Nurse Station: Nurse User"
+                - generic [ref=f13e144]:
+                  - generic [ref=f13e145]:
+                    - generic [ref=f13e147]: SLB-002-SYR
+                    - generic [ref=f13e148]: Salbutamol Sulfate (Salbutamol 2mg/5ml Syrup 60ml)
+                    - generic [ref=f13e149]: ×1
+                  - generic [ref=f13e150]:
+                    - generic [ref=f13e152]: PAR-500-TAB
+                    - generic [ref=f13e153]: Paracetamol (Paracetamol 500mg)
+                    - generic [ref=f13e154]: ×6
+            - generic [ref=f13e155]:
+              - button "Mark Prepared" [ref=f13e156] [cursor=pointer]
+              - button "Process Order" [ref=f13e160] [cursor=pointer]
+          - generic [ref=f13e164]:
+            - heading "Station 4 - Isolation Unit" [level=3] [ref=f13e165]
+            - generic [ref=f13e167]:
+              - generic [ref=f13e168]:
+                - generic [ref=f13e169]:
+                  - generic [ref=f13e172]: 20h ago
+                  - generic [ref=f13e173]: Wait
+                - generic [ref=f13e174]:
+                  - generic [ref=f13e175]:
+                    - heading "Princess Althea Dimaculangan" [level=3] [ref=f13e176]
+                    - generic [ref=f13e177]: student
+                    - generic [ref=f13e178]: USM-2024-03211
+                    - generic [ref=f13e179]: RX-00003
+                    - generic [ref=f13e180]: "Bed/Room: ISO-Neg 1 - Bed 01"
+                    - generic [ref=f13e184]: Pending Preparation
+                  - generic [ref=f13e187]:
+                    - generic [ref=f13e188]: "Prescribing: Dr. Liza Tan, MD"
+                    - generic [ref=f13e192]: ·
+                    - generic [ref=f13e193]: "Nurse Station: Nurse User"
+                  - generic [ref=f13e194]:
+                    - generic [ref=f13e195]:
+                      - generic [ref=f13e197]: CET-010-TAB
+                      - generic [ref=f13e198]: Cetirizine Dihydrochloride (Cetirizine 10mg)
+                      - generic [ref=f13e199]: ×14
+                    - generic [ref=f13e200]:
+                      - generic [ref=f13e202]: PAR-500-TAB
+                      - generic [ref=f13e203]: Paracetamol (Paracetamol 500mg)
+                      - generic [ref=f13e204]: ×12
+              - generic [ref=f13e205]:
+                - button "Mark Prepared" [ref=f13e206] [cursor=pointer]
+                - button "Process Order" [ref=f13e210] [cursor=pointer]
+    - generic [ref=f13e214]:
+      - heading "Dispensary Till" [level=3] [ref=f13e218]
+      - generic [ref=f13e219]:
+        - generic [ref=f13e222]:
+          - heading "Prescription Queue Ready" [level=3] [ref=f13e223]
+          - paragraph [ref=f13e224]: Select a queued patient prescription on the left to review FEFO allocations, or start a direct counter sale for walk-ins.
+        - button "Start Counter & OTC Sale" [ref=f13e226] [cursor=pointer]

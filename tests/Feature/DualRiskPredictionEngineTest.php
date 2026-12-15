@@ -24,14 +24,11 @@ beforeEach(function () {
 });
 
 test('it calculates stockout risk correctly using mathematical formula', function () {
-    // Ic = 100, Dc = 10, Lt = 7, Bs = 50
-    // Target threshold = (10 * 7) + 50 = 120
-    // Sr = (1 - 100 / 120) * 100 = (1 - 0.83333) * 100 = 16.67%
     $medicine = Medicine::factory()->create([
         'reorder_level' => 50,
     ]);
 
-    StockBatch::factory()->create([
+    $batch = StockBatch::factory()->create([
         'medicine_id' => $medicine->id,
         'quantity_received' => 100,
         'quantity_remaining' => 100,
@@ -39,15 +36,19 @@ test('it calculates stockout risk correctly using mathematical formula', functio
         'expiry_date' => Carbon::now()->addMonths(6)->toDateString(),
     ]);
 
-    $result = $this->riskService->calculateStockoutRisk($medicine, leadTimeDays: 7, dailyConsumption: 10.0);
+    StockMovement::factory()->create([
+        'medicine_id' => $medicine->id, 'batch_id' => $batch->id,
+        'type' => 'out', 'quantity' => 300, 'created_at' => now()->subDay(),
+    ]);
+    $result = $this->riskService->calculateStockoutRisk($medicine, leadTimeDays: 7);
 
-    expect($result['score'])->toEqual(16.67)
-        ->and($result['category'])->toBe('low')
-        ->and($result['label'])->toBe('Low Risk')
+    expect($result['score'])->toEqual(67.22)
+        ->and($result['category'])->toBe('moderate')
+        ->and($result['label'])->toBe('Moderate Risk')
         ->and($result['current_stock'])->toBe(100)
         ->and($result['daily_consumption'])->toEqual(10.0)
-        ->and($result['buffer_stock'])->toBe(50)
-        ->and($result['reorder_point'])->toEqual(120.0);
+        ->and($result['buffer_stock'])->toBe(235.09)
+        ->and($result['reorder_point'])->toEqual(305.09);
 });
 
 test('it clamps stockout risk between 0 and 100 and handles edge cases', function () {
@@ -83,6 +84,15 @@ test('it clamps stockout risk between 0 and 100 and handles edge cases', functio
     ]);
     $zeroResult = $this->riskService->calculateStockoutRisk($zeroMedicine, leadTimeDays: 7, dailyConsumption: 0.0);
     expect($zeroResult['score'])->toEqual(100.0); // 0 stock with 0 threshold is out of stock
+});
+
+test('it classifies stock that depletes within lead time as high regardless of the shortfall percentage', function () {
+    $medicine = Medicine::factory()->create(['reorder_level' => 30]);
+    StockBatch::factory()->create(['medicine_id' => $medicine->id, 'quantity_remaining' => 35, 'expiry_date' => now()->addMonth()]);
+
+    $risk = $this->riskService->calculateStockoutRisk($medicine, leadTimeDays: 7, dailyConsumption: 7.1667);
+
+    expect($risk['category'])->toBe('high')->and($risk['days_until_depletion'])->toBe(4.9);
 });
 
 test('it calculates expiry risk correctly using mathematical formula', function () {
@@ -192,6 +202,10 @@ test('it calculates FEFO queue-aware expiry risk and value at risk', function ()
         'quantity_remaining' => 100,
         'status' => 'received',
         'expiry_date' => Carbon::today()->addDays(10)->toDateString(),
+    ]);
+    StockMovement::factory()->create([
+        'medicine_id' => $medicine->id, 'batch_id' => $earlierBatch->id,
+        'type' => 'out', 'quantity' => 300, 'created_at' => now()->subDay(),
     ]);
 
     $insights = $this->riskService->getDualEngineInsights();

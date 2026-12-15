@@ -2,6 +2,7 @@
 
 use App\Models\Medicine;
 use App\Models\Patient;
+use App\Models\PatientBill;
 use App\Models\PosTransaction;
 use App\Models\Prescription;
 use App\Models\StockBatch;
@@ -35,6 +36,14 @@ it('allows pharmacist to view routed prescriptions queue', function () {
         ->assertStatus(200)
         ->assertSee($routedRx->prescription_number)
         ->assertDontSee($pendingRx->prescription_number);
+});
+
+it('exposes allergies when a pharmacist opens the routed prescription dossier', function () {
+    $this->patient->update(['allergies' => 'Synthetic allergy record']);
+    $prescription = Prescription::factory()->create(['status' => 'routed', 'patient_id' => $this->patient->id]);
+
+    actingAs($this->pharmacist)->get(route('pos.process', $prescription))
+        ->assertOk()->assertSee('Allergies')->assertSee('Synthetic allergy record');
 });
 
 it('dispenses prescription via FEFO and decrements stock', function () {
@@ -115,6 +124,30 @@ it('executes OTC sale without prescription using FEFO', function () {
         ->and((float) $transaction->total_amount)->toBe(50.00);
 
     expect(StockMovement::where('batch_id', $batch1->id)->where('reference_type', 'otc_sale')->first()->quantity)->toBe(5);
+});
+
+it('rejects a repeated inpatient dispense without billing or deducting stock twice', function () {
+    $prescription = Prescription::factory()->create([
+        'status' => 'prepared', 'order_type' => 'inpatient', 'patient_id' => $this->patient->id,
+    ]);
+    $prescription->items()->create([
+        'medicine_id' => $this->medicine->id, 'quantity' => 3, 'dosage_instructions' => 'Synthetic QA fixture',
+    ]);
+    $batch = StockBatch::factory()->create([
+        'medicine_id' => $this->medicine->id, 'quantity_remaining' => 20, 'expiry_date' => now()->addMonth(),
+    ]);
+    $payload = [
+        'payment_method' => 'hospital_bill', 'collected_by' => 'QA Collector',
+        'allocations' => [$this->medicine->id => [$batch->id => 3]],
+    ];
+
+    actingAs($this->pharmacist)->postJson(route('pos.dispense', $prescription), $payload)->assertOk();
+    $this->postJson(route('pos.dispense', $prescription), $payload)->assertUnprocessable();
+
+    expect($batch->refresh()->quantity_remaining)->toBe(17)
+        ->and(PatientBill::where('prescription_id', $prescription->id)->count())->toBe(1)
+        ->and(PosTransaction::where('prescription_id', $prescription->id)->count())->toBe(1)
+        ->and(StockMovement::where('batch_id', $batch->id)->where('type', 'out')->count())->toBe(1);
 });
 
 it('aborts dispensing if stock becomes insufficient', function () {

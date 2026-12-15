@@ -53,10 +53,13 @@ class AuditLog extends Model
      */
     public static function record(string $action, string $module, string $description, ?array $metadata = null, ?User $user = null): self
     {
-        $userId = $user?->id ?? Auth::id();
+        $actor = $user ?? Auth::user();
+        if ($actor instanceof User) {
+            $metadata['actor_roles'] = $actor->getRoleNames()->values()->all();
+        }
 
         return self::create([
-            'user_id' => $userId,
+            'user_id' => $actor?->id,
             'action' => $action,
             'module' => $module,
             'description' => $description,

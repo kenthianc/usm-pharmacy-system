@@ -364,6 +364,7 @@ class ComprehensiveDemoDataSeeder extends Seeder
                     'bed_id' => $bed->id,
                     'admitted_by' => $admissionStaff->id,
                     'patient_classification' => $cfg['classification'],
+                    'attending_physician' => 'Dr. UAT Attending',
                     'respiratory_status' => $cfg['respiratory'],
                     'chief_complaint' => $cfg['complaint'],
                     'baseline_vitals' => $cfg['vitals'],
@@ -780,15 +781,19 @@ class ComprehensiveDemoDataSeeder extends Seeder
         ];
 
         foreach ($auditEvents as $ev) {
-            AuditLog::create([
-                'user_id' => $ev['user_id'],
-                'action' => $ev['action'],
-                'module' => $ev['module'],
-                'description' => $ev['description'],
-                'ip_address' => $ev['ip'],
-                'created_at' => Carbon::now()->subHours($ev['ago']),
-                'updated_at' => Carbon::now()->subHours($ev['ago']),
-            ]);
+            AuditLog::firstOrCreate(
+                [
+                    'action' => $ev['action'],
+                    'module' => $ev['module'],
+                    'description' => $ev['description'],
+                ],
+                [
+                    'user_id' => $ev['user_id'],
+                    'ip_address' => $ev['ip'],
+                    'created_at' => Carbon::now()->subHours($ev['ago']),
+                    'updated_at' => Carbon::now()->subHours($ev['ago']),
+                ]
+            );
         }
     }
 }

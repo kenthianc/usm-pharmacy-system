@@ -45,7 +45,8 @@
         </div>
 
         <!-- Admission Form -->
-        <form method="POST" action="{{ route('admission.store') }}" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 space-y-6">
+        <form method="POST" action="{{ route('admission.store') }}" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 space-y-6"
+              x-data="{ isolation: @js(\App\Models\Admission::requiresIsolation(old('respiratory_status'))) }">
             @csrf
             <input type="hidden" name="patient_id" value="{{ $patient->id }}">
 
@@ -56,7 +57,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="md:col-span-2">
                         <label for="bed_id" class="block text-xs font-bold text-slate-700 mb-1">Target Bed *</label>
-                        <select name="bed_id" id="bed_id" required
+                        <select name="bed_id" id="bed_id" x-ref="bed" required
                                 class="w-full text-xs rounded-xl border-slate-300 py-2.5 px-3 focus:ring-emerald-600 focus:border-emerald-600">
                             <option value="">-- Select Available Hospital Bed --</option>
                             @foreach($wards as $ward)
@@ -64,7 +65,8 @@
                                 @if($wBeds->isNotEmpty())
                                     <optgroup label="{{ $ward->ward_name }} ({{ $ward->nurse_station_assigned }})">
                                         @foreach($wBeds as $bed)
-                                            <option value="{{ $bed->id }}" {{ old('bed_id') == $bed->id ? 'selected' : '' }}>
+                                            <option value="{{ $bed->id }}" data-isolation="{{ $ward->ward_type === 'isolation' ? 'yes' : 'no' }}"
+                                                    :disabled="isolation && $el.dataset.isolation !== 'yes'" @selected(old('bed_id') == $bed->id)>
                                                 {{ $bed->room_number }} &bull; {{ $bed->bed_number }}
                                             </option>
                                         @endforeach
@@ -97,6 +99,7 @@
                     <div>
                         <label for="respiratory_status" class="block text-xs font-bold text-slate-700 mb-1">Case Classification (Respiratory Isolation) *</label>
                         <select name="respiratory_status" id="respiratory_status" required
+                                @change="isolation = $event.target.value === @js(\App\Models\Admission::ISOLATION_STATUS); if (isolation && $refs.bed.selectedOptions[0]?.dataset.isolation !== 'yes') $refs.bed.value = ''"
                                 class="w-full text-xs rounded-xl border-slate-300 py-2 px-3 focus:ring-emerald-600 focus:border-emerald-600">
                             <option value="Non-Respiratory Case (General Ward)" {{ old('respiratory_status') === 'Non-Respiratory Case (General Ward)' ? 'selected' : '' }}>Non-Respiratory Case (General Ward)</option>
                             <option value="Infectious Respiratory Case (Isolation Required)" {{ old('respiratory_status') === 'Infectious Respiratory Case (Isolation Required)' ? 'selected' : '' }}>Infectious Respiratory Case (Isolation Ward Required)</option>
@@ -105,6 +108,13 @@
                             <option value="Face Mask / High Flow" {{ old('respiratory_status') === 'Face Mask / High Flow' ? 'selected' : '' }}>Face Mask / High Flow Support</option>
                             <option value="Intubated / Mechanical" {{ old('respiratory_status') === 'Intubated / Mechanical' ? 'selected' : '' }}>Intubated / Mechanical Ventilation</option>
                         </select>
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label for="attending_physician" class="block text-xs font-bold text-slate-700 mb-1">Attending Physician</label>
+                        <input id="attending_physician" name="attending_physician" value="{{ old('attending_physician') }}" maxlength="255"
+                               class="w-full text-xs rounded-xl border-slate-300 py-2 px-3 focus:ring-emerald-600 focus:border-emerald-600">
+                        @error('attending_physician') <p class="text-xs text-rose-600 mt-1">{{ $message }}</p> @enderror
                     </div>
 
                     <div class="md:col-span-2">

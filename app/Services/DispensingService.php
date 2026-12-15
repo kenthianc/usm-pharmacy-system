@@ -113,6 +113,12 @@ class DispensingService
         ?string $collectedBy = null
     ): PosTransaction {
         return DB::transaction(function () use ($prescription, $allocations, $cashier, $paymentMethod, $discountType, $discountIdNumber, $collectedBy) {
+            $prescription = Prescription::query()->lockForUpdate()->findOrFail($prescription->id);
+
+            if (! in_array($prescription->status, ['routed', 'prepared'], true)) {
+                throw new Exception('Prescription is not ready for dispensing.');
+            }
+
             $grossAmount = 0;
             $isBilledToAccount = ($paymentMethod === 'hospital_bill');
             $isInpatient = ($isBilledToAccount || ($prescription->order_type ?? null) === 'inpatient');
@@ -225,7 +231,7 @@ class DispensingService
             }
 
             return $transaction;
-        });
+        }, 3);
     }
 
     /**
@@ -240,9 +246,10 @@ class DispensingService
         User $cashier,
         string $paymentMethod,
         string $discountType = 'regular',
-        ?string $discountIdNumber = null
+        ?string $discountIdNumber = null,
+        ?float $cashTendered = null,
     ): PosTransaction {
-        return DB::transaction(function () use ($items, $cashier, $paymentMethod, $discountType, $discountIdNumber) {
+        return DB::transaction(function () use ($items, $cashier, $paymentMethod, $discountType, $discountIdNumber, $cashTendered) {
             $grossAmount = 0;
 
             $transaction = PosTransaction::create([
@@ -321,6 +328,11 @@ class DispensingService
             }
 
             $breakdown = $this->calculateDiscountBreakdown($grossAmount, $discountType);
+            $tender = $paymentMethod === 'cash' ? $cashTendered : null;
+
+            if ($tender !== null && $tender < $breakdown['net']) {
+                throw new Exception('Cash tendered is less than the amount due.');
+            }
 
             $transaction->update([
                 'subtotal' => $breakdown['gross'],
@@ -328,6 +340,7 @@ class DispensingService
                 'discount_amount' => $breakdown['discount'],
                 'net_amount' => $breakdown['net'],
                 'total_amount' => $breakdown['net'],
+                'cash_tendered' => $tender,
             ]);
 
             return $transaction;

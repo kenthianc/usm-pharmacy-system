@@ -1,0 +1,233 @@
+{
+  "03": [
+    {
+      "check": "03.already_admitted_http",
+      "matched": false,
+      "actual": {
+        "http": 500,
+        "path": "/admission/admit/2"
+      }
+    }
+  ],
+  "06": [
+    {
+      "check": "06.infectious_assignment",
+      "matched": false,
+      "actual": {
+        "clinical_classification": "Infectious Respiratory Case (Isolation Required)",
+        "assigned_ward": {
+          "ward_type": "emergency",
+          "occupancy_status": "occupied"
+        },
+        "endorsement": {
+          "acknowledgment_status": "pending",
+          "nurse_station": "Station 1 - Emergency & Triage"
+        }
+      }
+    }
+  ],
+  "18": [
+    {
+      "check": "18.duplicate_readback",
+      "matched": false,
+      "actual": {
+        "prescription_id": 2,
+        "transactions": 2,
+        "billing_total": 230,
+        "dispense_movements": [
+          {
+            "batch_id": 11,
+            "quantity": 1,
+            "reference_type": "inpatient_dispensation",
+            "reference_id": 2
+          },
+          {
+            "batch_id": 1,
+            "quantity": 6,
+            "reference_type": "inpatient_dispensation",
+            "reference_id": 2
+          },
+          {
+            "batch_id": 11,
+            "quantity": 1,
+            "reference_type": "inpatient_dispensation",
+            "reference_id": 2
+          },
+          {
+            "batch_id": 1,
+            "quantity": 6,
+            "reference_type": "inpatient_dispensation",
+            "reference_id": 2
+          }
+        ]
+      }
+    },
+    {
+      "check": "18.duplicate_readback",
+      "matched": false,
+      "actual": {
+        "prescription_id": 4,
+        "transactions": 2,
+        "billing_total": 100,
+        "dispense_movements": [
+          {
+            "batch_id": 1,
+            "quantity": 10,
+            "reference_type": "inpatient_dispensation",
+            "reference_id": 4
+          },
+          {
+            "batch_id": 1,
+            "quantity": 10,
+            "reference_type": "inpatient_dispensation",
+            "reference_id": 4
+          }
+        ]
+      }
+    }
+  ],
+  "19": [
+    {
+      "check": "19.partial_sale_rollback",
+      "matched": true,
+      "actual": {
+        "http": 422,
+        "response": {
+          "error": "Insufficient stock for medicine Amoxicillin Trihydrate."
+        },
+        "before": {
+          "transactions": 11,
+          "movements": 61,
+          "pcm_available_batch": 178
+        },
+        "after": {
+          "transactions": 11,
+          "movements": 61,
+          "pcm_available_batch": 178
+        }
+      }
+    }
+  ],
+  "13": [
+    {
+      "check": "13.stock_recheck_at_route",
+      "matched": true,
+      "actual": {
+        "status": "pending",
+        "warning_rendered": true,
+        "available_after_reconciliation": 7
+      }
+    }
+  ],
+  "26": [
+    {
+      "check": "26.lead_and_restock_readback",
+      "matched": true,
+      "actual": {
+        "3": {
+          "lead_days": 3,
+          "azithromycin": null,
+          "high_stockout": 3,
+          "financial_risk": 8079.72
+        },
+        "7": {
+          "lead_days": 7,
+          "azithromycin": null,
+          "high_stockout": 3,
+          "financial_risk": 8079.72
+        },
+        "14": {
+          "lead_days": 14,
+          "azithromycin": null,
+          "high_stockout": 4,
+          "financial_risk": 8079.72
+        }
+      }
+    }
+  ],
+  "25": [
+    {
+      "check": "25.disposal_loss",
+      "matched": false,
+      "actual": {
+        "expected_loss_from_fixture_cost": 2920.4,
+        "visible_value": false,
+        "visible_price_label": false
+      }
+    }
+  ],
+  "27": [
+    {
+      "check": "27.pdf_content_filter",
+      "matched": false,
+      "actual": {
+        "search=Paracetamol": {
+          "text_sha256": "cda67b71b86489eb97bbd820aa356d07661e912fa7247dc5af91431f6f490685",
+          "shows_unrelated_amoxicillin": true,
+          "shows_paracetamol": true
+        },
+        "search=qa-no-matching-item": {
+          "text_sha256": "cda67b71b86489eb97bbd820aa356d07661e912fa7247dc5af91431f6f490685",
+          "shows_unrelated_amoxicillin": true,
+          "shows_paracetamol": true
+        }
+      }
+    }
+  ],
+  "29": [
+    {
+      "check": "29",
+      "matched": true,
+      "actual": [
+        {
+          "action": "user_created",
+          "metadata": "{\"created_user_id\":17,\"email\":\"qa.temporary@example.invalid\",\"role\":\"nurse\"}"
+        }
+      ]
+    }
+  ],
+  "30": [
+    {
+      "check": "30",
+      "matched": true,
+      "actual": [
+        {
+          "action": "user_updated",
+          "metadata": "{\"target_user_id\":17,\"email\":\"qa.temporary@example.invalid\",\"role\":\"pharmacist\",\"password_changed\":false}"
+        }
+      ]
+    }
+  ],
+  "31": [
+    {
+      "check": "31",
+      "matched": true,
+      "actual": [
+        {
+          "action": "user_status_toggled",
+          "metadata": "{\"target_user_id\":17,\"new_status\":false}"
+        }
+      ]
+    },
+    {
+      "check": "31",
+      "matched": true,
+      "actual": [
+        {
+          "action": "deactivated_login_attempt",
+          "metadata": "{\"user_id\":17,\"email\":\"qa.temporary@example.invalid\"}"
+        }
+      ]
+    }
+  ],
+  "33": [
+    {
+      "check": "33.action_filter",
+      "matched": true,
+      "actual": {
+        "edited_staff_visible": true,
+        "nonmatching_create_action_visible": false
+      }
+    }
+  ]
+}

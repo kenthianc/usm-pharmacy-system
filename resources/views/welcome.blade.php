@@ -240,7 +240,7 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                     </div>
                     <input type="text" id="heroInput" placeholder="Ask about medicines, discounts, OPD clinic hours, or hospital care..." autocomplete="off">
-                    <button type="button" class="chatbot-send-btn" onclick="sendMsg()">
+                    <button type="button" class="chatbot-send-btn" aria-label="Send message" onclick="sendMsg()">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
                     </button>
                 </div>
@@ -516,8 +516,8 @@ function buildResponse(query) {
         const unit = matched.unit || 'unit';
         const numPrice = Number(matched.unit_price || 0);
         const price = numPrice.toFixed(2);
-        const studentPrice = (numPrice * 0.90).toFixed(2);
-        const seniorPrice = (numPrice * 0.80).toFixed(2);
+        const studentPrice = Number(matched.student_price ?? numPrice).toFixed(2);
+        const seniorPrice = Number(matched.senior_price ?? numPrice).toFixed(2);
         const isRx = Boolean(matched.rx);
         const rxPolicy = isRx
             ? 'Prescription-Only (Rx) at kailangan ng opisyal na reseta mula sa doktor.'

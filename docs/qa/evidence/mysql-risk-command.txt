@@ -1,0 +1,10 @@
+Recalculating Dual-Risk scores with 7-day supplier lead time..
++------------------------------+-------+
+| Metric | Count |
++------------------------------+-------+
+| Medicines Processed | 9 |
+| Batches Processed | 13 |
+| High Stockout Risk Medicines | 2 |
+| High Expiry Risk Batches | 4 |
++------------------------------+-------+
+Dual-Risk prediction metrics successfully updated.

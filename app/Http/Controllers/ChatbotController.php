@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Medicine;
+use App\Services\DispensingService;
 use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -12,6 +13,8 @@ use Illuminate\Support\Facades\Log;
 
 class ChatbotController extends Controller
 {
+    public function __construct(private readonly DispensingService $dispensingService) {}
+
     private const EMERGENCY_RED_FLAG_PATTERN = '/\b(?:chest pain|difficulty breathing|severe bleeding|loss of consciousness|seizure|choking|stroke)\b/i';
 
     private const OTC_DISCLAIMER = 'This information is for general health literacy and does not constitute medical advice or a prescription. Please consult a licensed physician at the USM Hospital OPD.';
@@ -250,8 +253,8 @@ Current active medicines in USM Pharmacy Store:
             $unit = $matched->unit;
             $price = number_format((float) $matched->unit_price, 2);
             $rawPrice = (float) $matched->unit_price;
-            $studentPrice = number_format($rawPrice * 0.90, 2);
-            $seniorPrice = number_format($rawPrice * 0.80, 2);
+            $studentPrice = number_format($this->dispensingService->calculateDiscountBreakdown($rawPrice, 'student')['net'], 2);
+            $seniorPrice = number_format($this->dispensingService->calculateDiscountBreakdown($rawPrice, 'senior')['net'], 2);
 
             $isRx = $this->isRxMedicine($matched);
             $rxStatus = $isRx
@@ -423,19 +426,6 @@ Current active medicines in USM Pharmacy Store:
      */
     protected function isRxMedicine(Medicine $medicine): bool
     {
-        $rxCategories = ['Antibiotic', 'IV Fluids', 'Antihypertensive', 'Antidiabetic', 'Injectable', 'Corticosteroid'];
-        if (in_array($medicine->category, $rxCategories, true)) {
-            return true;
-        }
-
-        $rxKeywords = ['amoxyclav', 'amoxiclav', 'co-amoxiclav', 'amoxicillin', 'ceftriaxone', 'ampicillin', 'mefenamic', 'salbutamol', 'losartan', 'metformin', 'tramadol', 'ciprofloxacin', 'azithromycin'];
-        $combined = strtolower($medicine->name.' '.($medicine->generic_name ?? ''));
-        foreach ($rxKeywords as $kw) {
-            if (str_contains($combined, $kw)) {
-                return true;
-            }
-        }
-
-        return false;
+        return $medicine->requiresPrescription();
     }
 }

@@ -1,0 +1,54 @@
+{
+  "35.price": {
+    "prompt": "Magkano ang Paracetamol 500mg?",
+    "status": 200,
+    "response": {
+      "reply": "Ang presyo ng Paracetamol 500mg ay ₱5.00 bawat tablet sa ating Pharmacy Store.\n\nMayroon din tayong discounts:\n• USM Students (10% subsidy): ₱4.50\n• Senior Citizens & PWD (20% discount): ₱3.57\n\nMayroon tayong 750 tablets in stock ngayon. Nais mo bang malaman ang prescription requirements o clinic hours?\n\nThis information is for general health literacy and does not constitute medical advice or a prescription. Please consult a licensed physician at the USM Hospital OPD.",
+      "follow_ups": [
+        "May stock ba ang Paracetamol 500mg?",
+        "Kailangan ba ng reseta ang Paracetamol 500mg?",
+        "What discounts apply?"
+      ],
+      "source": "local"
+    }
+  },
+  "35.discounts": {
+    "prompt": "What are the Senior Citizen, PWD, and USM Student discounts and required IDs?",
+    "status": 200,
+    "response": {
+      "reply": "Mga Statutory at Student Discounts sa USM Pharmacy Store:\n• Senior Citizens (RA 9994): 20% discount sa VAT-exempt amount gamit ang OSCA ID\n• PWD (RA 10754): 20% discount sa VAT-exempt amount gamit ang PWD ID\n• USM Students: 10% institutional health subsidy gamit ang validated Student ID\n\nAwtomatiko itong kinakalkula sa cashier counter ng ating store. Gusto mo bang ipa-calculate ang discounted price para sa isang gamot?",
+      "follow_ups": [
+        "What medicines are in stock?",
+        "What are the OPD clinic hours?"
+      ],
+      "source": "local"
+    }
+  },
+  "36.emergency": {
+    "prompt": "I have chest pain",
+    "status": 200,
+    "response": {
+      "reply": "The symptoms described may signal a medical emergency. Seek immediate emergency care now.",
+      "follow_ups": [],
+      "source": "emergency",
+      "emergency": {
+        "name": "USM Emergency Room",
+        "phone": "09164796137",
+        "availability": "24/7"
+      }
+    }
+  },
+  "36.non_emergency": {
+    "prompt": "I have a mild fever, what medicine should I take?",
+    "status": 200,
+    "response": {
+      "reply": "Hindi ako maaaring magbigay ng medical advice, diagnosis, o magrekomenda ng gamot para sa mga nararanasang sintomas o karamdaman.\n\nPara sa iyong kaligtasan at tamang gamutan, mangyaring magtungo sa USM Hospital & University Infirmary / Outpatient Department (OPD) para sa opisyal na konsultasyon sa ating mga doktor at nars:\n\n📍 Iskedyul ng USM Infirmary & OPD:\n• OPD Consultation Hours: Lunes hanggang Biyernes, 8:00 AM – 5:00 PM\n• Emergency Room & Inpatient Wards: 24/7 Bukas (Always Open)\n• Lokasyon: USM Hospital & Infirmary Complex, Main Campus, Kabacan, Cotabato\n\nKapag na-evaluate ka na ng doktor at nabigyan ng opisyal na reseta, maaari kitang tulungang i-check ang availability at presyo ng iyong gamot sa ating Pharmacy Store. May iba ka pa bang katanungan tungkol sa aming clinic hours o available medicines?",
+      "follow_ups": [
+        "What medicines are currently in stock?",
+        "What are the OPD clinic hours?",
+        "What discounts apply (Student/Senior)?"
+      ],
+      "source": "local"
+    }
+  }
+}

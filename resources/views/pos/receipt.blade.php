@@ -109,6 +109,16 @@
                                 @endif
                             </td>
                         </tr>
+                        @if ($transaction->cash_tendered !== null)
+                            <tr>
+                                <td colspan="4" class="py-1 text-right">Cash tendered</td>
+                                <td class="py-1 text-right">₱{{ number_format($transaction->cash_tendered, 2) }}</td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" class="py-1 text-right">Change due</td>
+                                <td class="py-1 text-right">₱{{ number_format($transaction->change_due, 2) }}</td>
+                            </tr>
+                        @endif
                         @if($transaction->billing_status === 'billed_to_account')
                             <tr>
                                 <td colspan="4" class="text-right py-1 text-sm text-blue-700 font-bold">Hospital Ledger Status:</td>

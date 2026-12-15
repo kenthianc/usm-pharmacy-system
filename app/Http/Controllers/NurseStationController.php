@@ -250,18 +250,8 @@ class NurseStationController extends Controller
 
         $oldBed = $admission->bed;
 
-        // Respiratory isolation validation warning
-        $isRespiratory = str_contains(strtolower($admission->respiratory_status ?? ''), 'respiratory')
-            && ! str_contains(strtolower($admission->respiratory_status ?? ''), 'non-respiratory');
-
-        if ($isRespiratory && strtolower($newBed->ward->ward_type) !== 'isolation' && strtolower($newBed->ward->ward_type) !== 'icu') {
-            // Note: still allow clinical override if authorized, but log caution
-            AuditLog::record(
-                'respiratory_isolation_override',
-                'nurse',
-                "Caution: Respiratory patient transferred to non-isolation ward ({$newBed->ward->ward_name}) by Nurse {$request->user()->name}.",
-                ['admission_id' => $admission->id, 'bed_id' => $newBed->id]
-            );
+        if (Admission::requiresIsolation($admission->respiratory_status) && $newBed->ward->ward_type !== 'isolation') {
+            return back()->with('error', 'Select an available isolation ward bed for this transfer.');
         }
 
         DB::transaction(function () use ($admission, $oldBed, $newBed, $validated, $request) {

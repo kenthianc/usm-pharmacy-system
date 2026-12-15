@@ -26,6 +26,7 @@ class PosTransaction extends Model
         'vat_exempt_amount',
         'discount_amount',
         'net_amount',
+        'cash_tendered',
         'payment_method',
         'order_type',
         'room_bed_number',
@@ -46,7 +47,15 @@ class PosTransaction extends Model
             'vat_exempt_amount' => 'decimal:2',
             'discount_amount' => 'decimal:2',
             'net_amount' => 'decimal:2',
+            'cash_tendered' => 'decimal:2',
         ];
+    }
+
+    public function getChangeDueAttribute(): ?float
+    {
+        return $this->cash_tendered === null
+            ? null
+            : round((float) $this->cash_tendered - (float) ($this->net_amount ?? $this->total_amount), 2);
     }
 
     /**
